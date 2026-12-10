@@ -531,14 +531,15 @@ const RV=[{"id":3588490,"r":5,"f":3,"s":"外星人醜得很厲害！","t":"","wh
 const RVM={};RV.forEach(r=>{if(r&&r.id)(RVM[r.id]=RVM[r.id]||[]).push(r)});
 const RVN=['珞珞','諾琳'];const rvOf=g=>{const a=RVM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||null};
 const GP=[{"id":1203620,"st":"遊玩中","pc":90,"who":"伍輪全員","where":"餘燼搖籃探索中","d":"2026-12-10"}];
-const GPM={};GP.forEach(r=>{if(r&&r.id)GPM[r.id]=r});
+const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
+const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||null};
 const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
-const gpChip=g=>{const r=GPM[g.id];if(!r)return '';const pc=Math.max(0,Math.min(100,r.pc|0));return `<div class="gpc"><b>${GPI[r.st]||'🎮'} ${esc(r.st)}${r.who?`・${esc(r.who)}`:''}</b>${r.where?`<span>${esc(r.where)}</span>`:''}<i><u style="width:${pc}%"></u></i><small>${pc}%${r.d?`・${esc(r.d)} 更新`:''}</small></div>`};
+const gpChip=g=>{const r=gpOf(g);if(!r)return '';const pc=Math.max(0,Math.min(100,r.pc|0));return `<div class="gpc"><b>${GPI[r.st]||'🎮'} ${esc(r.st)}${r.who?`・${esc(r.who)}`:''}</b>${r.where?`<span>${esc(r.where)}</span>`:''}<i><u style="width:${pc}%"></u></i><small>${pc}%${r.d?`・${esc(r.d)} 更新`:''}</small></div>`};
 const stars=(n,mx,ch,off)=>ch.repeat(Math.max(0,Math.min(mx,n|0)))+(off?off.repeat(Math.max(0,mx-(n|0))):'');
 const rvChip=g=>{const r=rvOf(g);return r?`<button type="button" class="rvc" data-rv="${g.id}" data-who="${esc(r.who||'')}"><b>💬 ${esc(r.who||'伍輪')}評：${stars(r.r,5,'⭐')}${r.f?` 💩×${r.f|0}`:''}</b>${r.s?`<span>${esc(r.s)}</span>`:''}<i>看完整評論 →</i></button>`:''};
 
 
-const FL=[['全部',()=>true],['近兩週有玩',g=>g.w>0],['今年玩過',g=>g.last>='2026-01-01'],['100 小時以上',g=>g.h>=6000],['模擬器',g=>/simulator|模擬/i.test(g.n)||(g.t||[]).some(x=>/模擬/.test(x))],['10 小時以下',g=>g.h>0&&g.h<600],['還沒玩',g=>g.h===0],['全成就達成 💯',g=>g.a&&g.a[0]===g.a[1]],['有評論 💬',g=>!!rvOf(g)],['正在玩 🎮',g=>GPM[g.id]&&GPM[g.id].st==='遊玩中'],['已破關 🏁',g=>GPM[g.id]&&(GPM[g.id].st==='已破關'||GPM[g.id].st==='全成就')]];let so='last';
+const FL=[['全部',()=>true],['近兩週有玩',g=>g.w>0],['今年玩過',g=>g.last>='2026-01-01'],['100 小時以上',g=>g.h>=6000],['模擬器',g=>/simulator|模擬/i.test(g.n)||(g.t||[]).some(x=>/模擬/.test(x))],['10 小時以下',g=>g.h>0&&g.h<600],['還沒玩',g=>g.h===0],['全成就達成 💯',g=>g.a&&g.a[0]===g.a[1]],['有評論 💬',g=>!!rvOf(g)],['正在玩 🎮',g=>{const r=gpOf(g);return !!r&&r.st==='遊玩中'}],['已破關 🏁',g=>{const r=gpOf(g);return !!r&&(r.st==='已破關'||r.st==='全成就')}]];let so='last';
 let fi=0;
 const fmt=d=>{if(!d)return '';const [yy,mm,da]=d.split('-');return `${yy}/${+mm}/${+da}`};
 const hr=m=>m>=60?Math.round(m/60).toLocaleString('en-US')+' 小時':m>0?'不到 1 小時':'';
