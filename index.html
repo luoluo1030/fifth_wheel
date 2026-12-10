@@ -475,17 +475,18 @@ main{min-height:calc(100svh - 140px)}
 .th button{min-width:36px;min-height:34px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
 .th button:hover,.th button:focus-visible{background:color-mix(in srgb,var(--pur) 18%,transparent)}
 .th button[aria-pressed=true]{background:var(--pur);color:#fff}
+.mvvol{width:84px;accent-color:var(--pur);cursor:pointer}
 .tv{position:relative;aspect-ratio:16/9}
 .tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .mvcbox{border:2px solid var(--line);border-radius:12px;overflow:hidden;height:min(80vh,720px)}
 .mvcbox iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:760px){.mvwrap.chat{grid-template-columns:minmax(0,1fr)}.mvcbox{height:420px}}
-@container (max-width:380px){.th .mvmv{display:none}.th button{min-width:32px}}
+@container (max-width:380px){.th .mvmv{display:none}.th button{min-width:32px}.mvvol{width:56px}}
 </style>
 <section class="band page" id="multi"><div class="wrap">
   <h2>直播中心</h2>
   <nav class="ptabs" aria-label="直播中心分頁"><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></nav>
-  <p class="lede"><b>多視角</b>：連動的時候一次看好幾個視角。選要看哪幾台、挑排版，拖曳標題列或用箭頭換位置，⭐ 設成主畫面，🔊 決定聽誰的聲音。你的設定會記在這台裝置上。</p>
+  <p class="lede"><b>多視角</b>：連動的時候一次看好幾個視角。選要看哪幾台、挑排版，拖曳標題列或用箭頭換位置，⭐ 設成主畫面，🔊 決定要聽哪幾台的聲音（可以同時開好幾台，各自調音量）。你的設定會記在這台裝置上。</p>
   <p class="lvn" id="mvn" hidden></p>
   <div class="mvbar">
     <div class="mvrow"><span>頻道</span><div class="mvrow" id="mvpick"></div></div>
@@ -495,7 +496,7 @@ main{min-height:calc(100svh - 140px)}
       <button class="chip" type="button" id="mvfs">⛶ 全螢幕</button><button class="chip" type="button" id="mvshare">🔗 複製這組視角的連結</button></div>
   </div>
   <div class="mvwrap" id="mvwrap"><div class="stage" id="stage"></div><div class="mvcbox" id="mvcbox" hidden></div></div>
-  <p class="small">同時開越多台越吃網路和電腦效能，建議 4 台以內。聲音一次只開一台，其他自動靜音；如果按了 🔊 還是沒聲音，在那台畫面上點一下播放器的喇叭就好。</p>
+  <p class="small">同時開越多台越吃網路和電腦效能，建議 4 台以內。每一台的 🔊 可以各自開關，開著聲音的會出現音量滑桿，方便把主視角調大、其他調小；如果按了 🔊 還是沒聲音，在那台畫面上點一下播放器的喇叭就好。</p>
 </div></section>
 
 <section class="band page-home" id="biz"><div class="wrap biz">
@@ -655,11 +656,11 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
   const LAY=[['grid','▦ 平均格狀'],['focus','◧ 主畫面＋側欄'],['top','⬒ 主畫面在上'],['cols','▥ 左右並排'],['rows','▤ 上下排列']];
   const ok=c=>/^[a-z0-9_]{3,25}$/.test(c);const H=location.hostname;
   const CAN=!/claude/i.test(H);
-  let S={chs:['luoluo1030','noreen_cani'],extra:[],lay:'grid',main:'luoluo1030',audio:'luoluo1030',chat:''};
+  let S={chs:['luoluo1030','noreen_cani'],extra:[],lay:'grid',main:'luoluo1030',aud:['luoluo1030'],vol:{},chat:''};
   try{const v=JSON.parse(localStorage.getItem('fw-mv')||'null');if(v&&Array.isArray(v.chs))S={...S,...v}}catch(e){}
   try{const q=new URLSearchParams(location.search);const m=(q.get('mv')||'').toLowerCase().split(',').filter(ok);
-    if(m.length){S.chs=[...new Set(m)].slice(0,9);S.extra=[...new Set([...S.extra,...S.chs.filter(c=>!NM[c])])];S.lay=LAY.some(l=>l[0]===q.get('l'))?q.get('l'):S.lay;S.main=S.chs[0];S.audio=S.chs[0]}}catch(e){}
-  S.chs=S.chs.filter(ok);if(!S.chs.includes(S.main))S.main=S.chs[0]||'';if(!S.chs.includes(S.audio))S.audio=S.chs[0]||'';
+    if(m.length){S.chs=[...new Set(m)].slice(0,9);S.extra=[...new Set([...S.extra,...S.chs.filter(c=>!NM[c])])];S.lay=LAY.some(l=>l[0]===q.get('l'))?q.get('l'):S.lay;S.main=S.chs[0];S.aud=[S.chs[0]]}}catch(e){}
+  S.chs=S.chs.filter(ok);if(!S.chs.includes(S.main))S.main=S.chs[0]||'';if(!Array.isArray(S.aud))S.aud=S.audio?[S.audio]:[];delete S.audio;if(!S.vol||typeof S.vol!=='object')S.vol={};S.aud=S.aud.filter(c=>S.chs.includes(c));
   const save=()=>{try{localStorage.setItem('fw-mv',JSON.stringify(S))}catch(e){}};
   const stage=document.getElementById('stage'),wrap=document.getElementById('mvwrap'),pick=document.getElementById('mvpick'),lay=document.getElementById('mvlay'),sel=document.getElementById('mvchat'),cbox=document.getElementById('mvcbox'),note=document.getElementById('mvn');
   const T=new Map();let api=null,apiP=null,st={};
@@ -671,15 +672,17 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
     lay.innerHTML=LAY.map(([k,l])=>`<button class="chip" type="button" data-l="${k}" aria-pressed="${S.lay===k}">${l}</button>`).join('');
     sel.innerHTML='<option value="">不顯示</option>'+S.chs.map(c=>`<option value="${c}"${S.chat===c?' selected':''}>${esc(name(c))}</option>`).join('')};
   const src=(c,m)=>`https://player.twitch.tv/?channel=${c}&parent=${H}&muted=${m}&autoplay=true`;
+  const hear=c=>S.aud.includes(c);const vol=c=>Math.max(0,Math.min(100,S.vol[c]??60));
   const mkTile=c=>{const d=document.createElement('div');d.className='tile';d.dataset.c=c;
-    d.innerHTML=`<div class="th" draggable="true"><i></i><b></b><button type="button" class="mvmv" data-a="l" aria-label="往前移">◀</button><button type="button" class="mvmv" data-a="r" aria-label="往後移">▶</button><button type="button" data-a="m" aria-label="設為主畫面">⭐</button><button type="button" data-a="s" aria-label="聽這台的聲音">🔇</button><button type="button" data-a="x" aria-label="關掉這台">✕</button></div><div class="tv"><div id="tv-${c}" style="position:absolute;inset:0"></div></div>`;
+    d.innerHTML=`<div class="th" draggable="true"><i></i><b></b><button type="button" class="mvmv" data-a="l" aria-label="往前移">◀</button><button type="button" class="mvmv" data-a="r" aria-label="往後移">▶</button><button type="button" data-a="m" aria-label="設為主畫面">⭐</button><button type="button" data-a="s" aria-label="開關這台的聲音">🔇</button><input type="range" class="mvvol" min="0" max="100" step="5" aria-label="這台的音量" hidden><button type="button" data-a="x" aria-label="關掉這台">✕</button></div><div class="tv"><div id="tv-${c}" style="position:absolute;inset:0"></div></div>`;
     d.querySelector('b').textContent=name(c);stage.append(d);const t={el:d,p:null};T.set(c,t);
     loadApi().then(TW=>{if(!T.has(c)||T.get(c)!==t)return;const box=d.querySelector('#tv-'+c);
-      if(TW){try{t.p=new TW.Player('tv-'+c,{channel:c,parent:[H],width:'100%',height:'100%',muted:S.audio!==c,autoplay:true});t.api=1;return}catch(e){}}
-      box.innerHTML=`<iframe src="${src(c,S.audio!==c)}" allowfullscreen title="${esc(name(c))} 的直播"></iframe>`;t.m=S.audio!==c});
+      if(TW){try{t.p=new TW.Player('tv-'+c,{channel:c,parent:[H],width:'100%',height:'100%',muted:!hear(c),autoplay:true});t.api=1;try{t.p.addEventListener(TW.Player.READY,()=>audio())}catch(e){}return}catch(e){}}
+      box.innerHTML=`<iframe src="${src(c,!hear(c))}" allowfullscreen title="${esc(name(c))} 的直播"></iframe>`;t.m=!hear(c)});
     return t};
-  const audio=()=>{T.forEach((t,c)=>{const m=S.audio!==c;t.el.classList.toggle('snd',!m);const b=t.el.querySelector('[data-a=s]');b.textContent=m?'🔇':'🔊';b.setAttribute('aria-pressed',!m);
-    if(t.api&&t.p){try{t.p.setMuted(m);if(!m)t.p.setVolume(.6)}catch(e){}}
+  const audio=()=>{T.forEach((t,c)=>{const m=!hear(c);t.el.classList.toggle('snd',!m);const b=t.el.querySelector('[data-a=s]');b.textContent=m?'🔇':'🔊';b.setAttribute('aria-pressed',!m);
+    const r=t.el.querySelector('.mvvol');r.hidden=m||!t.api;r.value=vol(c);
+    if(t.api&&t.p){try{t.p.setMuted(m);if(!m)t.p.setVolume(vol(c)/100)}catch(e){}}
     else if(t.m!==undefined&&t.m!==m){const f=t.el.querySelector('iframe');if(f){f.src=src(c,m);t.m=m}}})};
   const layout=()=>{const n=S.chs.length;const mob=innerWidth<760;const L=mob?'rows':(n<2&&S.lay!=='grid'?'grid':S.lay);
     const ord=[...S.chs];if(['focus','top'].includes(L)||mob){ord.splice(ord.indexOf(S.main),1);ord.unshift(S.main)}
@@ -699,8 +702,8 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
     T.forEach((t,c)=>{if(!S.chs.includes(c)){t.el.remove();T.delete(c)}});
     S.chs.forEach(c=>{if(!T.has(c))mkTile(c)});audio();layout();dots()};
   const add=c=>{c=String(c||'').trim().toLowerCase().replace(/^.*twitch\.tv\//,'').replace(/[/?#].*$/,'').replace(/^@/,'');if(!ok(c))return false;
-    if(!NM[c]&&!S.extra.includes(c))S.extra.push(c);if(!S.chs.includes(c)){if(S.chs.length>=9)return false;S.chs.push(c)}if(!S.main)S.main=c;if(!S.audio)S.audio=c;return true};
-  const drop=c=>{S.chs=S.chs.filter(x=>x!==c);if(S.main===c)S.main=S.chs[0]||'';if(S.audio===c)S.audio=S.chs[0]||'';if(S.chat===c)S.chat=''};
+    if(!NM[c]&&!S.extra.includes(c))S.extra.push(c);if(!S.chs.includes(c)){if(S.chs.length>=9)return false;S.chs.push(c)}if(!S.main)S.main=c;return true};
+  const drop=c=>{S.chs=S.chs.filter(x=>x!==c);if(S.main===c)S.main=S.chs[0]||'';S.aud=S.aud.filter(x=>x!==c);if(S.chat===c)S.chat=''};
   pick.addEventListener('click',e=>{const f=e.target.closest('[data-forget]');if(f){e.stopPropagation();const c=f.dataset.forget;S.extra=S.extra.filter(x=>x!==c);drop(c);sync();return}
     const b=e.target.closest('[data-t]');if(!b)return;const c=b.dataset.t;if(S.chs.includes(c))drop(c);else add(c);sync()});
   document.getElementById('mvadd').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('mvin');if(add(i.value)){i.value='';sync()}else{i.setCustomValidity(S.chs.length>=9?'最多 9 台':'請輸入 Twitch 帳號（英文、數字、底線）');i.reportValidity();setTimeout(()=>i.setCustomValidity(''),2500)}});
@@ -709,10 +712,11 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
   stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.tile').dataset.c;const a=b.dataset.a;const i=S.chs.indexOf(c);
     if(a==='x'){drop(c);sync();return}
     if(a==='m'){S.main=c}
-    if(a==='s'){S.audio=S.audio===c?'':c;audio()}
+    if(a==='s'){S.aud=hear(c)?S.aud.filter(x=>x!==c):[...S.aud,c];audio()}
     if(a==='l'&&i>0){[S.chs[i-1],S.chs[i]]=[S.chs[i],S.chs[i-1]]}
     if(a==='r'&&i<S.chs.length-1){[S.chs[i+1],S.chs[i]]=[S.chs[i],S.chs[i+1]]}
     save();drawPick();layout()});
+  stage.addEventListener('input',e=>{const r=e.target.closest('.mvvol');if(!r)return;const c=r.closest('.tile').dataset.c;S.vol[c]=+r.value;const t=T.get(c);if(t&&t.p&&t.api){try{t.p.setVolume(+r.value/100)}catch(x){}}save()});
   let dg=null;
   stage.addEventListener('dragstart',e=>{const t=e.target.closest('.tile');if(!t)return;dg=t.dataset.c;t.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dg)}catch(x){}});
   stage.addEventListener('dragend',()=>{stage.querySelectorAll('.tile').forEach(t=>t.classList.remove('drag','over'));dg=null});
