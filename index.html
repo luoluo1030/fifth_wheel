@@ -439,9 +439,58 @@ main{min-height:calc(100svh - 140px)}
 <section class="band page" id="live"><div class="wrap">
   <h2>直播中心</h2>
   <p class="lede">伍輪和實況夥伴誰正在開台，一頁全部看得到。開台的人會排在最前面，直接在這裡看，或打開聊天室一起聊。</p>
+  <p style="margin:0 0 16px"><a class="btn p" href="#multi">🖥 多視角：同時看好幾台</a></p>
   <p class="lvn" id="lvn" hidden></p>
   <div class="lvg" id="lvg"></div>
   <p class="small" id="lvt">每分鐘自動檢查一次開台狀態。</p>
+</div></section>
+
+<style>
+#multi .wrap{max-width:1800px}
+.mvbar{display:grid;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:4px 4px 0 var(--line);margin-bottom:16px}
+.mvrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mvrow>span{font-weight:700;min-width:4.5em}
+.mvc{display:inline-flex;align-items:center;gap:6px}
+.mvc i{width:10px;height:10px;border-radius:50%;background:#bbb;flex:none}
+.mvc i.on{background:#e5383b}
+.mvc u{text-decoration:none;opacity:.6;margin-left:2px}
+#mvadd{display:flex;gap:8px;flex-wrap:wrap}
+#mvadd input{min-height:40px;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font:16px "Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);width:15em}
+#mvchat{min-height:40px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;font:700 14px "Noto Sans TC",sans-serif;background:var(--card);color:var(--ink)}
+.mvwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.mvwrap.chat{grid-template-columns:minmax(0,1fr) 340px}
+.mvwrap:fullscreen{background:#0e0e10;padding:10px;overflow:auto;align-content:center}
+.stage{display:grid;gap:10px;align-items:start}
+.stage:empty::before{content:"上面選幾台想看的頻道，就會出現在這裡。";display:grid;place-items:center;min-height:240px;border:2px dashed var(--line);border-radius:14px;color:var(--soft);padding:20px;text-align:center}
+.tile{container-type:inline-size;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#0e0e10}
+.tile.drag{opacity:.4}.tile.over{outline:4px solid var(--pur);outline-offset:-4px}
+.tile.snd{border-color:var(--pur);box-shadow:0 0 0 2px var(--pur)}
+.th{display:flex;align-items:center;gap:4px;padding:4px 6px;background:var(--card);color:var(--ink);cursor:grab;font-size:14px}
+.th b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto;padding-left:2px}
+.th i{width:9px;height:9px;border-radius:50%;background:#bbb;flex:none}.th i.on{background:#e5383b}
+.th button{min-width:36px;min-height:34px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.th button:hover,.th button:focus-visible{background:color-mix(in srgb,var(--pur) 18%,transparent)}
+.th button[aria-pressed=true]{background:var(--pur);color:#fff}
+.tv{position:relative;aspect-ratio:16/9}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mvcbox{border:2px solid var(--line);border-radius:12px;overflow:hidden;height:min(80vh,720px)}
+.mvcbox iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){.mvwrap.chat{grid-template-columns:minmax(0,1fr)}.mvcbox{height:420px}}
+@container (max-width:380px){.th .mvmv{display:none}.th button{min-width:32px}}
+</style>
+<section class="band page" id="multi"><div class="wrap">
+  <h2>多視角</h2>
+  <p class="lede">連動的時候一次看好幾個視角。選要看哪幾台、挑排版，拖曳標題列或用箭頭換位置，⭐ 設成主畫面，🔊 決定聽誰的聲音。你的設定會記在這台裝置上。</p>
+  <p class="lvn" id="mvn" hidden></p>
+  <div class="mvbar">
+    <div class="mvrow"><span>頻道</span><div class="mvrow" id="mvpick"></div></div>
+    <div class="mvrow"><span></span><form id="mvadd"><input id="mvin" placeholder="加其他 Twitch 帳號" aria-label="其他 Twitch 帳號" autocomplete="off" spellcheck="false"><button class="btn" type="submit">加入</button></form></div>
+    <div class="mvrow"><span>排版</span><div class="mvrow" id="mvlay"></div></div>
+    <div class="mvrow"><span>聊天室</span><select id="mvchat" aria-label="顯示哪一台的聊天室"></select>
+      <button class="chip" type="button" id="mvfs">⛶ 全螢幕</button><button class="chip" type="button" id="mvshare">🔗 複製這組視角的連結</button></div>
+  </div>
+  <div class="mvwrap" id="mvwrap"><div class="stage" id="stage"></div><div class="mvcbox" id="mvcbox" hidden></div></div>
+  <p class="small">同時開越多台越吃網路和電腦效能，建議 4 台以內。聲音一次只開一台，其他自動靜音；如果按了 🔊 還是沒聲音，在那台畫面上點一下播放器的喇叭就好。</p>
 </div></section>
 
 <section class="band page-home" id="biz"><div class="wrap biz">
@@ -580,7 +629,7 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
     return `<article class="card lc${live?' on':''}${live&&chat[c.c]?' wc':''}" data-c="${c.c}"><div class="lch">${src?`<img src="${src}" alt="">`:''}<div><b>${esc(c.n)}</b><small>${esc(c.t)}</small></div><span class="st">${ok===null?'檢查中…':live?'🔴 直播中・'+esc(up):'離線'}</span></div>
       ${live?`<div class="lvw${chat[c.c]?' chat':''}"><div class="lvp"><iframe src="https://player.twitch.tv/?channel=${c.c}&parent=${H}&muted=true&autoplay=true" allowfullscreen title="${esc(c.n)} 的 Twitch 直播"></iframe></div>${chat[c.c]?`<div class="cht"><iframe src="https://www.twitch.tv/embed/${c.c}/chat?parent=${H}${document.documentElement.dataset.theme==='dark'||matchMedia('(prefers-color-scheme: dark)').matches?'&darkpopout':''}" title="${esc(c.n)} 的聊天室"></iframe></div>`:''}</div>`
         :`<div class="lvo">${ok===false?'這個網址看不到即時狀態，請到 Twitch 看看有沒有開台':'目前沒有開台，下次見！'}</div>`}
-      <div class="lca"><a class="btn p" href="https://www.twitch.tv/${c.c}">到 Twitch @${c.c}</a>${live?`<button class="btn" type="button" data-chat="${c.c}">${chat[c.c]?'收起聊天室':'打開聊天室'}</button>`:''}</div></article>`};
+      <div class="lca"><a class="btn p" href="https://www.twitch.tv/${c.c}">到 Twitch @${c.c}</a><a class="btn" href="#multi" data-mvadd="${c.c}">＋ 多視角</a>${live?`<button class="btn" type="button" data-chat="${c.c}">${chat[c.c]?'收起聊天室':'打開聊天室'}</button>`:''}</div></article>`};
   const draw=()=>{const list=[...CH].sort((a,b)=>(!!st[b.c])-(!!st[a.c]));
     const keep={};box.querySelectorAll('.lc.on').forEach(x=>keep[x.dataset.c]=x);
     /* 已在播的卡片不重建，避免影片重新載入 */
@@ -595,6 +644,86 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
   document.addEventListener('twitch',e=>take(e.detail));addEventListener('hashchange',draw);
   if(window.__tw)take(window.__tw);else draw();
   setTimeout(()=>{if(ok===null){ok=false;draw()}},12000)}
+
+{/* 多視角 */
+  const PRE=[['luoluo1030','珞珞'],['noreen_cani','諾琳'],['plumulq','普露梅莉亞'],['kitoseshiria','塞西莉亞']];const NM=Object.fromEntries(PRE);
+  const LAY=[['grid','▦ 平均格狀'],['focus','◧ 主畫面＋側欄'],['top','⬒ 主畫面在上'],['cols','▥ 左右並排'],['rows','▤ 上下排列']];
+  const ok=c=>/^[a-z0-9_]{3,25}$/.test(c);const H=location.hostname;
+  const CAN=!/claude/i.test(H);
+  let S={chs:['luoluo1030','noreen_cani'],extra:[],lay:'grid',main:'luoluo1030',audio:'luoluo1030',chat:''};
+  try{const v=JSON.parse(localStorage.getItem('fw-mv')||'null');if(v&&Array.isArray(v.chs))S={...S,...v}}catch(e){}
+  try{const q=new URLSearchParams(location.search);const m=(q.get('mv')||'').toLowerCase().split(',').filter(ok);
+    if(m.length){S.chs=[...new Set(m)].slice(0,9);S.extra=[...new Set([...S.extra,...S.chs.filter(c=>!NM[c])])];S.lay=LAY.some(l=>l[0]===q.get('l'))?q.get('l'):S.lay;S.main=S.chs[0];S.audio=S.chs[0]}}catch(e){}
+  S.chs=S.chs.filter(ok);if(!S.chs.includes(S.main))S.main=S.chs[0]||'';if(!S.chs.includes(S.audio))S.audio=S.chs[0]||'';
+  const save=()=>{try{localStorage.setItem('fw-mv',JSON.stringify(S))}catch(e){}};
+  const stage=document.getElementById('stage'),wrap=document.getElementById('mvwrap'),pick=document.getElementById('mvpick'),lay=document.getElementById('mvlay'),sel=document.getElementById('mvchat'),cbox=document.getElementById('mvcbox'),note=document.getElementById('mvn');
+  const T=new Map();let api=null,apiP=null,st={};
+  const name=c=>NM[c]||c;
+  const loadApi=()=>apiP||(apiP=new Promise(res=>{if(window.Twitch&&Twitch.Player)return res(Twitch);const sc=document.createElement('script');sc.src='https://player.twitch.tv/js/embed/v1.js';sc.onload=()=>res(window.Twitch&&Twitch.Player?Twitch:null);sc.onerror=()=>res(null);document.head.append(sc);setTimeout(()=>res(window.Twitch&&Twitch.Player?Twitch:null),6000)}));
+  const vis=()=>location.hash==='#multi';
+  const drawPick=()=>{const all=[...PRE.map(x=>x[0]),...S.extra.filter(c=>!NM[c])];
+    pick.innerHTML=all.map(c=>`<button class="chip mvc" type="button" data-t="${c}" aria-pressed="${S.chs.includes(c)}"><i class="${st[c]?'on':''}"></i>${esc(name(c))}${NM[c]?'':`<u data-forget="${c}" title="從清單移除" aria-label="從清單移除 ${c}">✕</u>`}</button>`).join('');
+    lay.innerHTML=LAY.map(([k,l])=>`<button class="chip" type="button" data-l="${k}" aria-pressed="${S.lay===k}">${l}</button>`).join('');
+    sel.innerHTML='<option value="">不顯示</option>'+S.chs.map(c=>`<option value="${c}"${S.chat===c?' selected':''}>${esc(name(c))}</option>`).join('')};
+  const src=(c,m)=>`https://player.twitch.tv/?channel=${c}&parent=${H}&muted=${m}&autoplay=true`;
+  const mkTile=c=>{const d=document.createElement('div');d.className='tile';d.dataset.c=c;
+    d.innerHTML=`<div class="th" draggable="true"><i></i><b></b><button type="button" class="mvmv" data-a="l" aria-label="往前移">◀</button><button type="button" class="mvmv" data-a="r" aria-label="往後移">▶</button><button type="button" data-a="m" aria-label="設為主畫面">⭐</button><button type="button" data-a="s" aria-label="聽這台的聲音">🔇</button><button type="button" data-a="x" aria-label="關掉這台">✕</button></div><div class="tv"><div id="tv-${c}" style="position:absolute;inset:0"></div></div>`;
+    d.querySelector('b').textContent=name(c);stage.append(d);const t={el:d,p:null};T.set(c,t);
+    loadApi().then(TW=>{if(!T.has(c)||T.get(c)!==t)return;const box=d.querySelector('#tv-'+c);
+      if(TW){try{t.p=new TW.Player('tv-'+c,{channel:c,parent:[H],width:'100%',height:'100%',muted:S.audio!==c,autoplay:true});t.api=1;return}catch(e){}}
+      box.innerHTML=`<iframe src="${src(c,S.audio!==c)}" allowfullscreen title="${esc(name(c))} 的直播"></iframe>`;t.m=S.audio!==c});
+    return t};
+  const audio=()=>{T.forEach((t,c)=>{const m=S.audio!==c;t.el.classList.toggle('snd',!m);const b=t.el.querySelector('[data-a=s]');b.textContent=m?'🔇':'🔊';b.setAttribute('aria-pressed',!m);
+    if(t.api&&t.p){try{t.p.setMuted(m);if(!m)t.p.setVolume(.6)}catch(e){}}
+    else if(t.m!==undefined&&t.m!==m){const f=t.el.querySelector('iframe');if(f){f.src=src(c,m);t.m=m}}})};
+  const layout=()=>{const n=S.chs.length;const mob=innerWidth<760;const L=mob?'rows':(n<2&&S.lay!=='grid'?'grid':S.lay);
+    const ord=[...S.chs];if(['focus','top'].includes(L)||mob){ord.splice(ord.indexOf(S.main),1);ord.unshift(S.main)}
+    const cols=L==='grid'?(n<=1?1:n<=4?2:3):L==='focus'?2:L==='top'?Math.max(1,n-1):L==='cols'?n:1;
+    stage.style.gridTemplateColumns=L==='focus'?'minmax(0,3fr) minmax(0,1fr)':`repeat(${cols},minmax(0,1fr))`;
+    ord.forEach((c,i)=>{const t=T.get(c);if(!t)return;const e=t.el.style;e.order=i;e.gridColumn='';e.gridRow='';
+      if(L==='focus'&&i===0){e.gridColumn='1';e.gridRow=`1 / span ${Math.max(1,n-1)}`}else if(L==='focus'){e.gridColumn='2'}
+      if(L==='top'&&i===0){e.gridColumn='1 / -1'}
+      if(L==='grid'&&n===3&&i===2){e.gridColumn='1 / -1'}
+      t.el.querySelector('[data-a=m]').setAttribute('aria-pressed',c===S.main)});
+    wrap.classList.toggle('chat',!!S.chat);cbox.hidden=!S.chat;
+    const want=S.chat&&vis()&&CAN?`https://www.twitch.tv/embed/${S.chat}/chat?parent=${H}${matchMedia('(prefers-color-scheme: dark)').matches?'&darkpopout':''}`:'';
+    if(cbox.dataset.u!==want){cbox.dataset.u=want;cbox.innerHTML=want?`<iframe src="${want}" title="聊天室"></iframe>`:''}};
+  const dots=()=>{T.forEach((t,c)=>t.el.querySelector('.th i').classList.toggle('on',!!st[c]));pick.querySelectorAll('[data-t] i').forEach(i=>i.classList.toggle('on',!!st[i.parentNode.dataset.t]))};
+  const sync=()=>{save();drawPick();
+    if(!vis()||!CAN){T.forEach(t=>t.el.remove());T.clear();stage.innerHTML='';layout();return}
+    T.forEach((t,c)=>{if(!S.chs.includes(c)){t.el.remove();T.delete(c)}});
+    S.chs.forEach(c=>{if(!T.has(c))mkTile(c)});audio();layout();dots()};
+  const add=c=>{c=String(c||'').trim().toLowerCase().replace(/^.*twitch\.tv\//,'').replace(/[/?#].*$/,'').replace(/^@/,'');if(!ok(c))return false;
+    if(!NM[c]&&!S.extra.includes(c))S.extra.push(c);if(!S.chs.includes(c)){if(S.chs.length>=9)return false;S.chs.push(c)}if(!S.main)S.main=c;if(!S.audio)S.audio=c;return true};
+  const drop=c=>{S.chs=S.chs.filter(x=>x!==c);if(S.main===c)S.main=S.chs[0]||'';if(S.audio===c)S.audio=S.chs[0]||'';if(S.chat===c)S.chat=''};
+  pick.addEventListener('click',e=>{const f=e.target.closest('[data-forget]');if(f){e.stopPropagation();const c=f.dataset.forget;S.extra=S.extra.filter(x=>x!==c);drop(c);sync();return}
+    const b=e.target.closest('[data-t]');if(!b)return;const c=b.dataset.t;if(S.chs.includes(c))drop(c);else add(c);sync()});
+  document.getElementById('mvadd').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('mvin');if(add(i.value)){i.value='';sync()}else{i.setCustomValidity(S.chs.length>=9?'最多 9 台':'請輸入 Twitch 帳號（英文、數字、底線）');i.reportValidity();setTimeout(()=>i.setCustomValidity(''),2500)}});
+  lay.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lay=b.dataset.l;save();drawPick();layout()});
+  sel.addEventListener('change',()=>{S.chat=sel.value;save();layout()});
+  stage.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.tile').dataset.c;const a=b.dataset.a;const i=S.chs.indexOf(c);
+    if(a==='x'){drop(c);sync();return}
+    if(a==='m'){S.main=c}
+    if(a==='s'){S.audio=S.audio===c?'':c;audio()}
+    if(a==='l'&&i>0){[S.chs[i-1],S.chs[i]]=[S.chs[i],S.chs[i-1]]}
+    if(a==='r'&&i<S.chs.length-1){[S.chs[i+1],S.chs[i]]=[S.chs[i],S.chs[i+1]]}
+    save();drawPick();layout()});
+  let dg=null;
+  stage.addEventListener('dragstart',e=>{const t=e.target.closest('.tile');if(!t)return;dg=t.dataset.c;t.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dg)}catch(x){}});
+  stage.addEventListener('dragend',()=>{stage.querySelectorAll('.tile').forEach(t=>t.classList.remove('drag','over'));dg=null});
+  stage.addEventListener('dragover',e=>{const t=e.target.closest('.tile');if(!t||!dg)return;e.preventDefault();stage.querySelectorAll('.over').forEach(x=>x!==t&&x.classList.remove('over'));t.classList.add('over')});
+  stage.addEventListener('drop',e=>{const t=e.target.closest('.tile');if(!t||!dg)return;e.preventDefault();const a=S.chs.indexOf(dg),b=S.chs.indexOf(t.dataset.c);
+    if(a>-1&&b>-1&&a!==b){[S.chs[a],S.chs[b]]=[S.chs[b],S.chs[a]];if(S.main===dg||S.main===t.dataset.c){/* 主畫面跟著換位 */S.main=S.main===dg?t.dataset.c:dg}save();layout()}
+    stage.querySelectorAll('.tile').forEach(x=>x.classList.remove('over','drag'))});
+  document.getElementById('mvfs').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else wrap.requestFullscreen().catch(()=>{})}catch(e){}});
+  const sh=document.getElementById('mvshare');sh.addEventListener('click',async()=>{const u=`${location.origin}${location.pathname}?mv=${S.chs.join(',')}&l=${S.lay}#multi`;
+    try{await navigator.clipboard.writeText(u);sh.textContent='✅ 已複製連結'}catch(e){sh.textContent='連結：'+u}setTimeout(()=>sh.textContent='🔗 複製這組視角的連結',4000)});
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-mvadd]');if(a){add(a.dataset.mvadd);save()}});
+  document.addEventListener('twitch',e=>{st=e.detail.st||{};dots();if(e.detail.ok===false)showNote()});
+  const showNote=()=>{if(!CAN||(window.__tw&&window.__tw.ok===false)){note.hidden=false;note.innerHTML='這個版本的網站不能播放 Twitch。請到 <a href="https://luoluo1030.github.io/fifth_wheel/#multi">伍輪官網的多視角</a> 使用。'}};
+  if(window.__tw)st=window.__tw.st||{};
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)});
+  addEventListener('hashchange',sync);showNote();sync()}
 
 const clks=['clk','clk2'].map(i=>document.getElementById(i)).filter(Boolean);const tick=()=>{const t=new Intl.DateTimeFormat('zh-TW',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());clks.forEach(c=>c.textContent=t)};tick();setInterval(tick,15000);
 
