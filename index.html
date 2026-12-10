@@ -301,6 +301,9 @@ main{min-height:calc(100svh - 140px)}
 .ach i u{display:block;height:100%;background:var(--ink);border-radius:99px}
 .ach.full{color:var(--ink)}
 .g .hrs{font-size:13px;font-weight:700;color:var(--bark)}
+.gpc{display:grid;gap:3px;border:2px dashed var(--line);border-radius:10px;padding:8px 10px}
+.gpc b{font-size:13px}.gpc span{font-size:14px;line-height:1.4}.gpc small{font-size:12px;color:var(--soft);font-weight:700}
+.gpc i{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 25%,transparent);overflow:hidden}.gpc i u{display:block;height:100%;background:var(--pur)}
 .rvc{display:grid;gap:2px;text-align:left;border:2px solid var(--line);border-radius:10px;background:var(--ban);color:var(--banI);padding:8px 10px;cursor:pointer;font:inherit}
 .rvc b{font-size:13px}.rvc span{font-size:14px;line-height:1.4}.rvc i{font-style:normal;font-size:12px;font-weight:700;opacity:.75}
 .rvc:hover{box-shadow:3px 3px 0 var(--line)}.rvc:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
@@ -519,11 +522,15 @@ const G=[{"n":"Left 4 Dead","id":500,"h":0,"w":0,"last":"","t":["喪屍","合作
 const GS={count:438,hrs:7036,date:'2026-12-10'};
 const RV=[{"id":3588490,"r":5,"f":3,"s":"外星人醜得很厲害！","t":"","who":"珞珞","d":"2026-12-10"},{"id":1203620,"r":5,"f":0,"s":"超級好玩！正式版讚到不行！","t":"","who":"珞珞","d":"2026-12-10"}];
 const RVM={};RV.forEach(r=>{if(r&&r.id)RVM[r.id]=r});
+const GP=[];
+const GPM={};GP.forEach(r=>{if(r&&r.id)GPM[r.id]=r});
+const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
+const gpChip=g=>{const r=GPM[g.id];if(!r)return '';const pc=Math.max(0,Math.min(100,r.pc|0));return `<div class="gpc"><b>${GPI[r.st]||'🎮'} ${esc(r.st)}${r.who?`・${esc(r.who)}`:''}</b>${r.where?`<span>${esc(r.where)}</span>`:''}<i><u style="width:${pc}%"></u></i><small>${pc}%${r.d?`・${esc(r.d)} 更新`:''}</small></div>`};
 const stars=(n,mx,ch,off)=>ch.repeat(Math.max(0,Math.min(mx,n|0)))+(off?off.repeat(Math.max(0,mx-(n|0))):'');
 const rvChip=g=>{const r=RVM[g.id];return r?`<button type="button" class="rvc" data-rv="${g.id}"><b>💬 ${esc(r.who||'伍輪')}評：${stars(r.r,5,'⭐')}${r.f?` 💩×${r.f|0}`:''}</b>${r.s?`<span>${esc(r.s)}</span>`:''}<i>看完整評論 →</i></button>`:''};
 
 
-const FL=[['全部',()=>true],['近兩週有玩',g=>g.w>0],['今年玩過',g=>g.last>='2026-01-01'],['100 小時以上',g=>g.h>=6000],['模擬器',g=>/simulator|模擬/i.test(g.n)||(g.t||[]).some(x=>/模擬/.test(x))],['10 小時以下',g=>g.h>0&&g.h<600],['還沒玩',g=>g.h===0],['全成就達成 💯',g=>g.a&&g.a[0]===g.a[1]],['有評論 💬',g=>!!RVM[g.id]]];let so='last';
+const FL=[['全部',()=>true],['近兩週有玩',g=>g.w>0],['今年玩過',g=>g.last>='2026-01-01'],['100 小時以上',g=>g.h>=6000],['模擬器',g=>/simulator|模擬/i.test(g.n)||(g.t||[]).some(x=>/模擬/.test(x))],['10 小時以下',g=>g.h>0&&g.h<600],['還沒玩',g=>g.h===0],['全成就達成 💯',g=>g.a&&g.a[0]===g.a[1]],['有評論 💬',g=>!!RVM[g.id]],['正在玩 🎮',g=>GPM[g.id]&&GPM[g.id].st==='遊玩中'],['已破關 🏁',g=>GPM[g.id]&&(GPM[g.id].st==='已破關'||GPM[g.id].st==='全成就')]];let so='last';
 let fi=0;
 const fmt=d=>{if(!d)return '';const [yy,mm,da]=d.split('-');return `${yy}/${+mm}/${+da}`};
 const hr=m=>m>=60?Math.round(m/60).toLocaleString('en-US')+' 小時':m>0?'不到 1 小時':'';
@@ -536,7 +543,7 @@ const q=document.getElementById('q');
 const tsel=document.getElementById('tag');let tg='';{const c={};G.forEach(g=>(g.t||[]).forEach(x=>c[x]=(c[x]||0)+1));tsel.innerHTML+=Object.entries(c).filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<option value="${esc(k)}">${esc(k)}（${v}）</option>`).join('')}
 const pct=g=>g.a?g.a[0]/g.a[1]:-1;const ach=g=>g.a?`<div class="ach${g.a[0]===g.a[1]?' full':''}" title="成就 ${g.a[0]} / ${g.a[1]}">${g.a[0]===g.a[1]?'💯':'🏆'} ${g.a[0]}/${g.a[1]}<i><u style="width:${Math.round(pct(g)*100)}%"></u></i>${Math.round(pct(g)*100)}%</div>`:'';
 const tags=g=>(g.t&&g.t.length)?`<div class="tg">${g.t.slice(0,4).map(x=>`<button type="button" data-t="${esc(x)}" aria-pressed="${x===tg}">${esc(x)}</button>`).join('')}</div>`:'';
-const render=()=>{const s=q.value.trim().toLowerCase();const list=G.filter(FL[fi][1]).filter(g=>!tg||(g.t||[]).includes(tg)).filter(g=>!s||g.n.toLowerCase().includes(s)||(g.t||[]).some(x=>x.toLowerCase().includes(s))).sort(so==='h'?(a,b)=>b.h-a.h:so==='a'?(a,b)=>pct(b)-pct(a)||b.h-a.h:(a,b)=>b.last.localeCompare(a.last));document.getElementById('count').textContent=`${list.length} / ${G.length} 款`;document.getElementById('grid').innerHTML=list.length?list.map(g=>`<article class="g">${cover(g)}<b>${esc(g.n)}</b>${tags(g)}${ach(g)}${rvChip(g)}<span class="hrs">${g.h?`已玩 ${hr(g.h)}${g.w?`・近兩週 ${hr(g.w)}`:''}`:'還沒玩過，躺在遊戲庫裡'}</span><div class="ft"><span>${g.last?'最近遊玩 '+fmt(g.last):'從未開啟'}</span></div><a href="https://store.steampowered.com/app/${g.id}/">在 Steam 查看</a></article>`).join(''):'<p>找不到這款，可能猩猩還沒被它折磨過。</p>'};
+const render=()=>{const s=q.value.trim().toLowerCase();const list=G.filter(FL[fi][1]).filter(g=>!tg||(g.t||[]).includes(tg)).filter(g=>!s||g.n.toLowerCase().includes(s)||(g.t||[]).some(x=>x.toLowerCase().includes(s))).sort(so==='h'?(a,b)=>b.h-a.h:so==='a'?(a,b)=>pct(b)-pct(a)||b.h-a.h:(a,b)=>b.last.localeCompare(a.last));document.getElementById('count').textContent=`${list.length} / ${G.length} 款`;document.getElementById('grid').innerHTML=list.length?list.map(g=>`<article class="g">${cover(g)}<b>${esc(g.n)}</b>${tags(g)}${gpChip(g)}${ach(g)}${rvChip(g)}<span class="hrs">${g.h?`已玩 ${hr(g.h)}${g.w?`・近兩週 ${hr(g.w)}`:''}`:'還沒玩過，躺在遊戲庫裡'}</span><div class="ft"><span>${g.last?'最近遊玩 '+fmt(g.last):'從未開啟'}</span></div><a href="https://store.steampowered.com/app/${g.id}/">在 Steam 查看</a></article>`).join(''):'<p>找不到這款，可能猩猩還沒被它折磨過。</p>'};
 document.getElementById('sort').addEventListener('change',e=>{so=e.target.value;render()});
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fi=+b.dataset.i;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 q.addEventListener('input',render);
