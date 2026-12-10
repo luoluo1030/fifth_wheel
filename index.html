@@ -3,9 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta property="og:title" content="FIFTH WHEEL 伍輪">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FIFTH WHEEL 伍輪">
+<meta property="og:url" content="https://luoluo1030.github.io/fifth_wheel/">
+<meta property="og:image" content="https://luoluo1030.github.io/fifth_wheel/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FIFTH WHEEL 伍輪：珞珞與諾琳">
+<meta property="og:description" content="伍輪 Fifth Wheel：珞珞（猩猩）和諾琳（大狼）的 Twitch 實況團體。週表、直播中心與多視角、糞作遊戲圖鑑、歌回圖鑑、合作與 Media Kit 都在這裡。">
+<meta name="description" content="伍輪 Fifth Wheel：珞珞（猩猩）和諾琳（大狼）的 Twitch 實況團體。週表、直播中心與多視角、糞作遊戲圖鑑、歌回圖鑑、合作與 Media Kit 都在這裡。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://luoluo1030.github.io/fifth_wheel/og.png">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="artifact-thumbnail" href="og.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FIFTH WHEEL 伍輪</title>
-<meta name="claude:search" content="一位 Twitch 實況主的個人網站，主打開箱各種糞作模擬器遊戲。網站分成首頁、週表、關於、遊戲圖鑑、專案、合作等分頁，另有實況麻吉分頁；首頁含簡易週表、關於、合作與社群連結，有本週實況週表、串接 Steam 遊戲庫的遊戲圖鑑、伍輪 Fifth Wheel 團體介紹、合作委託說明與社群連結。香蕉黃配深棕色，主視覺是幾何風格的猩猩抱著搖桿坐在電視前，像遊戲實況主的 link-in-bio 加作品集網站。">
+<meta name="claude:search" content="Twitch 實況團體伍輪（Fifth Wheel）的官方網站，成員是珞珞與諾琳。可以看本週直播週表、即時直播卡片與多視角同時觀看、成員與實況夥伴介紹、Steam 遊戲圖鑑（含兩人共同遊戲庫）、歌回圖鑑，以及合作聯絡與 Media Kit。黃色漫畫貼紙風格，像實況主的個人官網或 Linktree。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -59,6 +73,8 @@ main{min-height:calc(100svh - 140px)}
 .nav nav a.adm{border:2px solid var(--banI);margin-left:6px;font-size:14px}
 @media(max-width:600px){.nav nav{margin-left:0;width:100%}.nav nav a{padding:6px 8px;font-size:14px}}
 </style>
+<style>.offi{background:#1b1410;color:#ffd23f;text-align:center;padding:8px 16px;font:700 14px "Noto Sans TC",sans-serif}.offi a{color:#fff;text-decoration:underline}</style>
+<div class="offi" id="offi" hidden>你正在看預覽版，直播、多視角和日曆訂閱請到 <a href="https://luoluo1030.github.io/fifth_wheel/">伍輪官網 luoluo1030.github.io/fifth_wheel</a></div>
 <header class="nav"><div class="wrap">
   <a class="logo lat" href="#home">FIFTH WHEEL <span style="font-family:'Noto Sans TC',sans-serif;font-weight:900">伍輪</span></a>
   <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#live" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></div></div><div class="dd"><a href="#games">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#songs">🎤 歌回圖鑑</a></div></div><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
@@ -178,6 +194,9 @@ main{min-height:calc(100svh - 140px)}
 </section>
 
 <style>
+.subc{margin:16px 0;padding:14px 16px;border:2px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ban) 18%,var(--card))}
+.subb{display:flex;gap:8px;flex-wrap:wrap}
+.subb .btn{font-size:14px;min-height:40px;padding:8px 12px}
 .mw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:16px 0 18px}
 .mw div{border:2px solid var(--line);border-radius:14px;padding:12px 10px;background:var(--card)}
 .mw div.off{background:transparent;border-style:dashed;color:var(--soft)}
@@ -326,6 +345,12 @@ main{min-height:calc(100svh - 140px)}
     <h3 style="font-size:20px;margin-bottom:12px">誰在開台</h3>
     <div id="legend"></div>
     <p style="color:var(--soft)">灰色是休假日。每列右邊的「加到日曆」會打開 Google 日曆，存成你自己的提醒。</p>
+    <div class="subc">
+      <h3 style="font-size:18px;margin:0 0 6px">📅 訂閱週表到你的日曆</h3>
+      <p style="color:var(--soft);margin:0 0 10px">訂閱一次就好，之後我們改週表，你的日曆會自己更新（日曆 App 通常幾小時同步一次）。</p>
+      <div class="subb"><a class="btn p" href="https://calendar.google.com/calendar/r?cid=webcal://luoluo1030.github.io/fifth_wheel/schedule.ics">Google 日曆訂閱</a><a class="btn" href="webcal://luoluo1030.github.io/fifth_wheel/schedule.ics">iPhone／Mac／Outlook</a><button class="btn" type="button" id="icscp">複製訂閱網址</button></div>
+      <p class="small" style="margin:8px 0 0">訂閱網址：<code id="icsu">https://luoluo1030.github.io/fifth_wheel/schedule.ics</code></p>
+    </div>
     <a class="btn" href="https://discord.gg/fifthwheel">加入伍輪 Discord 收開台通知</a>
   </aside>
 </div></section>
@@ -393,13 +418,17 @@ main{min-height:calc(100svh - 140px)}
 .gwho .chip{font-size:16px;padding:8px 16px}
 .gwho .chip[data-w="0"][aria-pressed="true"]{background:#b7b8ff;color:#1b1410}
 .gwho .chip[data-w="1"][aria-pressed="true"]{background:#ffb0b0;color:#1b1410}
+.gwho .chip[data-w="2"][aria-pressed="true"]{background:linear-gradient(90deg,#b7b8ff,#ffb0b0);color:#1b1410}
+.gco{margin-top:-4px}.gco[hidden]{display:none}.gco .chip{font-size:14px;padding:6px 14px}
+.coh{display:flex;gap:6px;flex-wrap:wrap}.coh i{font-style:normal;padding:2px 8px;border-radius:99px;border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:#1b1410}
 @media(max-width:760px){.recent{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band page" id="games"><div class="wrap">
   <h2>博物館</h2>
   <hr class="mdiv">
   <h3 style="font-size:clamp(24px,3vw,32px);margin:8px 0 10px">遊戲圖鑑</h3>
-  <div class="gwho" id="gwho" role="group" aria-label="切換誰的遊戲庫"><button class="chip" type="button" data-w="0" aria-pressed="true">🦍 珞珞</button><button class="chip" type="button" data-w="1" aria-pressed="false">🐺 諾琳</button></div>
+  <div class="gwho" id="gwho" role="group" aria-label="切換誰的遊戲庫"><button class="chip" type="button" data-w="0" aria-pressed="true">🦍 珞珞</button><button class="chip" type="button" data-w="1" aria-pressed="false">🐺 諾琳</button><button class="chip" type="button" data-w="2" aria-pressed="false">🦍＋🐺 共同遊戲庫</button></div>
+  <div class="gwho gco" id="gco" role="group" aria-label="共同遊戲庫篩選" hidden></div>
   <p class="lede" id="glede">猩猩 Steam 遊戲庫裡的每一款遊戲都在這裡，玩過的、買了還沒開的都有，時數不會說謊。</p>
   <h3 style="font-size:20px;margin-bottom:10px" id="grt">猩猩最近在受苦</h3>
   <div class="recent" id="recent"></div>
@@ -837,11 +866,11 @@ const G2=[{"n":"雀魂麻将(MahjongSoul)","id":1329410,"h":56088,"w":1112,"last
 const GS2={count:114,hrs:2579,date:'2026-12-10'};
 const RV=[{"id":3588490,"r":5,"f":3,"s":"haha！","t":"","who":"諾琳","d":"2026-12-10"},{"id":1203620,"r":5,"f":0,"s":"超級好玩！正式版讚到不行！","t":"","who":"珞珞","d":"2026-12-10"}];
 const RVM={};RV.forEach(r=>{if(r&&r.id)(RVM[r.id]=RVM[r.id]||[]).push(r)});
-const RVN=['珞珞','諾琳'];const rvOf=g=>{const a=RVM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||null};
+const RVN=['珞珞','諾琳'];const rvOf=g=>{const a=RVM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GP=[{"id":1203620,"st":"遊玩中","pc":90,"who":"伍輪全員","where":"餘燼搖籃探索中","d":"2026-12-10"}];
 const SG=[];
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
-const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||null};
+const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
 const gpChip=g=>{const r=gpOf(g);if(!r)return '';const pc=Math.max(0,Math.min(100,r.pc|0));return `<div class="gpc"><b>${GPI[r.st]||'🎮'} ${esc(r.st)}${r.who?`・${esc(r.who)}`:''}</b>${r.where?`<span>${esc(r.where)}</span>`:''}<i><u style="width:${pc}%"></u></i><small>${pc}%${r.d?`・${esc(r.d)} 更新`:''}</small></div>`};
 const stars=(n,mx,ch,off)=>ch.repeat(Math.max(0,Math.min(mx,n|0)))+(off?off.repeat(Math.max(0,mx-(n|0))):'');
@@ -855,14 +884,19 @@ const hr=m=>m>=60?Math.round(m/60).toLocaleString('en-US')+' 小時':m>0?'不到
 const steam=g=>g.id?'https://store.steampowered.com/app/'+g.id+'/':'https://store.steampowered.com/search/?term='+encodeURIComponent(g.en||g.zh);
 const CV=new Set([240720, 287980, 359840, 391540, 405640, 510420, 524220, 553420, 775500, 843380, 1084520, 1210320, 1213700, 1325860, 1504980, 1585220, 1775270, 1954200, 2138710, 2141730, 2285890, 3213850, 5173200, 500, 550, 620, 4000, 33230, 35000, 43160, 47890, 96000, 108600, 108710, 214340, 218620, 221380, 225080, 233860, 238320, 239030, 242760, 246620, 247080, 249050, 252490, 266840, 271590, 274520, 285900, 286160, 290340, 294100, 296470, 297130, 298110, 304930, 312660, 322330, 328080, 346110, 359550, 361420, 367450, 367520, 369990, 371660, 381210, 386940, 394690, 407530, 413150, 424840, 427410, 427730, 431240, 434730, 437920, 438740, 441010, 442070, 447150, 455120, 457140, 464920, 468920, 470220, 477160, 489630, 493340, 504230, 507010, 515960, 518790, 527230, 527450, 527710, 536270, 548430, 552500, 554620, 555220, 559650, 578080, 582660, 594650, 599140, 600480, 602960, 606150, 613100, 621060, 632300, 633360, 641320, 645630, 646570, 648800, 655790, 657200, 688130, 690830, 699130, 703080, 704850, 724930, 726110, 728880, 738520, 739630, 747200, 756800, 758190, 774181, 792300, 813780, 814300, 814380, 815370, 815420, 823130, 829590, 837880, 842180, 850190, 850320, 858590, 858810, 858820, 880940, 892970, 910880, 921570, 924140, 933110, 939850, 942970, 945360, 960090, 990080, 991170, 1016920, 1017900, 1027820, 1031120, 1040200, 1040230, 1051310, 1054490, 1075740, 1080010, 1080020, 1092790, 1097150, 1102190, 1108370, 1119730, 1121640, 1129580, 1133120, 1134700, 1145350, 1145360, 1147560, 1149620, 1161170, 1162520, 1167820, 1169040, 1172470, 1172620, 1194630, 1195290, 1203220, 1203620, 1206610, 1216710, 1217060, 1220010, 1221540, 1222670, 1222700, 1239320, 1243830, 1245620, 1260320, 1262460, 1269500, 1271700, 1273400, 1274570, 1276660, 1279240, 1281590, 1283400, 1290000, 1294660, 1296880, 1302240, 1304930, 1313140, 1322300, 1326470, 1329410, 1337010, 1374490, 1384380, 1392820, 1404660, 1414910, 1422450, 1424800, 1426210, 1432860, 1433570, 1435790, 1442430, 1446780, 1451940, 1466860, 1475460, 1487270, 1498140, 1509960, 1515210, 1520380, 1557580, 1562420, 1567020, 1568590, 1571440, 1599600, 1603180, 1607680, 1618540, 1621690, 1623730, 1627720, 1638220, 1647250, 1649950, 1673000, 1676840, 1679220, 1695840, 1708850, 1710750, 1712840, 1714250, 1715730, 1718130, 1726400, 1741160, 1755180, 1755300, 1761620, 1790340, 1794680, 1796200, 1807080, 1831830, 1850160, 1868140, 1916310, 1928980, 1934680, 1939970, 1961460, 1964040, 1966720, 1987080, 1999360, 2020710, 2061020, 2071500, 2074800, 2080690, 2084940, 2113850, 2114370, 2118130, 2119590, 2124780, 2133760, 2149010, 2154230, 2166060, 2166640, 2185840, 2197890, 2200780, 2208570, 2224790, 2246110, 2248330, 2249160, 2254990, 2281360, 2314180, 2314720, 2328540, 2343920, 2367230, 2376970, 2379810, 2382250, 2401680, 2411210, 2412960, 2423300, 2457580, 2475460, 2479810, 2497900, 2529170, 2530950, 2553050, 2559270, 2567870, 2576600, 2594540, 2600180, 2617700, 2620240, 2622000, 2622380, 2623090, 2637990, 2644470, 2653790, 2666510, 2670630, 2678990, 2683150, 2695940, 2698780, 2725090, 2736020, 2737070, 2742830, 2778610, 2802820, 2820200, 2834600, 2856030, 2878420, 2879840, 2881650, 2889120, 2890830, 2903560, 2904890, 2916430, 2923390, 2959610, 2963880, 2965660, 2968420, 2976890, 2981590, 2989860, 2998750, 3017580, 3038580, 3041230, 3059070, 3062930, 3069050, 3070070, 3075410, 3097560, 3098070, 3098890, 3122170, 3122460, 3158480, 3164500, 3237570, 3240220, 3241660, 3244220, 3300800, 3301530, 3344750, 3357250, 3408110, 3415230, 3416070, 3417410, 3445340, 3483740, 3521410, 3524750, 3543890, 3562200, 3569500, 3570070, 3576870, 3585800, 3588490, 3622640, 3624140, 3687470, 3771390, 3809110, 3823970, 3834090, 3883570, 3948580, 3949040, 4090360, 4098030, 4190710, 4193270, 4300090, 4381180, 4412320, 4962010]);
 const cover=g=>CV.has(g.id)?`<img class="cv" src="covers/${g.id}.jpg" alt="" loading="lazy" width="300" height="140">`:'<div class="cv no" aria-hidden="true">STEAM</div>';
-let D=G,DS=GS,WHO=0;
-const head=()=>{document.getElementById('recent').innerHTML=[...D].sort((a,b)=>(b.w||0)-(a.w||0)||b.last.localeCompare(a.last)).slice(0,3).map(g=>`<div class="rc">${cover(g)}<small>${g.w?'近兩週玩了 '+hr(g.w):'最近遊玩 '+fmt(g.last)}</small><b>${esc(g.n)}</b><span>總計 ${hr(g.h)}</span></div>`).join('');document.getElementById('gstat').textContent=`${WHO?'諾琳':'珞珞'}的 Steam 遊戲庫共 ${DS.count} 款，累計遊玩約 ${DS.hrs.toLocaleString('en-US')} 小時（${fmt(DS.date)}）${WHO?'，她的 Steam 沒有公開最近遊玩日期，所以依時數排列':''}`;};head();
+let D=G,DS=GS,WHO=0,CM='b';
+const GC=(()=>{const m2=new Map(G2.map(g=>[g.id,g])),m1=new Map(G.map(g=>[g.id,g]));const out=[];
+  G.forEach(a=>{const b=m2.get(a.id);out.push({n:a.n,id:a.id,t:(a.t&&a.t.length?a.t:(b&&b.t)||[]),h:(a.h||0)+(b?b.h||0:0),w:(a.w||0)+(b?b.w||0:0),last:a.last||'',hl:a.h||0,hn:b?b.h||0:null,own:b?'b':'l'})});
+  G2.forEach(b=>{if(!m1.has(b.id))out.push({n:b.n,id:b.id,t:b.t||[],h:b.h||0,w:b.w||0,last:'',hl:null,hn:b.h||0,own:'n'})});return out})();
+const GCN={b:GC.filter(g=>g.own==='b').length,l:GC.filter(g=>g.own==='l').length,n:GC.filter(g=>g.own==='n').length};
+const coHrs=g=>`<div class="coh"><i style="background:#b7b8ff">🦍 ${g.hl==null?'沒有':g.hl?hr(g.hl):'還沒玩'}</i><i style="background:#ffb0b0">🐺 ${g.hn==null?'沒有':g.hn?hr(g.hn):'還沒玩'}</i></div>`;
+const head=()=>{document.getElementById('recent').innerHTML=[...D].sort((a,b)=>(b.w||0)-(a.w||0)||b.last.localeCompare(a.last)).slice(0,3).map(g=>`<div class="rc">${cover(g)}<small>${g.w?'近兩週玩了 '+hr(g.w):'最近遊玩 '+fmt(g.last)}</small><b>${esc(g.n)}</b><span>總計 ${hr(g.h)}</span></div>`).join('');document.getElementById('gstat').textContent=WHO===2?`共同遊戲庫：兩人都有 ${GCN.b} 款、只有珞珞有 ${GCN.l} 款、只有諾琳有 ${GCN.n} 款（${fmt(GS.date)}）；最近遊玩日期只有珞珞的 Steam 有公開`:`${WHO?'諾琳':'珞珞'}的 Steam 遊戲庫共 ${DS.count} 款，累計遊玩約 ${DS.hrs.toLocaleString('en-US')} 小時（${fmt(DS.date)}）${WHO?'，她的 Steam 沒有公開最近遊玩日期，所以依時數排列':''}`;};head();
 const chips=document.getElementById('chips');chips.innerHTML=FL.map((f,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===0}">${f[0]}</button>`).join('');
 const q=document.getElementById('q');
 const tsel=document.getElementById('tag');let tg='';const tagOpts=()=>{const c={};D.forEach(g=>(g.t||[]).forEach(x=>c[x]=(c[x]||0)+1));tsel.innerHTML='<option value="">所有標籤</option>'+Object.entries(c).filter(e=>e[1]>=3).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<option value="${esc(k)}">${esc(k)}（${v}）</option>`).join('')};tagOpts();
 const pct=g=>g.a?g.a[0]/g.a[1]:-1;const ach=g=>g.a?`<div class="ach${g.a[0]===g.a[1]?' full':''}" title="成就 ${g.a[0]} / ${g.a[1]}">${g.a[0]===g.a[1]?'💯':'🏆'} ${g.a[0]}/${g.a[1]}<i><u style="width:${Math.round(pct(g)*100)}%"></u></i>${Math.round(pct(g)*100)}%</div>`:'';
 const tags=g=>(g.t&&g.t.length)?`<div class="tg">${g.t.slice(0,4).map(x=>`<button type="button" data-t="${esc(x)}" aria-pressed="${x===tg}">${esc(x)}</button>`).join('')}</div>`:'';
-const render=()=>{const s=q.value.trim().toLowerCase();const list=D.filter(FL[fi][1]).filter(g=>!tg||(g.t||[]).includes(tg)).filter(g=>!s||g.n.toLowerCase().includes(s)||(g.t||[]).some(x=>x.toLowerCase().includes(s))).sort(so==='h'?(a,b)=>b.h-a.h:so==='a'?(a,b)=>pct(b)-pct(a)||b.h-a.h:(a,b)=>b.last.localeCompare(a.last)||b.h-a.h);document.getElementById('count').textContent=`${list.length} / ${D.length} 款`;document.getElementById('grid').innerHTML=list.length?list.map(g=>`<article class="g">${cover(g)}<b>${esc(g.n)}</b>${tags(g)}${gpChip(g)}${ach(g)}${rvChip(g)}<span class="hrs">${g.h?`已玩 ${hr(g.h)}${g.w?`・近兩週 ${hr(g.w)}`:''}`:'還沒玩過，躺在遊戲庫裡'}</span><div class="ft"><span>${g.last?'最近遊玩 '+fmt(g.last):g.h?'':'從未開啟'}</span></div><a href="https://store.steampowered.com/app/${g.id}/">在 Steam 查看</a></article>`).join(''):`<p>找不到這款，可能${WHO?'大狼':'猩猩'}還沒被它折磨過。</p>`};
+const render=()=>{const s=q.value.trim().toLowerCase();const list=D.filter(FL[fi][1]).filter(g=>!tg||(g.t||[]).includes(tg)).filter(g=>!s||g.n.toLowerCase().includes(s)||(g.t||[]).some(x=>x.toLowerCase().includes(s))).sort(so==='h'?(a,b)=>b.h-a.h:so==='a'?(a,b)=>pct(b)-pct(a)||b.h-a.h:(a,b)=>b.last.localeCompare(a.last)||b.h-a.h);document.getElementById('count').textContent=`${list.length} / ${D.length} 款`;document.getElementById('grid').innerHTML=list.length?list.map(g=>`<article class="g">${cover(g)}<b>${esc(g.n)}</b>${tags(g)}${gpChip(g)}${ach(g)}${rvChip(g)}${g.own?coHrs(g):`<span class="hrs">${g.h?`已玩 ${hr(g.h)}${g.w?`・近兩週 ${hr(g.w)}`:''}`:'還沒玩過，躺在遊戲庫裡'}</span>`}<div class="ft"><span>${g.last?'最近遊玩 '+fmt(g.last):g.h?'':'從未開啟'}</span></div><a href="https://store.steampowered.com/app/${g.id}/">在 Steam 查看</a></article>`).join(''):`<p>找不到這款，可能${WHO?'大狼':'猩猩'}還沒被它折磨過。</p>`};
 document.getElementById('sort').addEventListener('change',e=>{so=e.target.value;render()});
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fi=+b.dataset.i;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 q.addEventListener('input',render);
@@ -873,12 +907,15 @@ tsel.addEventListener('change',e=>{tg=e.target.value;render()});
     document.getElementById('rvb').innerHTML=`<h3 id="rvt">${esc(g.n)}</h3><p class="sc">推薦度 ${stars(r.r,5,'⭐','☆')}　糞作指數 ${r.f?stars(r.f,5,'💩'):'0（意外地正常）'}</p>${r.s?`<blockquote>${esc(r.s)}</blockquote>`:''}${r.t?`<p class="tx">${esc(r.t)}</p>`:''}<p class="by">— ${esc(r.who||'伍輪')}${r.d?`・${esc(r.d)}`:''}</p>`;
     if(d.showModal)d.showModal();else d.setAttribute('open','')})}
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.tg button');if(!b)return;tg=tg===b.dataset.t?'':b.dataset.t;tsel.value=tg;if(tsel.value!==tg){tsel.insertAdjacentHTML('beforeend',`<option value="${esc(tg)}">${esc(tg)}</option>`);tsel.value=tg}render();document.getElementById('count').scrollIntoView({block:'nearest',behavior:'smooth'})});
-{const gw=document.getElementById('gwho');const T=[['猩猩 Steam 遊戲庫裡的每一款遊戲都在這裡，玩過的、買了還沒開的都有，時數不會說謊。','猩猩最近在受苦'],['大狼 Steam 遊戲庫裡的每一款遊戲都在這裡，一起受苦的、自己偷玩的都有，時數不會說謊。','大狼最近在受苦']];
-  const setWho=w=>{WHO=w;D=w?G2:G;DS=w?GS2:GS;gw.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.w==w));document.getElementById('glede').textContent=T[w][0];document.getElementById('grt').textContent=T[w][1];
+{const gw=document.getElementById('gwho');const T=[['猩猩 Steam 遊戲庫裡的每一款遊戲都在這裡，玩過的、買了還沒開的都有，時數不會說謊。','猩猩最近在受苦'],['大狼 Steam 遊戲庫裡的每一款遊戲都在這裡，一起受苦的、自己偷玩的都有，時數不會說謊。','大狼最近在受苦'],['兩個人的 Steam 遊戲庫疊在一起：連動要挑遊戲先看這裡，誰玩比較久、誰還沒買，一眼就知道。','兩個人最近都在玩']];
+  const gco=document.getElementById('gco');const CMS=[['b','🤝 兩人都有'],['l','🦍 只有珞珞有'],['n','🐺 只有諾琳有']];
+  const drawCo=()=>{gco.innerHTML=CMS.map(([k,l])=>`<button class="chip" type="button" data-cm="${k}" aria-pressed="${CM===k}">${l}（${GCN[k]}）</button>`).join('')};
+  const setWho=w=>{WHO=w;D=w===2?GC.filter(g=>g.own===CM):w?G2:G;DS=w===2?{count:D.length,hrs:Math.round(D.reduce((n,g)=>n+g.h,0)/60),date:GS.date}:w?GS2:GS;gco.hidden=w!==2;if(w===2)drawCo();gw.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.w==w));document.getElementById('glede').textContent=T[w][0];document.getElementById('grt').textContent=T[w][1];
     const hasLast=D.some(g=>g.last);if(!hasLast&&so==='last'){so='h';document.getElementById('sort').value='h'}else if(hasLast&&so==='h'&&!w){}
     document.querySelector('#sort option[value="last"]').hidden=!hasLast;chips.querySelectorAll('.chip').forEach(c=>{if(+c.dataset.i===2)c.hidden=!hasLast});if(fi===2&&!hasLast){fi=0;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==='0'))}
     tg='';tagOpts();tsel.value='';head();render()};
-  gw.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setWho(+b.dataset.w)})}
+  gw.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setWho(+b.dataset.w)});
+  gco.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;CM=b.dataset.cm;setWho(2)})}
 render();
 const PG=[...document.querySelectorAll('.page')].map(x=>x.id);
 const HS=[...document.querySelectorAll('.page-home[id]')].map(x=>x.id);
@@ -900,6 +937,8 @@ const MK2={date:'2026-12-10',twitch:507,yt:193,x:423};
   const [yy,mm,dd]=MK.date.split('-');document.getElementById('mkd').textContent=`數據截至 ${yy}/${+mm}/${+dd}，每週更新一次。珞珞的 X 依平台顯示為約略數字。`}
 const cpm=document.getElementById('cpm');cpm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cheryl.hsieh.1030@gmail.com');cpm.textContent='已複製'}catch(e){cpm.textContent='請手動複製'}setTimeout(()=>cpm.textContent='複製信箱',2000)});
 window.addEventListener('hashchange',go);go();
+{const b=document.getElementById('icscp');if(b)b.addEventListener('click',async()=>{const u=document.getElementById('icsu').textContent;try{await navigator.clipboard.writeText(u);b.textContent='✅ 已複製'}catch(e){b.textContent='請手動複製下面的網址'}setTimeout(()=>b.textContent='複製訂閱網址',3000)})}
+if(/claude/i.test(location.hostname)){const o=document.getElementById('offi');o.hidden=false;o.querySelector('a').href='https://luoluo1030.github.io/fifth_wheel/'+location.hash}
 {/* 歌回圖鑑 */
   const L=Array.isArray(SG)?SG.filter(x=>x&&x.t):[];const LC={'中文':'#ffd23f','日文':'#ffb0b0','英文':'#b7b8ff','韓文':'#9fe0c9','台語':'#ffcf99','粵語':'#e6b3ff','其他':'#dddddd'};
   const last=r=>(r.p||[]).map(x=>x.d||'').sort().pop()||'';const cnt=r=>(r.p||[]).length;
