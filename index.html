@@ -564,7 +564,7 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
         const b=document.createElement('span');b.className='lvb';sc.append(b,f);dot&&dot.classList.add('live');}
       sc.querySelector('.lvb').textContent='🔴 LIVE・已開台 '+up;A.textContent='🔴 現在正在直播！';B.textContent='已開台 '+up+'，直接在這裡看，或到 Twitch 一起聊天';on[L.c]=1}
     else if(on[L.c]){sc.classList.remove('is-live');sc.querySelectorAll('iframe,.lvb').forEach(x=>x.remove());dot&&dot.classList.remove('live');if(A.dataset.o!=null){A.textContent=A.dataset.o;B.textContent=B.dataset.o}delete on[L.c]}};
-  const zh=t=>t.replace(/(\d+) hours?/,'$1 小時').replace(/(\d+) minutes?/,'$1 分').replace(/(\d+) seconds?/,'$1 秒').replace(/,\s*/g,' ');
+  const zh=t=>t.replace(/(\d+) hours?/,'$1 小時').replace(/(\d+) minutes?/,'$1 分').replace(/,?\s*\d+ seconds?/,'').replace(/,\s*/g,' ').trim()||'剛開台';
   const check=async()=>{let ok=false;const was=Object.keys(on).length;
     for(const L of LV){try{const r=await fetch('https://decapi.me/twitch/uptime/'+L.c,{cache:'no-store'});if(!r.ok)continue;const t=(await r.text()).trim();ok=true;
       const up=!/offline|error|not found|invalid/i.test(t)&&/\d/.test(t);const was1=!!on[L.c];set(L,up?zh(t):'');if(up&&!was1&&hero.goTo)hero.goTo(L.s)}catch(e){}}
