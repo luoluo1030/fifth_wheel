@@ -61,7 +61,7 @@ main{min-height:calc(100svh - 140px)}
 </style>
 <header class="nav"><div class="wrap">
   <a class="logo lat" href="#home">FIFTH WHEEL <span style="font-family:'Noto Sans TC',sans-serif;font-weight:900">伍輪</span></a>
-  <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#live" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></div></div><a href="#games">遊戲圖鑑</a><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
+  <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#live" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></div></div><div class="dd"><a href="#games">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#songs">🎤 歌回圖鑑</a></div></div><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
 </div></header>
 
 <style>
@@ -396,7 +396,9 @@ main{min-height:calc(100svh - 140px)}
 @media(max-width:760px){.recent{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band page" id="games"><div class="wrap">
-  <h2>遊戲圖鑑</h2>
+  <h2>博物館</h2>
+  <nav class="ptabs" aria-label="博物館分頁"><a href="#games">🎮 遊戲圖鑑</a><a href="#songs">🎤 歌回圖鑑</a></nav>
+  <h3 style="font-size:clamp(24px,3vw,32px);margin:8px 0 10px">遊戲圖鑑</h3>
   <div class="gwho" id="gwho" role="group" aria-label="切換誰的遊戲庫"><button class="chip" type="button" data-w="0" aria-pressed="true">🦍 珞珞</button><button class="chip" type="button" data-w="1" aria-pressed="false">🐺 諾琳</button></div>
   <p class="lede" id="glede">猩猩 Steam 遊戲庫裡的每一款遊戲都在這裡，玩過的、買了還沒開的都有，時數不會說謊。</p>
   <h3 style="font-size:20px;margin-bottom:10px" id="grt">猩猩最近在受苦</h3>
@@ -421,6 +423,47 @@ main{min-height:calc(100svh - 140px)}
 .proj ul{margin:8px 0 0;padding-left:20px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.sgst{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 18px}
+.sgst div{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:10px 16px;box-shadow:3px 3px 0 var(--line);min-width:120px}
+.sgst b{display:block;font:900 clamp(24px,3vw,30px)/1.1 "Noto Sans TC",sans-serif}
+.sgst span{font-size:13px;color:var(--soft)}
+.sgtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.sgtools input{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 14px;font:16px "Noto Sans TC",sans-serif;background:var(--card);color:var(--ink);flex:1 1 220px;max-width:340px}
+.sgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.sc{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:4px 4px 0 var(--line)}
+.disc{grid-row:span 3;width:64px;height:64px;border-radius:50%;border:2px solid var(--line);background:radial-gradient(circle,var(--dc) 0 16%,#1b1410 17% 21%,#2a221c 22% 40%,#3a3029 41% 42%,#2a221c 43% 60%,#3a3029 61% 62%,#2a221c 63%);box-shadow:2px 2px 0 var(--line)}
+.sc:hover .disc{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sc h4{margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.sc h4 button{all:unset;cursor:pointer}.sc h4 button:hover{text-decoration:underline}.sc h4 button:focus-visible{outline:3px solid var(--pur);outline-offset:2px;border-radius:4px}
+.sc .ar{color:var(--soft);font-size:14px}
+.sc .tg{grid-column:2}
+.scm{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:2px dashed color-mix(in srgb,var(--line) 30%,transparent)}
+.scm .n{font-weight:900;font-size:15px}.scm small{color:var(--soft)}
+.scm a{margin-left:auto;font-weight:700;color:var(--purI);text-decoration:none;white-space:nowrap}
+.scm a:hover{text-decoration:underline}
+.sgd ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;max-height:50vh;overflow:auto}
+.sgd li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed color-mix(in srgb,var(--line) 30%,transparent);padding:6px 0}
+@media(prefers-reduced-motion:reduce){.sc:hover .disc{animation:none}}
+</style>
+<section class="band page" id="songs"><div class="wrap">
+  <h2>博物館</h2>
+  <nav class="ptabs" aria-label="博物館分頁"><a href="#games">🎮 遊戲圖鑑</a><a href="#songs">🎤 歌回圖鑑</a></nav>
+  <h3 style="font-size:clamp(24px,3vw,32px);margin:8px 0 6px">歌回圖鑑</h3>
+  <p class="lede">伍輪歌唱擔當大狼唱過的每一首歌都收在這裡：唱了幾次、最近什麼時候唱、哪一場可以回去聽。</p>
+  <div class="sgst" id="sgst"></div>
+  <div class="sgtools">
+    <input id="sgq2" type="search" placeholder="搜尋歌名或原唱" aria-label="搜尋歌名或原唱">
+    <div id="sgch" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    <select id="sgso" class="chip" aria-label="排序"><option value="last">最近唱過</option><option value="n">唱最多次</option><option value="t">歌名</option></select>
+    <span class="count" id="sgcnt"></span>
+  </div>
+  <div class="sgg" id="sgg"></div>
+  <dialog class="rvd sgd" id="sgd" aria-labelledby="sgdt"><div id="sgdb"></div><button type="button" class="btn" id="sgdx">關閉</button></dialog>
+  <p class="small">歌單由伍輪成員在後台維護，每天自動同步。</p>
+</div></section>
+
 <section class="proj band page" id="projects"><div class="wrap">
   <h2>專案與伺服器</h2>
   <p class="lede">長期企劃和聯動都記在這。</p>
@@ -695,6 +738,7 @@ showNext(nextFor(s=>inSlot(s,'l')),'nx','nxs');showNext(nextFor(s=>inSlot(s,'n')
   if(window.__tw)take(window.__tw);else draw();
   setTimeout(()=>{if(ok===null){ok=false;draw()}},12000)}
 
+
 {/* 關於伍輪：直播狀態與下次開台 */
   const lv=st=>document.querySelectorAll('.pc[data-ch]').forEach(c=>{const on=!!(st&&st[c.dataset.ch]);c.querySelector('.pclive').hidden=!on});
   document.addEventListener('twitch',e=>lv(e.detail.st));if(window.__tw)lv(window.__tw.st);
@@ -794,6 +838,7 @@ const RV=[{"id":3588490,"r":5,"f":3,"s":"外星人醜得很厲害！","t":"","wh
 const RVM={};RV.forEach(r=>{if(r&&r.id)(RVM[r.id]=RVM[r.id]||[]).push(r)});
 const RVN=['珞珞','諾琳'];const rvOf=g=>{const a=RVM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||null};
 const GP=[{"id":1203620,"st":"遊玩中","pc":90,"who":"伍輪全員","where":"餘燼搖籃探索中","d":"2026-12-10"}];
+const SG=[];
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
 const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||null};
 const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
@@ -854,6 +899,32 @@ const MK2={date:'2026-12-10',twitch:507,yt:193,x:423};
   const [yy,mm,dd]=MK.date.split('-');document.getElementById('mkd').textContent=`數據截至 ${yy}/${+mm}/${+dd}，每週更新一次。珞珞的 X 依平台顯示為約略數字。`}
 const cpm=document.getElementById('cpm');cpm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cheryl.hsieh.1030@gmail.com');cpm.textContent='已複製'}catch(e){cpm.textContent='請手動複製'}setTimeout(()=>cpm.textContent='複製信箱',2000)});
 window.addEventListener('hashchange',go);go();
+{/* 歌回圖鑑 */
+  const L=Array.isArray(SG)?SG.filter(x=>x&&x.t):[];const LC={'中文':'#ffd23f','日文':'#ffb0b0','英文':'#b7b8ff','韓文':'#9fe0c9','台語':'#ffcf99','粵語':'#e6b3ff','其他':'#dddddd'};
+  const last=r=>(r.p||[]).map(x=>x.d||'').sort().pop()||'';const cnt=r=>(r.p||[]).length;
+  const lastU=r=>{const x=[...(r.p||[])].filter(x=>x.u&&/^https:\/\//.test(x.u)).sort((a,b)=>(b.d||'').localeCompare(a.d||''))[0];return x?x.u:''};
+  const box=document.getElementById('sgg'),q=document.getElementById('sgq2'),so=document.getElementById('sgso'),ch=document.getElementById('sgch');let lf='';
+  const total=L.reduce((n,r)=>n+cnt(r),0);const lastAll=L.map(last).sort().pop()||'';
+  document.getElementById('sgst').innerHTML=`<div><b>${L.length}</b><span>首歌</span></div><div><b>${total}</b><span>次演唱</span></div><div><b>${lastAll?fmt(lastAll):'—'}</b><span>最近一次歌回</span></div>`;
+  const langs=[...new Set(L.map(r=>r.l||'其他'))];
+  ch.innerHTML=['全部',...langs].map((x,i)=>`<button class="chip" type="button" data-l="${i?esc(x):''}" aria-pressed="${!i}">${esc(x)}</button>`).join('');
+  const draw=()=>{const s=q.value.trim().toLowerCase();const k=so.value;
+    const list=L.filter(r=>!lf||(r.l||'其他')===lf).filter(r=>!s||(r.t||'').toLowerCase().includes(s)||(r.a||'').toLowerCase().includes(s)||(r.g||[]).some(x=>x.toLowerCase().includes(s)))
+      .sort(k==='n'?(a,b)=>cnt(b)-cnt(a)||last(b).localeCompare(last(a)):k==='t'?(a,b)=>(a.t||'').localeCompare(b.t||'','zh-Hant'):(a,b)=>last(b).localeCompare(last(a))||cnt(b)-cnt(a));
+    document.getElementById('sgcnt').textContent=L.length?`${list.length} / ${L.length} 首`:'';
+    if(!L.length){box.innerHTML='<p class="lvo" style="grid-column:1/-1">大狼的歌單還在整理中，敬請期待 🎤</p>';return}
+    box.innerHTML=list.length?list.map(r=>{const u=lastU(r),i=L.indexOf(r);return `<article class="sc" style="--dc:${LC[r.l]||LC['其他']}"><div class="disc" aria-hidden="true"></div>
+      <h4><button type="button" data-sg="${i}">${esc(r.t)}</button></h4><span class="ar">${r.a?esc(r.a):'原唱未填'}${r.who&&r.who!=='諾琳'?'・'+esc(r.who)+'唱':''}</span>
+      <div class="tg">${[r.l||'其他',...(r.g||[])].slice(0,4).map(x=>`<button type="button" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <div class="scm"><span class="n">🎤 唱過 ${cnt(r)} 次</span>${last(r)?`<small>最近 ${fmt(last(r))}</small>`:''}${u?`<a href="${esc(u)}">▶ 回去聽</a>`:''}</div></article>`}).join(''):'<p>找不到這首，可能大狼還沒唱過，敲碗看看？</p>'};
+  q.addEventListener('input',draw);so.addEventListener('change',draw);
+  ch.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lf=b.dataset.l;ch.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+  const d=document.getElementById('sgd');document.getElementById('sgdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  box.addEventListener('click',e=>{const t=e.target.closest('.tg [data-t]');if(t){q.value=t.dataset.t;const lb=[...ch.querySelectorAll('[data-l]')].find(x=>x.dataset.l===t.dataset.t);if(lb){q.value='';lb.click()}else draw();return}
+    const b=e.target.closest('[data-sg]');if(!b)return;const r=L[+b.dataset.sg];if(!r)return;const ps=[...(r.p||[])].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
+    document.getElementById('sgdb').innerHTML=`<h3 id="sgdt">${esc(r.t)}</h3><p style="color:var(--soft);margin:4px 0">${r.a?esc(r.a)+'・':''}${esc(r.l||'')}${(r.g||[]).length?'・'+esc(r.g.join('、')):''}</p><p><b>🎤 總共唱過 ${ps.length} 次</b></p>${ps.length?`<ul>${ps.map(x=>`<li><span>${fmt(x.d)}</span>${x.u&&/^https:\/\//.test(x.u)?`<a href="${esc(x.u)}">▶ 回去聽這場</a>`:'<span style="color:var(--soft)">沒有存檔連結</span>'}</li>`).join('')}</ul>`:''}`;
+    if(d.showModal)d.showModal();else d.setAttribute('open','')});
+  draw()}
 }
 </script>
 </body>
