@@ -77,7 +77,7 @@ main{min-height:calc(100svh - 140px)}
 <div class="offi" id="offi" hidden>你正在看預覽版，直播、多視角和日曆訂閱請到 <a href="https://luoluo1030.github.io/fifth_wheel/">伍輪官網 luoluo1030.github.io/fifth_wheel</a></div>
 <header class="nav"><div class="wrap">
   <a class="logo lat" href="#home">FIFTH WHEEL <span style="font-family:'Noto Sans TC',sans-serif;font-weight:900">伍輪</span></a>
-  <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#live" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></div></div><div class="dd"><a href="#games">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#kuso">🏆 糞作鑑定所</a><a href="#songs">🎤 歌回圖鑑</a></div></div><a href="#fans">粉絲專區</a><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
+  <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#live" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></div></div><div class="dd"><a href="#games">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#kuso">🏆 糞作鑑定所</a><a href="#songs">🎤 歌回圖鑑</a><a href="#pets">🐾 動物夥伴圖鑑</a></div></div><a href="#fans">粉絲專區</a><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
 </div></header>
 
 <style>
@@ -628,6 +628,56 @@ main{min-height:calc(100svh - 140px)}
 .kc q{display:block;font-size:15px;margin-top:4px}
 @media(max-width:760px){.kc{grid-template-columns:48px minmax(0,1fr)}.kc .cv{display:none}.kb5{grid-template-columns:repeat(3,minmax(0,1fr))}.kc .rk{width:44px;height:44px;font-size:18px}}
 </style>
+<style>
+.ptg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;margin-top:18px}
+.ptc{display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);overflow:hidden;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.ptc:hover,.ptc:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--line)}
+.ptph{position:relative;aspect-ratio:4/3;background:var(--c,#ffd23f);border-bottom:2px solid var(--line);overflow:hidden;
+  background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,#1b1410 12%,transparent) 2.5px,transparent 3px);background-size:22px 22px}
+.ptph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.ptph img.h2{opacity:0}
+.ptc:hover .ptph img.h2,.ptc:focus-visible .ptph img.h2,.pthero .ptph:hover img.h2{opacity:1}
+.ptph .ne{position:absolute;inset:0;display:grid;place-items:center;font-size:72px}
+.ptst{position:absolute;left:12px;top:12px;padding:3px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 13px "Noto Sans TC",sans-serif}
+.ptb{padding:16px 20px 20px;display:grid;gap:8px}
+.ptb h3{margin:0;font-size:24px;line-height:1.15}
+.ptb .ttl{justify-self:start;padding:3px 12px;border-radius:99px;background:var(--c,#ffd23f);color:#1b1410;border:2px solid var(--line);font-weight:700;font-size:14px}
+.ptf{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 0;padding-top:10px;border-top:2px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+.ptf div{min-width:0}.ptf dt{font-size:12px;color:var(--soft);font-weight:700}.ptf dd{margin:0;font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.ptf .w{grid-column:1/-1}
+.pthero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin-top:12px}
+.pthero .ptph{border:2px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line)}
+.pthero .ptf{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pttags{display:flex;gap:6px;flex-wrap:wrap}.pttags span{padding:2px 10px;border:1.5px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;background:var(--bg)}
+.ptintro{white-space:pre-line;line-height:1.8;margin:4px 0 0}
+.pwall{columns:4 200px;column-gap:12px;margin-top:14px}
+.pwall button{display:block;width:100%;margin:0 0 12px;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);cursor:zoom-in;break-inside:avoid;box-shadow:3px 3px 0 var(--line);text-align:left;font:inherit;color:var(--ink)}
+.pwall img{display:block;width:100%;height:auto}
+.pwall span{display:block;padding:6px 10px;font-size:13px}
+.pdl{display:grid;gap:16px;margin-top:14px}
+.pde{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:16px 20px}
+.pde time{font-weight:700;color:var(--soft);font-size:14px}.pde h4{margin:2px 0 6px;font-size:19px}
+.pde p{white-space:pre-line;line-height:1.8;margin:0}
+.pde .dph{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pde .dph button{padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;background:none}
+.pde .dph img{display:block;width:120px;height:90px;object-fit:cover}
+.ptnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+#plb{max-width:min(96vw,1100px);padding:0;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+#plb::backdrop{background:rgba(20,14,10,.78)}
+#plb img{display:block;max-width:100%;max-height:78vh;margin:auto}
+#plb .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:2px solid var(--line)}
+#plb .bar p{flex:1;margin:0;font-size:14px}
+@media(max-width:760px){.pthero{grid-template-columns:minmax(0,1fr)}.pthero .ptf{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band page" id="pets"><div class="wrap">
+  <h2>博物館</h2>
+  <hr class="mdiv">
+  <h3 style="font-size:clamp(24px,3vw,32px);margin:8px 0 6px">動物夥伴圖鑑</h3>
+  <p class="lede">伍輪家裡真正的主子們。滑過卡片看看另一面，點進去有相片牆和日記。</p>
+  <div class="ptg" id="ptg"></div>
+</div></section>
+<section class="band page" id="petp"><div class="wrap" id="ptd"></div></section>
+<dialog id="plb" aria-label="照片"><img id="plbi" alt=""><div class="bar"><button class="btn" type="button" id="plbp" aria-label="上一張">◀</button><p id="plbc"></p><button class="btn" type="button" id="plbn" aria-label="下一張">▶</button><button class="btn" type="button" id="plbx">關閉</button></div></dialog>
 <section class="band page" id="kuso"><div class="wrap">
   <h2>博物館</h2>
   <hr class="mdiv">
@@ -1045,6 +1095,9 @@ const AU={};
 const FAN={};
 const WL=[{"n":"Hand Simulator","v":1000,"st":"已受苦","src":"觀眾推薦","to":"伍輪全員","tag":"模擬器、搞笑、多人","note":"珞主播是這個遊戲的PRO","id":657200}];
 const RQ=[{"t":"路過人間","a":"郁可唯","v":1000,"st":"下次歌回","note":"到底要唱幾次•_ゝ•"}];
+const PETS=[];
+const PPH=[];
+const PDI=[];
 const WC={"songRules":["同一首一個月內只算一票"]};
 const FORMS={"wish":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSfIQRW7N15DR9feF2yYvRF_KjAXLJMHnPuU08tb1877pwlgNg/formResponse","f":{"n":"entry.37841017","to":"entry.396864526","u":"entry.884677392","why":"entry.733117326","nick":"entry.1358191768"}},"song":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSesvfJm7nAGITA9P9nb7tYiS-gS4V_grXixQEUHvDm9aEtybQ/formResponse","f":{"t":"entry.52225399","a":"entry.369955110","why":"entry.881849212","nick":"entry.2074841981"}}};
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
@@ -1098,7 +1151,7 @@ render();
 const PG=[...document.querySelectorAll('.page')].map(x=>x.id);
 const HS=[...document.querySelectorAll('.page-home[id]')].map(x=>x.id);
 const AL={buddies:'crew',about:'crew'};
-const go=()=>{const h=location.hash.slice(1);const id=PG.includes(h)?h:(AL[h]||'home');const sub=HS.includes(h)?h:'';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('.page-home').forEach(x=>x.classList.toggle('on',id==='home'));document.querySelectorAll('.nav nav a').forEach(a=>a.getAttribute('href')==='#'+(sub||id)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('.nav .dd').forEach(d=>{if(d.querySelector('.sub a[aria-current]'))d.querySelector(':scope>a').setAttribute('aria-current','page')});document.querySelectorAll('.ptabs a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(sub)document.getElementById(sub).scrollIntoView();else if(AL[h]&&document.getElementById(h))document.getElementById(h).scrollIntoView();else window.scrollTo(0,0)};
+const go=()=>{const h=location.hash.slice(1);const isPet=h.startsWith('pet/');const id=isPet?'petp':PG.includes(h)?h:(AL[h]||'home');if(isPet&&window.__petShow)window.__petShow(decodeURIComponent(h.slice(4)));const sub=HS.includes(h)?h:'';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));document.querySelectorAll('.page-home').forEach(x=>x.classList.toggle('on',id==='home'));document.querySelectorAll('.nav nav a').forEach(a=>a.getAttribute('href')==='#'+(sub||(id==='petp'?'pets':id))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelectorAll('.nav .dd').forEach(d=>{if(d.querySelector('.sub a[aria-current]'))d.querySelector(':scope>a').setAttribute('aria-current','page')});document.querySelectorAll('.ptabs a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(sub)document.getElementById(sub).scrollIntoView();else if(AL[h]&&document.getElementById(h))document.getElementById(h).scrollIntoView();else window.scrollTo(0,0)};
 const DDS=[...document.querySelectorAll('.nav .dd')];const dset=(d,o)=>DDS.forEach(x=>{const on=x===d&&o;x.querySelector('.sub').classList.toggle('on',on);x.querySelector(':scope>button').setAttribute('aria-expanded',on)});
 DDS.forEach(d=>{const b=d.querySelector(':scope>button'),m=d.querySelector('.sub');b.addEventListener('click',e=>{e.stopPropagation();dset(d,!m.classList.contains('on'))});
   m.addEventListener('click',e=>{dset(null,false);const l=e.target.closest('a');if(l&&l.getAttribute('href')===location.hash)go()})});
@@ -1115,6 +1168,43 @@ const MK2={date:'2026-12-10',twitch:507,yt:193,x:423};
   const [yy,mm,dd]=MK.date.split('-');document.getElementById('mkd').textContent=`數據截至 ${yy}/${+mm}/${+dd}，每週更新一次。珞珞的 X 依平台顯示為約略數字。`}
 const cpm=document.getElementById('cpm');cpm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cheryl.hsieh.1030@gmail.com');cpm.textContent='已複製'}catch(e){cpm.textContent='請手動複製'}setTimeout(()=>cpm.textContent='複製信箱',2000)});
 window.addEventListener('hashchange',go);go();
+{/* 動物夥伴圖鑑 */
+  const IMG=u=>/^pets\/[\w-]+\.(jpg|jpeg|png|webp)$/.test(u||'')?u:'';
+  const P=(Array.isArray(PETS)?PETS:[]).filter(x=>x&&x.id&&x.name);
+  const PH=(Array.isArray(PPH)?PPH:[]).filter(x=>x&&IMG(x.src));
+  const DI=(Array.isArray(PDI)?PDI:[]).filter(x=>x&&x.pet);
+  const col=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#ffd23f';
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
+  const ageOf=p=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p.bday||'');if(!m)return p.age||'';const end=(/^\d{4}-\d{2}-\d{2}$/.test(p.rip||'')?p.rip:today).split('-').map(Number);
+    let mo=(end[0]-+m[1])*12+(end[1]-+m[2]);if(end[2]<+m[3])mo--;if(mo<0)return '';const y=Math.floor(mo/12),r=mo%12;return y?`${y} 歲${r?` ${r} 個月`:''}`:`${r} 個月`};
+  const bdOf=p=>{const m=/^(?:(\d{4})-)?(\d{2})-(\d{2})$/.exec(p.bday||'');return m?`${m[1]?m[1]+' 年 ':''}${+m[2]} 月 ${+m[3]} 日`:(p.bday||'')};
+  const fld=(l,v,w)=>v?`<div${w?' class="w"':''}><dt>${l}</dt><dd>${esc(v)}</dd></div>`:'';
+  const photo=p=>{const a=IMG(p.cover),b=IMG(p.hover);return `<div class="ptph" style="--c:${col(p.color)}">${a?`<img src="${a}" alt="${esc(p.name)}的照片" loading="lazy">`:`<span class="ne" aria-hidden="true">🐾</span>`}${a&&b?`<img class="h2" src="${b}" alt="" loading="lazy">`:''}${p.st?`<span class="ptst">${esc(p.st)}</span>`:''}</div>`};
+  const card=p=>`<a class="ptc" href="#pet/${encodeURIComponent(p.id)}" style="--c:${col(p.color)}">${photo(p)}<div class="ptb"><h3>${esc(p.name)}</h3>${p.title?`<span class="ttl">${esc(p.title)}</span>`:''}<dl class="ptf">${fld('生日',bdOf(p))}${fld(p.rip?'享年':'年齡',ageOf(p))}${fld('性別',p.sex)}${fld('體重',p.wt)}${fld('身高／體長',p.ht)}${fld('喜歡的食物',p.food)}${fld('興趣',p.hobby,1)}</dl></div></a>`;
+  document.getElementById('ptg').innerHTML=P.length?P.map(card).join(''):'<p class="lvo">動物夥伴們正在整理儀容，敬請期待 🐾</p>';
+  let LB=[],LI=0;const lb=document.getElementById('plb');const $l=id=>document.getElementById(id);
+  const lbShow=()=>{const x=LB[LI];if(!x)return;$l('plbi').src=x.src;$l('plbi').alt=x.cap||'照片';$l('plbc').textContent=[x.d,x.cap].filter(Boolean).join('　');$l('plbp').disabled=LB.length<2;$l('plbn').disabled=LB.length<2};
+  const lbOpen=(list,i)=>{LB=list;LI=i;lbShow();if(lb.showModal)lb.showModal()};
+  $l('plbp').addEventListener('click',()=>{LI=(LI-1+LB.length)%LB.length;lbShow()});
+  $l('plbn').addEventListener('click',()=>{LI=(LI+1)%LB.length;lbShow()});
+  $l('plbx').addEventListener('click',()=>lb.close());lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$l('plbp').click();if(e.key==='ArrowRight')$l('plbn').click()});
+  const show=id=>{const p=P.find(x=>x.id===id);const box=$l('ptd');
+    if(!p){box.innerHTML='<p class="fbk"><a href="#pets">← 動物夥伴圖鑑</a></p><p class="lvo">找不到這位動物夥伴。</p>';return}
+    const ph=PH.filter(x=>x.pet===p.id).sort((a,b)=>String(b.d||'').localeCompare(a.d||''));const ds=DI.filter(x=>x.pet===p.id).sort((a,b)=>String(b.d||'').localeCompare(a.d||''));
+    const i=P.indexOf(p),prev=P[(i-1+P.length)%P.length],next=P[(i+1)%P.length];
+    box.innerHTML=`<p class="fbk"><a href="#pets">← 動物夥伴圖鑑</a></p>
+      <div class="pthero" style="--c:${col(p.color)}">${photo(p)}<div class="ptb" style="padding:0"><h2 style="margin:0">${esc(p.name)}</h2>${p.title?`<span class="ttl">${esc(p.title)}</span>`:''}${(p.tags||[]).length?`<div class="pttags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}${p.intro?`<p class="ptintro">${esc(p.intro)}</p>`:''}
+        <dl class="ptf">${fld('物種／品種',p.sp)}${fld('性別',p.sex)}${fld('狀態',p.st)}${fld('生日',bdOf(p))}${fld(p.rip?'享年':'年齡',ageOf(p))}${fld('到家日',p.home)}${fld('體重',p.wt)}${fld('身高／體長',p.ht)}${fld('家人',p.owner)}${fld('喜歡的食物',p.food,1)}${fld('討厭的東西',p.hate,1)}${fld('興趣',p.hobby,1)}${fld('招牌技能',p.skill,1)}${fld('常出沒的台',p.ch,1)}${fld('回到星星的日子',p.rip,1)}</dl></div></div>
+      <h3 style="font-size:26px;margin:40px 0 0">📷 相片牆 <small style="font-size:15px;color:var(--soft)">${ph.length} 張</small></h3>
+      ${ph.length?`<div class="pwall">${ph.map((x,j)=>`<button type="button" data-pw="${j}"><img src="${x.src}" alt="${esc(x.cap||p.name+'的照片')}" loading="lazy">${x.cap||x.d?`<span>${esc([x.d,x.cap].filter(Boolean).join('　'))}</span>`:''}</button>`).join('')}</div>`:'<p class="lvo">照片整理中 📷</p>'}
+      <h3 style="font-size:26px;margin:40px 0 0">📔 ${esc(p.name)}的日記</h3>
+      ${ds.length?`<div class="pdl">${ds.map((d,j)=>`<article class="pde"><time>${esc(d.d||'')}${d.who?'・'+esc(d.who)+' 記錄':''}</time>${d.t?`<h4>${esc(d.t)}</h4>`:''}${d.x?`<p>${esc(d.x)}</p>`:''}${(d.ph||[]).filter(IMG).length?`<div class="dph">${d.ph.filter(IMG).map((u,k)=>`<button type="button" data-dj="${j}" data-dk="${k}"><img src="${u}" alt="" loading="lazy"></button>`).join('')}</div>`:''}</article>`).join('')}</div>`:'<p class="lvo">還沒有日記，下次再來看看！</p>'}
+      ${P.length>1?`<div class="ptnav"><a class="btn" href="#pet/${encodeURIComponent(prev.id)}">← ${esc(prev.name)}</a><a class="btn" href="#pet/${encodeURIComponent(next.id)}">${esc(next.name)} →</a></div>`:''}`;
+    box.onclick=e=>{const w=e.target.closest('[data-pw]');if(w){lbOpen(ph,+w.dataset.pw);return}const d=e.target.closest('[data-dj]');if(d){const en=ds[+d.dataset.dj];lbOpen(en.ph.filter(IMG).map(u=>({src:u,d:en.d,cap:en.t})),+d.dataset.dk)}}};
+  window.__petShow=show;
+  const h=location.hash.slice(1);if(h.startsWith('pet/'))show(decodeURIComponent(h.slice(4)))}
+
 {/* 推薦／點歌表單：送到 Google 表單，回覆記錄在試算表 */
   const H=location.hostname;const CAN=!/claude/i.test(H);const OFF='https://luoluo1030.github.io/fifth_wheel/';
   const FM=FORMS&&typeof FORMS==='object'?FORMS:{};
