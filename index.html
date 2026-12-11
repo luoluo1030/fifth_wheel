@@ -1199,7 +1199,7 @@ window.addEventListener('hashchange',go);go();
   const pool=(o)=>{const L=(Array.isArray(o.data)?o.data:[]).filter(x=>x&&o.title(x)&&x.st!=='不考慮').sort((a,b)=>(o.rank(b.st)-o.rank(a.st))||(+b.v||0)-(+a.v||0)).slice(0,12);
     return `<div class="fbox"><h3>${o.h}</h3><p style="margin:0 0 12px;color:var(--soft)">${o.p}</p>${L.length?`<div class="wl">${L.map(x=>{const st=x.st||o.st0;const ln=o.link(x);return `<div class="wi"><span class="wv"><b>${+x.v||0}</b>票</span><div><b>${esc(o.title(x))}</b><span>${esc(o.sub(x).filter(Boolean).join('・'))}</span></div>${ln?`<a class="wst" style="background:${o.col[st]||'#fff'}" href="${ln}">${esc(st)} →</a>`:`<span class="wst" style="background:${o.col[st]||'#fff'}">${esc(st)}</span>`}</div>`}).join('')}</div>`:`<p class="lvo">${o.empty}</p>`}${o.extra||''}<div style="margin-top:12px"><a class="btn p" href="${o.href}"${o.btnStyle?` style="${o.btnStyle}"`:''}>${o.btn}</a></div></div>`};
   const sgSet=new Set((Array.isArray(SG)?SG:[]).map(x=>String(x&&x.t||'').trim().toLowerCase()));
-  out.push(pool({data:WL,h:'遊戲許願池',p:'想看我們玩什麼遊戲？丟過來！票數越高越快排進週表，玩完的會收進糞作鑑定所。',st0:'考慮中',
+  out.push(pool({data:WL,h:'遊戲許願池',p:'想看我們玩什麼遊戲？丟過來！票數越高越快排進週表！',st0:'考慮中',
     rank:s=>({'排進週表':2,'考慮中':1,'已受苦':0})[s]??1,col:{'排進週表':'#b7f0c8','考慮中':'#fff3c4','已受苦':'#d9d4ff'},
     title:x=>x.n,sub:x=>[x.to&&x.to!=='伍輪全員'?'給'+x.to:'',x.src,x.tag,x.note],link:x=>x.st==='已受苦'?'#kuso':'',
     empty:'許願池還是空的，來當第一個推坑的人吧！',href:'#wishform',btn:'推薦一款糞作'}));
