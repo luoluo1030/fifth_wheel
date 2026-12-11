@@ -385,6 +385,12 @@ main{min-height:calc(100svh - 140px)}
 .spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .spg>*{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--line)}
 .spg b{display:block}.spg span{font-size:14px;color:var(--soft)}
+.wl{display:grid;gap:8px}
+.wi{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
+.wv{text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--ban);color:var(--banI);font-size:11px;line-height:1.2;padding:4px 0}
+.wv b{display:block;font-size:20px}
+.wi>div b{display:block}.wi>div span{font-size:13px;color:var(--soft)}
+.wst{font-size:12.5px;font-weight:700;border:2px solid var(--line);border-radius:99px;padding:2px 10px;color:#1b1410;white-space:nowrap;text-decoration:none}
 .tagl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .tagl span{border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:700;background:var(--bg)}
 </style>
@@ -990,6 +996,8 @@ const AN=[];
 const CS=[];
 const AU={};
 const FAN={};
+const WL=[];
+const WC={};
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
 const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
@@ -1112,8 +1120,14 @@ window.addEventListener('hashchange',go);go();
   const memes=F.memes&&F.memes.length?F.memes:[{w:'猩猩',d:'珞珞本人，糞作模擬器開箱擔當'},{w:'大狼',d:'諾琳本人，歌唱擔當，脾氣很差請小心'}];
   out.push(`<div class="fbox"><h3>台內梗詞典</h3><div class="mg">${memes.map(x=>`<div><b>${esc(x.w)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</div>`).join('')}</div></div>`);
   if(F.support&&F.support.length)out.push(`<div class="fbox"><h3>想支持我們</h3><div class="spg">${F.support.map(x=>https(x.u)?`<a href="${esc(x.u)}"><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</a>`:`<div><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</div>`).join('')}</div></div>`);
+  const DC='https://discord.gg/fifthwheel';const wc=WC&&typeof WC==='object'?WC:{};
+  const WSC={'排進週表':'#b7f0c8','考慮中':'#fff3c4','已受苦':'#d9d4ff'};
+  const wl=(Array.isArray(WL)?WL:[]).filter(w=>w&&w.n&&w.st!=='不考慮').sort((a,b)=>((b.st==='排進週表')-(a.st==='排進週表'))||((a.st==='已受苦')-(b.st==='已受苦'))||(b.v||0)-(a.v||0)).slice(0,12);
+  out.push(`<div class="fbox"><h3>糞作許願池</h3><p style="margin:0 0 12px;color:var(--soft)">想看猩猩受苦的遊戲丟過來！票數越高越快排進週表，玩完會收進糞作鑑定所。</p>${wl.length?`<div class="wl">${wl.map(w=>`<div class="wi"><span class="wv"><b>${+w.v||0}</b>票</span><div><b>${esc(w.n)}</b><span>${esc([w.src,w.tag,w.note].filter(Boolean).join('・'))}</span></div>${w.st==='已受苦'?`<a class="wst" style="background:${WSC['已受苦']}" href="#kuso">已受苦 →</a>`:`<span class="wst" style="background:${WSC[w.st]||'#fff3c4'}">${esc(w.st||'考慮中')}</span>`}</div>`).join('')}</div>`:'<p class="lvo">許願池還是空的，來當第一個推坑的人吧！</p>'}<div style="margin-top:12px"><a class="btn p" href="${esc(https(wc.wishUrl)?wc.wishUrl:DC)}">推薦一款糞作</a></div></div>`);
+  const KSC={'下次歌回':'#b7f0c8','練習中':'#fff3c4','收到了':'#fff'};
+  const kn=(Array.isArray(SG)?SG:[]).filter(x=>x&&x.t&&((+x.k||0)>0||x.ks)).sort((a,b)=>(+b.k||0)-(+a.k||0)).slice(0,10);
+  out.push(`<div class="fbox"><h3>大狼點歌敲碗</h3><p style="margin:0 0 12px;color:var(--soft)">想聽大狼唱什麼？敲碗越多越有機會。唱過的歌都在<a href="#songs">歌回圖鑑</a>。</p>${kn.length?`<div class="wl">${kn.map(x=>`<div class="wi"><span class="wv"><b>${+x.k||0}</b>敲碗</span><div><b>${esc(x.t)}</b><span>${esc(x.a||'')}</span></div>${x.ks?`<span class="wst" style="background:${KSC[x.ks]||'#fff'}">${esc(x.ks)}</span>`:''}</div>`).join('')}</div>`:''}${(wc.songRules||[]).length?`<ul class="small" style="margin:12px 0 0;padding-left:1.2em">${wc.songRules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div style="margin-top:12px"><a class="btn p" href="${esc(https(wc.songUrl)?wc.songUrl:DC)}" style="background:#ffb0b0;color:#1b1410">我想聽這首</a></div></div>`);
   const u=F.ugc||{};if((u.rules||[]).length||(u.tags||[]).length)out.push(`<div class="fbox"><h3>二創與剪輯規範</h3>${(u.rules||[]).length?`<ul style="margin:0;padding-left:1.2em;line-height:1.9">${u.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(u.tags||[]).length?`<div class="tagl">${u.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div>`);
-  out.push(`<div class="fbox"><h3>想推坑或點歌？</h3><p style="margin:0 0 12px">想看猩猩受苦的遊戲、想聽大狼唱的歌，到 Discord 告訴我們；唱過的歌都收在歌回圖鑑。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn p" href="https://discord.gg/fifthwheel">到 Discord</a><a class="btn" href="#songs">歌回圖鑑</a><a class="btn" href="#kuso">糞作鑑定所</a></div></div>`);
   document.getElementById('fg').innerHTML=out.join('')}
 
 {const b=document.getElementById('icscp');if(b)b.addEventListener('click',async()=>{const u=document.getElementById('icsu').textContent;try{await navigator.clipboard.writeText(u);b.textContent='✅ 已複製'}catch(e){b.textContent='請手動複製下面的網址'}setTimeout(()=>b.textContent='複製訂閱網址',3000)})}
@@ -1135,7 +1149,7 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
     box.innerHTML=list.length?list.map(r=>{const u=lastU(r),i=L.indexOf(r);return `<article class="sc" style="--dc:${LC[r.l]||LC['其他']}"><div class="disc" aria-hidden="true"></div>
       <h4><button type="button" data-sg="${i}">${esc(r.t)}</button></h4><span class="ar">${r.a?esc(r.a):'原唱未填'}${r.who&&r.who!=='諾琳'?'・'+esc(r.who)+'唱':''}</span>
       <div class="tg">${[r.l||'其他',...(r.g||[])].slice(0,4).map(x=>`<button type="button" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-      <div class="scm"><span class="n">🎤 唱過 ${cnt(r)} 次</span>${last(r)?`<small>最近 ${fmt(last(r))}</small>`:''}${u?`<a href="${esc(u)}">▶ 回去聽</a>`:''}</div></article>`}).join(''):'<p>找不到這首，可能大狼還沒唱過，敲碗看看？</p>'};
+      <div class="scm"><span class="n">🎤 唱過 ${cnt(r)} 次</span>${+r.k?`<small>🙏 敲碗 ${+r.k}${r.ks?'・'+esc(r.ks):''}</small>`:''}${last(r)?`<small>最近 ${fmt(last(r))}</small>`:''}${u?`<a href="${esc(u)}">▶ 回去聽</a>`:''}</div></article>`}).join(''):'<p>找不到這首，可能大狼還沒唱過，敲碗看看？</p>'};
   q.addEventListener('input',draw);so.addEventListener('change',draw);
   ch.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lf=b.dataset.l;ch.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
   const d=document.getElementById('sgd');document.getElementById('sgdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
