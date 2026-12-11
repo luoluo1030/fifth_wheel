@@ -379,10 +379,17 @@ main{min-height:calc(100svh - 140px)}
 .fbk{margin:0 0 6px}.fbk a{color:var(--soft);font-weight:700;text-decoration:none}
 .ff{display:grid;gap:16px;margin-top:18px}
 .ff label{display:block;font-weight:700}
-.ff label em{font-style:normal;font-size:12px;color:#b3261e;margin-left:4px}.ff label span{font-weight:400;font-size:12.5px;color:var(--soft);margin-left:4px}
+.ff legend em,.ff label em{font-style:normal;font-size:12px;color:#b3261e;margin-left:4px}.ff label span{font-weight:400;font-size:12.5px;color:var(--soft);margin-left:4px}
 .ff input,.ff textarea{display:block;margin-top:6px;font:16px "Noto Sans TC",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .ff textarea{resize:vertical}
 .ff [aria-invalid=true]{border-color:#b3261e}
+.ff .tow{border:0;margin:0;padding:0}.ff .tow legend{font-weight:700;padding:0;margin-bottom:8px}
+.ff .tow>div{display:flex;gap:8px;flex-wrap:wrap}
+.ff .pk{display:inline-flex;cursor:pointer;font-weight:700}.ff .pk input{position:absolute;opacity:0;width:1px;height:1px}
+.ff .pk span{padding:8px 18px;font-size:15px;border:2px solid var(--line);border-radius:99px;background:var(--bg)}
+.ff .pk input:checked+span{background:var(--ban);color:var(--banI);box-shadow:2px 2px 0 var(--line)}
+.ff .pk input:focus-visible+span{outline:3px solid var(--pur,#9146ff);outline-offset:2px}
+.ff .tow[aria-invalid=true] .pk span{border-color:#b3261e}
 .ff .hpot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fact{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fmsg{font-weight:700}
 .ff.done{text-align:center}
@@ -415,11 +422,12 @@ main{min-height:calc(100svh - 140px)}
 <section class="band page" id="wishform"><div class="wrap fw">
   <p class="fbk"><a href="#fans">← 回粉絲專區</a></p>
   <h2>推薦一款糞作</h2>
-  <p class="lede">想看猩猩被哪款遊戲折磨？丟過來就對了。我們會整理進許願池，票數高的優先排進週表。</p>
+  <p class="lede">有想看我們玩的遊戲？丟過來就對了。我們會整理進遊戲許願池，票數高的優先排進週表。</p>
   <form class="fbox ff" data-form="wish" novalidate>
     <label>遊戲名稱 <em>必填</em><input name="n" maxlength="80" required autocomplete="off" placeholder="例如：某某洗衣店模擬器"></label>
+    <fieldset class="tow" id="towf"><legend>推薦給誰 <em>必填</em></legend><div><label class="pk"><input type="radio" name="to" value="珞珞"><span>🦍 珞珞</span></label><label class="pk"><input type="radio" name="to" value="諾琳"><span>🐺 諾琳</span></label><label class="pk"><input type="radio" name="to" value="伍輪全員"><span>伍輪全員</span></label></div></fieldset>
     <label>Steam 或商店連結 <span>選填</span><input name="u" type="url" maxlength="300" autocomplete="off" placeholder="https://store.steampowered.com/app/…"></label>
-    <label>為什麼想看猩猩玩 <span>選填</span><textarea name="why" maxlength="500" rows="4" placeholder="例如：物理引擎很靠北，猩猩一定會崩潰"></textarea></label>
+    <label>推薦理由 <span>選填</span><textarea name="why" maxlength="500" rows="4" placeholder="例如：物理引擎很靠北，玩起來一定很崩潰"></textarea></label>
     <label>你的暱稱 <span>選填，開台時可能會唸出來</span><input name="nick" maxlength="40" autocomplete="nickname"></label>
     <label class="hpot" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label>
     <div class="fact"><button class="btn p" type="submit">送出推薦</button><span class="fmsg" role="status"></span></div>
@@ -1037,7 +1045,7 @@ const AU={};
 const FAN={};
 const WL=[];
 const WC={};
-const FORMS={"wish":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSfIQRW7N15DR9feF2yYvRF_KjAXLJMHnPuU08tb1877pwlgNg/formResponse","f":{"n":"entry.37841017","u":"entry.884677392","why":"entry.733117326","nick":"entry.1358191768"}},"song":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSesvfJm7nAGITA9P9nb7tYiS-gS4V_grXixQEUHvDm9aEtybQ/formResponse","f":{"t":"entry.52225399","a":"entry.369955110","why":"entry.881849212","nick":"entry.2074841981"}}};
+const FORMS={"wish":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSfIQRW7N15DR9feF2yYvRF_KjAXLJMHnPuU08tb1877pwlgNg/formResponse","f":{"n":"entry.37841017","to":"entry.396864526","u":"entry.884677392","why":"entry.733117326","nick":"entry.1358191768"}},"song":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSesvfJm7nAGITA9P9nb7tYiS-gS4V_grXixQEUHvDm9aEtybQ/formResponse","f":{"t":"entry.52225399","a":"entry.369955110","why":"entry.881849212","nick":"entry.2074841981"}}};
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
 const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
@@ -1114,19 +1122,20 @@ window.addEventListener('hashchange',go);go();
   document.querySelectorAll('form[data-form]').forEach(f=>{const k=f.dataset.form;const cfg=FM[k];const msg=f.querySelector('.fmsg');const btn=f.querySelector('button[type=submit]');
     if(!CAN){msg.innerHTML=`這個預覽版不能送出，請到<a href="${OFF}#${k}form">官方網站</a>填寫。`;btn.disabled=true;return}
     if(!cfg||!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(cfg.a||'')){msg.textContent='表單準備中，晚點再來！';btn.disabled=true;return}
-    f.addEventListener('input',e=>{if(e.target.matches('[aria-invalid]'))e.target.removeAttribute('aria-invalid')});
+    f.addEventListener('input',e=>{if(e.target.matches('[aria-invalid]'))e.target.removeAttribute('aria-invalid');if(e.target.name==='to')e.target.closest('.tow').removeAttribute('aria-invalid')});
     f.addEventListener('submit',e=>{e.preventDefault();if(f.website.value)return;
       const req=[...f.querySelectorAll('[required]')];const bad=req.filter(x=>!x.value.trim());req.forEach(x=>x.toggleAttribute('aria-invalid',bad.includes(x)));
-      if(bad.length){msg.textContent='請填寫必填欄位';bad[0].focus();return}
+      const tw=f.querySelector('.tow');const twBad=tw&&!f.elements.to.value;if(tw)tw.toggleAttribute('aria-invalid',twBad);
+      if(bad.length||twBad){msg.textContent='請填寫必填欄位';(bad[0]||tw.querySelector('input')).focus();return}
       if(f.u&&f.u.value.trim()&&!/^https?:\/\//.test(f.u.value.trim())){f.u.setAttribute('aria-invalid','true');msg.textContent='連結要是 http:// 或 https:// 開頭';f.u.focus();return}
       let last=0;try{last=+localStorage.getItem('fw_'+k)||0}catch(x){}
       if(Date.now()-last<60000){msg.textContent='送太快了，休息一分鐘再送下一筆吧';return}
       const nm='fwif'+(++n);const ifr=document.createElement('iframe');ifr.name=nm;ifr.hidden=true;ifr.title='送出';document.body.appendChild(ifr);
       const out=document.createElement('form');out.method='POST';out.action=cfg.a;out.target=nm;out.hidden=true;
       Object.entries(cfg.f||{}).forEach(([fld,entry])=>{const src=f.elements[fld];if(!src||!/^entry\.\d+$/.test(entry))return;const i=document.createElement('input');i.type='hidden';i.name=entry;i.value=src.value.trim();out.appendChild(i)});
-      document.body.appendChild(out);btn.disabled=true;msg.textContent='送出中…';
+      const sentTo=f.elements.to?f.elements.to.value:'';document.body.appendChild(out);btn.disabled=true;msg.textContent='送出中…';
       let ok=false;ifr.addEventListener('load',()=>{if(ok)return;ok=true;try{localStorage.setItem('fw_'+k,Date.now())}catch(x){}
-        f.reset();btn.disabled=false;msg.textContent=k==='wish'?'收到了！謝謝推坑，猩猩已經在發抖了 🦍':'收到了！大狼會看到你的點歌 🐺';setTimeout(()=>{out.remove();ifr.remove()},1500)});
+        f.reset();btn.disabled=false;msg.textContent=k==='wish'?({'珞珞':'收到了！謝謝推坑，猩猩已經在發抖了 🦍','諾琳':'收到了！謝謝推坑，大狼會好好研究的 🐺'}[sentTo]||'收到了！謝謝推坑，伍輪全員收到 🎮'):'收到了！大狼會看到你的點歌 🐺';setTimeout(()=>{out.remove();ifr.remove()},1500)});
       setTimeout(()=>{if(!ok){btn.disabled=false;msg.textContent='好像沒有送出去，請稍後再試一次'}},15000);
       out.submit()})})}
 
@@ -1188,7 +1197,7 @@ window.addEventListener('hashchange',go);go();
   const DC='https://discord.gg/fifthwheel';const wc=WC&&typeof WC==='object'?WC:{};
   const WSC={'排進週表':'#b7f0c8','考慮中':'#fff3c4','已受苦':'#d9d4ff'};
   const wl=(Array.isArray(WL)?WL:[]).filter(w=>w&&w.n&&w.st!=='不考慮').sort((a,b)=>((b.st==='排進週表')-(a.st==='排進週表'))||((a.st==='已受苦')-(b.st==='已受苦'))||(b.v||0)-(a.v||0)).slice(0,12);
-  out.push(`<div class="fbox"><h3>糞作許願池</h3><p style="margin:0 0 12px;color:var(--soft)">想看猩猩受苦的遊戲丟過來！票數越高越快排進週表，玩完會收進糞作鑑定所。</p>${wl.length?`<div class="wl">${wl.map(w=>`<div class="wi"><span class="wv"><b>${+w.v||0}</b>票</span><div><b>${esc(w.n)}</b><span>${esc([w.src,w.tag,w.note].filter(Boolean).join('・'))}</span></div>${w.st==='已受苦'?`<a class="wst" style="background:${WSC['已受苦']}" href="#kuso">已受苦 →</a>`:`<span class="wst" style="background:${WSC[w.st]||'#fff3c4'}">${esc(w.st||'考慮中')}</span>`}</div>`).join('')}</div>`:'<p class="lvo">許願池還是空的，來當第一個推坑的人吧！</p>'}<div style="margin-top:12px"><a class="btn p" href="#wishform">推薦一款糞作</a></div></div>`);
+  out.push(`<div class="fbox"><h3>遊戲許願池</h3><p style="margin:0 0 12px;color:var(--soft)">想看我們玩什麼遊戲？丟過來！票數越高越快排進週表，玩完的會收進糞作鑑定所。</p>${wl.length?`<div class="wl">${wl.map(w=>`<div class="wi"><span class="wv"><b>${+w.v||0}</b>票</span><div><b>${esc(w.n)}</b><span>${esc([w.src,w.tag,w.note].filter(Boolean).join('・'))}</span></div>${w.st==='已受苦'?`<a class="wst" style="background:${WSC['已受苦']}" href="#kuso">已受苦 →</a>`:`<span class="wst" style="background:${WSC[w.st]||'#fff3c4'}">${esc(w.st||'考慮中')}</span>`}</div>`).join('')}</div>`:'<p class="lvo">許願池還是空的，來當第一個推坑的人吧！</p>'}<div style="margin-top:12px"><a class="btn p" href="#wishform">推薦一款糞作</a></div></div>`);
   const KSC={'下次歌回':'#b7f0c8','練習中':'#fff3c4','收到了':'#fff'};
   const kn=(Array.isArray(SG)?SG:[]).filter(x=>x&&x.t&&((+x.k||0)>0||x.ks)).sort((a,b)=>(+b.k||0)-(+a.k||0)).slice(0,10);
   out.push(`<div class="fbox"><h3>大狼點歌敲碗</h3><p style="margin:0 0 12px;color:var(--soft)">想聽大狼唱什麼？敲碗越多越有機會。唱過的歌都在<a href="#songs">歌回圖鑑</a>。</p>${kn.length?`<div class="wl">${kn.map(x=>`<div class="wi"><span class="wv"><b>${+x.k||0}</b>敲碗</span><div><b>${esc(x.t)}</b><span>${esc(x.a||'')}</span></div>${x.ks?`<span class="wst" style="background:${KSC[x.ks]||'#fff'}">${esc(x.ks)}</span>`:''}</div>`).join('')}</div>`:''}${(wc.songRules||[]).length?`<ul class="small" style="margin:12px 0 0;padding-left:1.2em">${wc.songRules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div style="margin-top:12px"><a class="btn p" href="#songform" style="background:#ffb0b0;color:#1b1410">我想聽這首</a></div></div>`);
