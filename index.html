@@ -375,6 +375,17 @@ main{min-height:calc(100svh - 140px)}
 <style>
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:start}
 .fbox{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:20px 22px}
+.fw{max-width:720px}
+.fbk{margin:0 0 6px}.fbk a{color:var(--soft);font-weight:700;text-decoration:none}
+.ff{display:grid;gap:16px;margin-top:18px}
+.ff label{display:block;font-weight:700}
+.ff label em{font-style:normal;font-size:12px;color:#b3261e;margin-left:4px}.ff label span{font-weight:400;font-size:12.5px;color:var(--soft);margin-left:4px}
+.ff input,.ff textarea{display:block;margin-top:6px;font:16px "Noto Sans TC",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.ff textarea{resize:vertical}
+.ff [aria-invalid=true]{border-color:#b3261e}
+.ff .hpot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fact{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fmsg{font-weight:700}
+.ff.done{text-align:center}
 .fbox h3{margin:0 0 12px;font-size:22px}
 .rl{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:r}
 .rl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;counter-increment:r}
@@ -401,6 +412,33 @@ main{min-height:calc(100svh - 140px)}
   <div class="fg" id="fg"></div>
 </div></section>
 
+<section class="band page" id="wishform"><div class="wrap fw">
+  <p class="fbk"><a href="#fans">← 回粉絲專區</a></p>
+  <h2>推薦一款糞作</h2>
+  <p class="lede">想看猩猩被哪款遊戲折磨？丟過來就對了。我們會整理進許願池，票數高的優先排進週表。</p>
+  <form class="fbox ff" data-form="wish" novalidate>
+    <label>遊戲名稱 <em>必填</em><input name="n" maxlength="80" required autocomplete="off" placeholder="例如：某某洗衣店模擬器"></label>
+    <label>Steam 或商店連結 <span>選填</span><input name="u" type="url" maxlength="300" autocomplete="off" placeholder="https://store.steampowered.com/app/…"></label>
+    <label>為什麼想看猩猩玩 <span>選填</span><textarea name="why" maxlength="500" rows="4" placeholder="例如：物理引擎很靠北，猩猩一定會崩潰"></textarea></label>
+    <label>你的暱稱 <span>選填，開台時可能會唸出來</span><input name="nick" maxlength="40" autocomplete="nickname"></label>
+    <label class="hpot" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="fact"><button class="btn p" type="submit">送出推薦</button><span class="fmsg" role="status"></span></div>
+  </form>
+</div></section>
+<section class="band page" id="songform"><div class="wrap fw">
+  <p class="fbk"><a href="#fans">← 回粉絲專區</a></p>
+  <h2>我想聽這首</h2>
+  <p class="lede">想聽大狼唱什麼？告訴我們歌名和原唱，敲碗越多越有機會在歌回出現。</p>
+  <form class="fbox ff" data-form="song" novalidate>
+    <label>歌名 <em>必填</em><input name="t" maxlength="80" required autocomplete="off" placeholder="例如：夜に駆ける"></label>
+    <label>原唱 <em>必填</em><input name="a" maxlength="80" required autocomplete="off" placeholder="例如：YOASOBI"></label>
+    <label>想聽的原因或留言 <span>選填</span><textarea name="why" maxlength="500" rows="4"></textarea></label>
+    <label>你的暱稱 <span>選填</span><input name="nick" maxlength="40" autocomplete="nickname"></label>
+    <label class="hpot" aria-hidden="true">網站<input name="website" tabindex="-1" autocomplete="off"></label>
+    <div class="fact"><button class="btn p" type="submit" style="background:#ffb0b0;color:#1b1410">送出點歌</button><span class="fmsg" role="status"></span></div>
+    <p class="small" id="sgrules" hidden></p>
+  </form>
+</div></section>
 <section class="band page" id="schedule"><div class="wrap" style="margin-bottom:22px">
   <h2>直播中心</h2>
   <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></nav>
@@ -992,13 +1030,14 @@ const RVM={};RV.forEach(r=>{if(r&&r.id)(RVM[r.id]=RVM[r.id]||[]).push(r)});
 const RVN=['珞珞','諾琳'];const rvOf=g=>{const a=RVM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GP=[{"id":1203620,"st":"遊玩中","pc":90,"who":"伍輪全員","where":"餘燼搖籃探索中","d":"2026-12-10"}];
 const SG=[];
-const HL=[{"url":"https://www.youtube.com/shorts/o69wlHPMi5A","title":"【塞西莉亞】是誰該運動?","quip":"起飛！","home":true,"p":["珞珞","諾琳","CC","大梅"]}];
+const HL=[];
 const AN=[];
 const CS=[];
 const AU={};
 const FAN={};
 const WL=[];
 const WC={};
+const FORMS={"wish":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSfIQRW7N15DR9feF2yYvRF_KjAXLJMHnPuU08tb1877pwlgNg/formResponse","f":{"n":"entry.37841017","u":"entry.884677392","why":"entry.733117326","nick":"entry.1358191768"}},"song":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSesvfJm7nAGITA9P9nb7tYiS-gS4V_grXixQEUHvDm9aEtybQ/formResponse","f":{"t":"entry.52225399","a":"entry.369955110","why":"entry.881849212","nick":"entry.2074841981"}}};
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
 const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
@@ -1067,6 +1106,30 @@ const MK2={date:'2026-12-10',twitch:507,yt:193,x:423};
   const [yy,mm,dd]=MK.date.split('-');document.getElementById('mkd').textContent=`數據截至 ${yy}/${+mm}/${+dd}，每週更新一次。珞珞的 X 依平台顯示為約略數字。`}
 const cpm=document.getElementById('cpm');cpm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cheryl.hsieh.1030@gmail.com');cpm.textContent='已複製'}catch(e){cpm.textContent='請手動複製'}setTimeout(()=>cpm.textContent='複製信箱',2000)});
 window.addEventListener('hashchange',go);go();
+{/* 推薦／點歌表單：送到 Google 表單，回覆記錄在試算表 */
+  const H=location.hostname;const CAN=!/claude/i.test(H);const OFF='https://luoluo1030.github.io/fifth_wheel/';
+  const FM=FORMS&&typeof FORMS==='object'?FORMS:{};
+  const sr=Array.isArray((WC||{}).songRules)?WC.songRules:[];if(sr.length){const e=document.getElementById('sgrules');e.textContent='點歌規則：'+sr.join('／');e.hidden=false}
+  let n=0;
+  document.querySelectorAll('form[data-form]').forEach(f=>{const k=f.dataset.form;const cfg=FM[k];const msg=f.querySelector('.fmsg');const btn=f.querySelector('button[type=submit]');
+    if(!CAN){msg.innerHTML=`這個預覽版不能送出，請到<a href="${OFF}#${k}form">官方網站</a>填寫。`;btn.disabled=true;return}
+    if(!cfg||!/^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/formResponse$/.test(cfg.a||'')){msg.textContent='表單準備中，晚點再來！';btn.disabled=true;return}
+    f.addEventListener('input',e=>{if(e.target.matches('[aria-invalid]'))e.target.removeAttribute('aria-invalid')});
+    f.addEventListener('submit',e=>{e.preventDefault();if(f.website.value)return;
+      const req=[...f.querySelectorAll('[required]')];const bad=req.filter(x=>!x.value.trim());req.forEach(x=>x.toggleAttribute('aria-invalid',bad.includes(x)));
+      if(bad.length){msg.textContent='請填寫必填欄位';bad[0].focus();return}
+      if(f.u&&f.u.value.trim()&&!/^https?:\/\//.test(f.u.value.trim())){f.u.setAttribute('aria-invalid','true');msg.textContent='連結要是 http:// 或 https:// 開頭';f.u.focus();return}
+      let last=0;try{last=+localStorage.getItem('fw_'+k)||0}catch(x){}
+      if(Date.now()-last<60000){msg.textContent='送太快了，休息一分鐘再送下一筆吧';return}
+      const nm='fwif'+(++n);const ifr=document.createElement('iframe');ifr.name=nm;ifr.hidden=true;ifr.title='送出';document.body.appendChild(ifr);
+      const out=document.createElement('form');out.method='POST';out.action=cfg.a;out.target=nm;out.hidden=true;
+      Object.entries(cfg.f||{}).forEach(([fld,entry])=>{const src=f.elements[fld];if(!src||!/^entry\.\d+$/.test(entry))return;const i=document.createElement('input');i.type='hidden';i.name=entry;i.value=src.value.trim();out.appendChild(i)});
+      document.body.appendChild(out);btn.disabled=true;msg.textContent='送出中…';
+      let ok=false;ifr.addEventListener('load',()=>{if(ok)return;ok=true;try{localStorage.setItem('fw_'+k,Date.now())}catch(x){}
+        f.reset();btn.disabled=false;msg.textContent=k==='wish'?'收到了！謝謝推坑，猩猩已經在發抖了 🦍':'收到了！大狼會看到你的點歌 🐺';setTimeout(()=>{out.remove();ifr.remove()},1500)});
+      setTimeout(()=>{if(!ok){btn.disabled=false;msg.textContent='好像沒有送出去，請稍後再試一次'}},15000);
+      out.submit()})})}
+
 {/* 公告、精華、合作實績、受眾、糞作鑑定所、粉絲專區 */
   const H=location.hostname;const CAN=!/claude/i.test(H);const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
   const https=u=>/^https:\/\/\S+$/.test(u||'');
@@ -1125,10 +1188,10 @@ window.addEventListener('hashchange',go);go();
   const DC='https://discord.gg/fifthwheel';const wc=WC&&typeof WC==='object'?WC:{};
   const WSC={'排進週表':'#b7f0c8','考慮中':'#fff3c4','已受苦':'#d9d4ff'};
   const wl=(Array.isArray(WL)?WL:[]).filter(w=>w&&w.n&&w.st!=='不考慮').sort((a,b)=>((b.st==='排進週表')-(a.st==='排進週表'))||((a.st==='已受苦')-(b.st==='已受苦'))||(b.v||0)-(a.v||0)).slice(0,12);
-  out.push(`<div class="fbox"><h3>糞作許願池</h3><p style="margin:0 0 12px;color:var(--soft)">想看猩猩受苦的遊戲丟過來！票數越高越快排進週表，玩完會收進糞作鑑定所。</p>${wl.length?`<div class="wl">${wl.map(w=>`<div class="wi"><span class="wv"><b>${+w.v||0}</b>票</span><div><b>${esc(w.n)}</b><span>${esc([w.src,w.tag,w.note].filter(Boolean).join('・'))}</span></div>${w.st==='已受苦'?`<a class="wst" style="background:${WSC['已受苦']}" href="#kuso">已受苦 →</a>`:`<span class="wst" style="background:${WSC[w.st]||'#fff3c4'}">${esc(w.st||'考慮中')}</span>`}</div>`).join('')}</div>`:'<p class="lvo">許願池還是空的，來當第一個推坑的人吧！</p>'}<div style="margin-top:12px"><a class="btn p" href="${esc(https(wc.wishUrl)?wc.wishUrl:DC)}">推薦一款糞作</a></div></div>`);
+  out.push(`<div class="fbox"><h3>糞作許願池</h3><p style="margin:0 0 12px;color:var(--soft)">想看猩猩受苦的遊戲丟過來！票數越高越快排進週表，玩完會收進糞作鑑定所。</p>${wl.length?`<div class="wl">${wl.map(w=>`<div class="wi"><span class="wv"><b>${+w.v||0}</b>票</span><div><b>${esc(w.n)}</b><span>${esc([w.src,w.tag,w.note].filter(Boolean).join('・'))}</span></div>${w.st==='已受苦'?`<a class="wst" style="background:${WSC['已受苦']}" href="#kuso">已受苦 →</a>`:`<span class="wst" style="background:${WSC[w.st]||'#fff3c4'}">${esc(w.st||'考慮中')}</span>`}</div>`).join('')}</div>`:'<p class="lvo">許願池還是空的，來當第一個推坑的人吧！</p>'}<div style="margin-top:12px"><a class="btn p" href="#wishform">推薦一款糞作</a></div></div>`);
   const KSC={'下次歌回':'#b7f0c8','練習中':'#fff3c4','收到了':'#fff'};
   const kn=(Array.isArray(SG)?SG:[]).filter(x=>x&&x.t&&((+x.k||0)>0||x.ks)).sort((a,b)=>(+b.k||0)-(+a.k||0)).slice(0,10);
-  out.push(`<div class="fbox"><h3>大狼點歌敲碗</h3><p style="margin:0 0 12px;color:var(--soft)">想聽大狼唱什麼？敲碗越多越有機會。唱過的歌都在<a href="#songs">歌回圖鑑</a>。</p>${kn.length?`<div class="wl">${kn.map(x=>`<div class="wi"><span class="wv"><b>${+x.k||0}</b>敲碗</span><div><b>${esc(x.t)}</b><span>${esc(x.a||'')}</span></div>${x.ks?`<span class="wst" style="background:${KSC[x.ks]||'#fff'}">${esc(x.ks)}</span>`:''}</div>`).join('')}</div>`:''}${(wc.songRules||[]).length?`<ul class="small" style="margin:12px 0 0;padding-left:1.2em">${wc.songRules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div style="margin-top:12px"><a class="btn p" href="${esc(https(wc.songUrl)?wc.songUrl:DC)}" style="background:#ffb0b0;color:#1b1410">我想聽這首</a></div></div>`);
+  out.push(`<div class="fbox"><h3>大狼點歌敲碗</h3><p style="margin:0 0 12px;color:var(--soft)">想聽大狼唱什麼？敲碗越多越有機會。唱過的歌都在<a href="#songs">歌回圖鑑</a>。</p>${kn.length?`<div class="wl">${kn.map(x=>`<div class="wi"><span class="wv"><b>${+x.k||0}</b>敲碗</span><div><b>${esc(x.t)}</b><span>${esc(x.a||'')}</span></div>${x.ks?`<span class="wst" style="background:${KSC[x.ks]||'#fff'}">${esc(x.ks)}</span>`:''}</div>`).join('')}</div>`:''}${(wc.songRules||[]).length?`<ul class="small" style="margin:12px 0 0;padding-left:1.2em">${wc.songRules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div style="margin-top:12px"><a class="btn p" href="#songform" style="background:#ffb0b0;color:#1b1410">我想聽這首</a></div></div>`);
   const u=F.ugc||{};if((u.rules||[]).length||(u.tags||[]).length)out.push(`<div class="fbox"><h3>二創與剪輯規範</h3>${(u.rules||[]).length?`<ul style="margin:0;padding-left:1.2em;line-height:1.9">${u.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(u.tags||[]).length?`<div class="tagl">${u.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div>`);
   document.getElementById('fg').innerHTML=out.join('')}
 
