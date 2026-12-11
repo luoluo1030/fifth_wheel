@@ -77,7 +77,7 @@ main{min-height:calc(100svh - 140px)}
 <div class="offi" id="offi" hidden>你正在看預覽版，直播、多視角和日曆訂閱請到 <a href="https://luoluo1030.github.io/fifth_wheel/">伍輪官網 luoluo1030.github.io/fifth_wheel</a></div>
 <header class="nav"><div class="wrap">
   <a class="logo lat" href="#home">FIFTH WHEEL <span style="font-family:'Noto Sans TC',sans-serif;font-weight:900">伍輪</span></a>
-  <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#live" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></div></div><div class="dd"><a href="#games">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#songs">🎤 歌回圖鑑</a></div></div><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
+  <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#live" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></div></div><div class="dd"><a href="#games">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#kuso">🏆 糞作鑑定所</a><a href="#songs">🎤 歌回圖鑑</a></div></div><a href="#fans">粉絲專區</a><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
 </div></header>
 
 <style>
@@ -109,6 +109,31 @@ main{min-height:calc(100svh - 140px)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:440px;justify-self:center;order:2}.hero .txt{order:1}.hero .ctas2{order:3}}
 </style>
 <main>
+<style>
+.annsec{background:#1b1410;color:#ffd23f;padding:0 max(5vw,16px)}
+.annsec[hidden]{display:none}
+.annl{max-width:1240px;margin:0 auto;display:flex;flex-direction:column}
+.annl p{margin:0;padding:9px 0;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:baseline}
+.annl p+p{border-top:1px dashed rgba(255,210,63,.35)}
+.annl a{color:#fff}
+.annl i{font-style:normal;background:#ffd23f;color:#1b1410;border-radius:99px;padding:1px 8px;font-size:12px;flex:none}
+.clg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.clc{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);overflow:hidden;display:flex;flex-direction:column}
+.clc button.th0{all:unset;cursor:pointer;position:relative;aspect-ratio:16/9;display:block;background:linear-gradient(135deg,#2d1b4e,#9146ff)}
+.clc button.th0:focus-visible{outline:3px solid var(--pur);outline-offset:-3px}
+.clc .th0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clc .pl{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#fffaf0;border:2px solid #1b1410;display:grid;place-items:center}
+.clc .wtag{position:absolute;left:10px;top:10px;border:2px solid #1b1410;border-radius:99px;padding:1px 10px;font:700 13px "Noto Sans TC",sans-serif;color:#1b1410}
+.clc .src{position:absolute;right:10px;bottom:10px;background:#1b1410;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px}
+.clc .cb{padding:14px 16px 16px;display:grid;gap:4px}
+.clc .cb b{font-size:17px}.clc .cb span{color:var(--soft);font-size:15px}
+.cld{width:min(960px,94vw);border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card);color:var(--ink)}
+.cld::backdrop{background:rgba(0,0,0,.6)}
+.cld .fr{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.cld iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cldh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+</style>
+<section class="page-home annsec" id="annsec" hidden aria-label="公告"><div class="annl" id="annl"></div></section>
 <section class="hero band page" id="home" aria-roledescription="carousel" aria-label="伍輪主播介紹">
 <div class="slides">
 <div class="wrap slide on" id="sl0" role="group" aria-roledescription="slide" aria-label="珞珞">
@@ -196,6 +221,16 @@ main{min-height:calc(100svh - 140px)}
 <style>
 .subc{margin:16px 0;padding:14px 16px;border:2px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--ban) 18%,var(--card))}
 .subb{display:flex;gap:8px;flex-wrap:wrap}
+.bz2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;margin-top:30px;align-items:start}
+.audg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.audg div{border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}
+.audg b{display:block;font-size:20px}.audg span{font-size:13px;color:var(--soft)}
+.kit{display:grid;gap:10px}
+.kit a{display:grid;gap:2px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--line)}
+.kit a span{font-size:13px;color:var(--soft)}
+.swl{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.swl span{border:2px solid var(--line);border-radius:8px;padding:4px 10px;font:700 13px ui-monospace,monospace;color:#1b1410}
+.csc .cb ul{margin:4px 0 0;padding-left:1.1em;font-size:14px;color:var(--soft)}
 #icsu{overflow-wrap:anywhere;word-break:break-all}
 .subb .btn{font-size:14px;min-height:40px;padding:8px 12px}
 .mw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:16px 0 18px}
@@ -211,6 +246,11 @@ main{min-height:calc(100svh - 140px)}
 @media(max-width:900px){.mw{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.mw{grid-template-columns:minmax(0,1fr)}.mw div{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;gap:8px}.mw .sl{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;gap:8px}.mw .t{margin:0}}
 </style>
+<section class="band page-home" id="intro" hidden aria-labelledby="introt"><div class="wrap">
+  <div class="mwh"><div><p style="margin:0 0 4px;font-weight:700;color:var(--soft)">第一次來？</p><h2 id="introt">入坑必看：30 秒認識伍輪</h2></div><a class="btn" href="#clips">看更多精華</a></div>
+  <div class="clg" id="introg" style="margin-top:16px"></div>
+</div></section>
+
 <section class="band page-home" aria-labelledby="mwt"><div class="wrap">
   <div class="mwh"><h2 id="mwt">這週什麼時候開台</h2><a class="btn" href="#schedule">看完整週表與加到日曆</a></div>
   <div class="mw" id="mw"></div>
@@ -331,9 +371,32 @@ main{min-height:calc(100svh - 140px)}
   </div>
 </div></section>
 
+<style>
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px;align-items:start}
+.fbox{background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line);padding:20px 22px}
+.fbox h3{margin:0 0 12px;font-size:22px}
+.rl{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:r}
+.rl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;counter-increment:r}
+.rl li::before{content:counter(r);width:34px;height:34px;border-radius:50%;background:var(--ban);color:var(--banI);border:2px solid var(--line);display:grid;place-items:center;font-weight:900}
+.rl b{display:block}.rl span{color:var(--soft);font-size:15px}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.mg div{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.mg b{font-size:16px}.mg span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.spg>*{border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink);text-decoration:none;box-shadow:3px 3px 0 var(--line)}
+.spg b{display:block}.spg span{font-size:14px;color:var(--soft)}
+.tagl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tagl span{border:2px solid var(--line);border-radius:99px;padding:3px 12px;font-weight:700;background:var(--bg)}
+</style>
+<section class="band page" id="fans"><div class="wrap">
+  <h2>粉絲專區</h2>
+  <p class="lede">第一次來看台？先看這裡。伍輪的理念只有兩條：好玩最重要，拒絕任何情緒勒索。</p>
+  <div class="fg" id="fg"></div>
+</div></section>
+
 <section class="band page" id="schedule"><div class="wrap" style="margin-bottom:22px">
   <h2>直播中心</h2>
-  <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></nav>
+  <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></nav>
   </div><div class="wrap sched">
   <div>
     <h3 style="font-size:clamp(24px,3vw,32px);margin:0 0 6px">本週實況週表</h3>
@@ -495,6 +558,33 @@ main{min-height:calc(100svh - 140px)}
   <p class="small">歌單由伍輪成員在後台維護，每天自動同步。</p>
 </div></section>
 
+<style>
+.ktabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.kl{display:grid;gap:16px}
+.kc{display:grid;grid-template-columns:64px minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:14px 18px}
+.kc .rk{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:900 22px "Noto Sans TC",sans-serif;background:var(--card)}
+.kc:nth-child(1) .rk{background:#ffd23f}.kc:nth-child(2) .rk{background:#dcdcdc}.kc:nth-child(3) .rk{background:#e6b380}
+.kc .cv img,.kc .cv .noc{width:100%;aspect-ratio:300/140;border-radius:10px;border:2px solid var(--line);object-fit:cover;display:block}
+.kc h3{margin:0 0 2px;font-size:20px}
+.kc .meta{color:var(--soft);font-size:14px}
+.kb5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 8px}
+.kb5 div{font-size:12.5px;display:grid;gap:3px}
+.kb5 u{display:block;height:8px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);overflow:hidden;text-decoration:none}
+.kb5 u i{display:block;height:100%;background:var(--pur)}
+.kb5 .on{font-weight:900}
+.kc q{display:block;font-size:15px;margin-top:4px}
+@media(max-width:760px){.kc{grid-template-columns:48px minmax(0,1fr)}.kc .cv{display:none}.kb5{grid-template-columns:repeat(3,minmax(0,1fr))}.kc .rk{width:44px;height:44px;font-size:18px}}
+</style>
+<section class="band page" id="kuso"><div class="wrap">
+  <h2>博物館</h2>
+  <hr class="mdiv">
+  <h3 style="font-size:clamp(24px,3vw,32px);margin:8px 0 6px">糞作鑑定所</h3>
+  <p class="lede">伍輪五項鑑定，每項 0 到 10 分。糞作指數和精神污染越高越「糞」，趣味性、節目效果、推薦購買越高越推。糞不代表不好玩，有些糞作就是最好笑的那種。</p>
+  <div class="ktabs" id="kt"></div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap"><label for="ky" style="font-weight:700">年份</label><select id="ky" class="chip"></select><span class="count" id="kn"></span></div>
+  <div class="kl" id="kl"></div>
+</div></section>
+
 <section class="proj band page" id="projects"><div class="wrap">
   <h2>專案與伺服器</h2>
   <p class="lede">長期企劃和聯動都記在這。</p>
@@ -560,7 +650,7 @@ main{min-height:calc(100svh - 140px)}
 </style>
 <section class="band page" id="live"><div class="wrap">
   <h2>直播中心</h2>
-  <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></nav>
+  <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></nav>
   <p class="lede">伍輪和實況夥伴誰正在開台，一頁全部看得到。開台的人會排在最前面，直接在這裡看，或打開聊天室一起聊。</p>
   <p class="lvn" id="lvn" hidden></p>
   <div class="lvg" id="lvg"></div>
@@ -603,7 +693,7 @@ main{min-height:calc(100svh - 140px)}
 </style>
 <section class="band page" id="multi"><div class="wrap">
   <h2>直播中心</h2>
-  <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a></nav>
+  <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></nav>
   <p class="lede"><b>多視角</b>：連動的時候一次看好幾個視角。選要看哪幾台、挑排版，拖曳標題列或用箭頭換位置，⭐ 設成主畫面，🔊 決定要聽哪幾台的聲音（可以同時開好幾台，各自調音量）。你的設定會記在這台裝置上。</p>
   <p class="lvn" id="mvn" hidden></p>
   <div class="mvbar">
@@ -616,6 +706,15 @@ main{min-height:calc(100svh - 140px)}
   <div class="mvwrap" id="mvwrap"><div class="stage" id="stage"></div><div class="mvcbox" id="mvcbox" hidden></div></div>
   <p class="small">同時開越多台越吃網路和電腦效能，建議 4 台以內。每一台的 🔊 可以各自開關，開著聲音的會出現音量滑桿，方便把主視角調大、其他調小；如果按了 🔊 還是沒聲音，在那台畫面上點一下播放器的喇叭就好。</p>
 </div></section>
+
+<section class="band page" id="clips"><div class="wrap">
+  <h2>直播中心</h2>
+  <nav class="ptabs" aria-label="直播中心分頁"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></nav>
+  <p class="lede"><b>精華</b>：錯過直播也沒關係，最崩潰、最好笑、最好聽的片段都在這裡。</p>
+  <div class="chips" id="clf" style="margin-bottom:16px"></div>
+  <div class="clg" id="clg"></div>
+</div></section>
+<dialog class="cld" id="cld" aria-labelledby="cldt"><div class="cldh"><b id="cldt"></b><span style="display:flex;gap:8px"><a class="btn" id="cldo" href="#">到原網站看</a><button class="btn" type="button" id="cldx">關閉</button></span></div><div class="fr" id="cldf"></div></dialog>
 
 <section class="band page-home" id="biz"><div class="wrap biz">
   <div>
@@ -639,6 +738,22 @@ main{min-height:calc(100svh - 140px)}
       <li><div><b>開台與成效回報</b><br><span class="small">直播結束後提供觀看數據</span></div></li>
     </ol>
     <div class="mail"><span>信箱聯絡</span><a href="mailto:cheryl.hsieh.1030@gmail.com">cheryl.hsieh.1030@gmail.com</a><button class="btn" type="button" id="cpm">複製信箱</button></div>
+    <div class="apply">
+      <h3 style="font-size:20px;margin:22px 0 8px">來信請附上 <span class="small" style="font-weight:400">／ Please include</span></h3>
+      <ul class="small" style="margin:0 0 10px;padding-left:1.2em;line-height:1.9"><li>品牌與窗口 Brand &amp; contact</li><li>合作內容（遊戲、產品或聯動）Scope</li><li>希望檔期 Timeline</li><li>預算範圍 Budget range</li><li>交付需求（直播、短影音、貼文）Deliverables</li></ul>
+      <button class="btn" type="button" id="cptpl">複製來信範本 Copy template</button>
+      <p class="small" style="margin:8px 0 0">我們接受遊戲業配、產品業配與聯動，不接活動出席。We accept sponsored streams and collabs; no event appearances.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap" style="margin-top:34px">
+  <div id="cases" hidden><h3 style="font-size:24px;margin:0 0 14px">過往合作</h3><div class="clg" id="csg"></div></div>
+  <div class="bz2">
+    <div id="aud" hidden><h3 style="font-size:22px;margin:0 0 6px">受眾輪廓</h3><p class="small" id="audp" style="margin:0 0 10px"></p><div class="audg" id="audg"></div><p class="small" id="audn" style="margin:10px 0 0"></p></div>
+    <div><h3 style="font-size:22px;margin:0 0 6px">媒體素材包</h3><p class="small" style="margin:0 0 10px">Logo、頭像、品牌色碼，製作宣傳圖或聯動縮圖都可以直接用。</p>
+      <div class="kit"><a href="presskit.zip" download><b>⬇ 下載全部（ZIP）</b><span>Logo、圖示、頭像、色碼</span></a><a href="og.png" download><b>品牌主視覺</b><span>1200×630 PNG</span></a><a href="icon-512.png" download><b>網站圖示</b><span>512×512 PNG</span></a></div>
+      <div class="swl"><span style="background:#ffd23f">#FFD23F</span><span style="background:#1b1410;color:#fff">#1B1410</span><span style="background:#b7b8ff">#B7B8FF</span><span style="background:#ffb0b0">#FFB0B0</span><span style="background:#9146ff;color:#fff">#9146FF</span></div>
+    </div>
   </div>
 </div></section>
 
@@ -870,6 +985,11 @@ const RVM={};RV.forEach(r=>{if(r&&r.id)(RVM[r.id]=RVM[r.id]||[]).push(r)});
 const RVN=['珞珞','諾琳'];const rvOf=g=>{const a=RVM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GP=[{"id":1203620,"st":"遊玩中","pc":90,"who":"伍輪全員","where":"餘燼搖籃探索中","d":"2026-12-10"}];
 const SG=[];
+const HL=[];
+const AN=[];
+const CS=[];
+const AU={};
+const FAN={};
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
 const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
 const GPI={'遊玩中':'🎮','暫停中':'⏸️','已破關':'🏁','全成就':'💯','棄坑':'🪦','想玩':'📌'};
@@ -938,8 +1058,66 @@ const MK2={date:'2026-12-10',twitch:507,yt:193,x:423};
   const [yy,mm,dd]=MK.date.split('-');document.getElementById('mkd').textContent=`數據截至 ${yy}/${+mm}/${+dd}，每週更新一次。珞珞的 X 依平台顯示為約略數字。`}
 const cpm=document.getElementById('cpm');cpm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cheryl.hsieh.1030@gmail.com');cpm.textContent='已複製'}catch(e){cpm.textContent='請手動複製'}setTimeout(()=>cpm.textContent='複製信箱',2000)});
 window.addEventListener('hashchange',go);go();
+{/* 公告、精華、合作實績、受眾、糞作鑑定所、粉絲專區 */
+  const H=location.hostname;const CAN=!/claude/i.test(H);const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
+  const https=u=>/^https:\/\/\S+$/.test(u||'');
+  const an=(Array.isArray(AN)?AN:[]).filter(a=>a&&a.text&&(!a.until||a.until>=today));
+  if(an.length){const box=document.getElementById('annl');box.innerHTML=an.map(a=>`<p><i>公告</i>${https(a.url)?`<a href="${esc(a.url)}">${esc(a.text)}</a>`:esc(a.text)}</p>`).join('');document.getElementById('annsec').hidden=false}
+  const yt=u=>{const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/))([\w-]{11})/);return m?m[1]:''};
+  const tc=u=>{const m=String(u).match(/clips\.twitch\.tv\/([\w-]+)|twitch\.tv\/\w+\/clip\/([\w-]+)/);return m?(m[1]||m[2]):''};
+  const tv=u=>{const m=String(u).match(/twitch\.tv\/videos\/(\d+)/);return m?m[1]:''};
+  const emb=u=>yt(u)?`https://www.youtube-nocookie.com/embed/${yt(u)}?autoplay=1`:tc(u)?`https://clips.twitch.tv/embed?clip=${tc(u)}&parent=${H}&autoplay=true`:tv(u)?`https://player.twitch.tv/?video=${tv(u)}&parent=${H}&autoplay=true`:'';
+  const WC={'珞珞':'#b7b8ff','諾琳':'#ffb0b0'};
+  const L=(Array.isArray(HL)?HL:[]).filter(c=>c&&c.title&&https(c.url)&&emb(c.url));
+  const card=(c,i)=>{const id=yt(c.url);return `<article class="clc"><button class="th0" type="button" data-cl="${i}" aria-label="播放：${esc(c.title)}">${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="#1b1410"/></svg></span>${c.who?`<span class="wtag" style="background:${WC[c.who]||'#ffd23f'}">${esc(c.who)}</span>`:''}<span class="src">${id?'YouTube':'Twitch'}</span></button><div class="cb"><b>${esc(c.title)}</b>${c.quip?`<span>「${esc(c.quip)}」</span>`:''}</div></article>`};
+  const home=L.filter(c=>c.home).slice(0,6);
+  if(home.length){document.getElementById('introg').innerHTML=home.map(c=>card(c,L.indexOf(c))).join('');document.getElementById('intro').hidden=false}
+  let cw='';const clf=document.getElementById('clf');const whos=[...new Set(L.map(c=>c.who).filter(Boolean))];
+  const drawC=()=>{clf.innerHTML=['全部',...whos].map((w,i)=>`<button class="chip" type="button" data-cw="${i?esc(w):''}" aria-pressed="${(i?w:'')===cw}">${esc(w)}</button>`).join('');
+    const l=L.filter(c=>!cw||c.who===cw);document.getElementById('clg').innerHTML=l.length?l.map(c=>card(c,L.indexOf(c))).join(''):'<p class="lvo">精華整理中，敬請期待 🎬</p>'};
+  clf.addEventListener('click',e=>{const b=e.target.closest('[data-cw]');if(b){cw=b.dataset.cw;drawC()}});drawC();
+  const d=document.getElementById('cld'),fr=document.getElementById('cldf');const close=()=>{fr.innerHTML='';d.close()};
+  document.getElementById('cldx').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>{fr.innerHTML=''});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;const c=L[+b.dataset.cl];if(!c)return;
+    if(!CAN||!d.showModal){window.location.href=c.url;return}
+    document.getElementById('cldt').textContent=c.title;document.getElementById('cldo').href=c.url;
+    fr.innerHTML=`<iframe src="${esc(emb(c.url))}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(c.title)}"></iframe>`;d.showModal()});
+  // 合作實績
+  const cs=(Array.isArray(CS)?CS:[]).filter(c=>c&&c.title);
+  if(cs.length){document.getElementById('csg').innerHTML=cs.map(c=>`<article class="clc csc"><div class="cb"><span style="font-weight:700;color:var(--ink)">${esc(c.type||'合作')}${c.date?'・'+esc(String(c.date).slice(0,7).replace('-','/')):''}</span><b>${esc(c.title)}</b>${c.brand?`<span>${esc(c.brand)}</span>`:''}${(c.stats||[]).length?`<ul>${c.stats.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${c.quote?`<span>「${esc(c.quote)}」</span>`:''}${https(c.url)?`<a href="${esc(c.url)}">看 VOD 或精華 →</a>`:''}</div></article>`).join('');document.getElementById('cases').hidden=false}
+  // 受眾
+  const AF=[['ccv','平均同時觀看'],['peak','最高同時觀看'],['hours','每月直播時數'],['age','主要年齡層'],['gender','性別比例'],['region','主要地區'],['genres','常玩遊戲類型']];
+  const au=AU&&typeof AU==='object'?AU:{};const af=AF.filter(([k])=>au[k]);
+  if(af.length){document.getElementById('audg').innerHTML=af.map(([k,l])=>`<div><b>${esc(au[k])}</b><span>${l}</span></div>`).join('');document.getElementById('audp').textContent=au.period?'統計期間：'+au.period:'';document.getElementById('audn').textContent=au.note||'';document.getElementById('aud').hidden=false}
+  document.getElementById('cptpl').addEventListener('click',async e=>{const t='【合作洽談】\n品牌／窗口：\n合作內容（遊戲、產品或聯動）：\n希望檔期：\n預算範圍：\n交付需求（直播、短影音、貼文）：\n其他說明：';const b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent='✅ 已複製，貼到信裡填寫就好'}catch(x){b.textContent='請手動抄下上面的項目'}setTimeout(()=>b.textContent='複製來信範本 Copy template',3500)});
+  // 糞作鑑定所
+  const K5=[['kuso','糞作指數','年度糞作榜'],['fun','趣味性','趣味性榜'],['show','節目效果','節目效果榜'],['pol','精神污染','精神污染榜'],['buy','推薦購買','推薦購買榜']];
+  const GM=new Map([...G2,...G].map(g=>[g.id,g]));
+  const val=(r,k)=>r.sc&&r.sc[k]!=null?+r.sc[k]:k==='kuso'&&r.f!=null&&!r.sc?r.f*2:k==='buy'&&r.r!=null&&!r.sc?r.r*2:null;
+  const RR=(Array.isArray(RV)?RV:[]).filter(r=>r&&r.id);let km='kuso',kyr='';
+  const yrs=[...new Set(RR.map(r=>String(r.d||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  const ky=document.getElementById('ky');ky.innerHTML='<option value="">全部</option>'+yrs.map(y=>`<option>${y}</option>`).join('');
+  const drawK=()=>{document.getElementById('kt').innerHTML=K5.map(([k,,t])=>`<button class="chip" type="button" data-km="${k}" aria-pressed="${k===km}">${t}</button>`).join('');
+    const l=RR.filter(r=>!kyr||String(r.d||'').startsWith(kyr)).map(r=>({r,v:val(r,km)})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v||String(b.r.d).localeCompare(a.r.d)).slice(0,20);
+    document.getElementById('kn').textContent=l.length?`共 ${l.length} 款`:'';
+    document.getElementById('kl').innerHTML=l.length?l.map(({r},i)=>{const g=GM.get(r.id)||{id:r.id,n:r.n||('Steam '+r.id)};
+      return `<article class="kc"><span class="rk">${i+1}</span><div class="cv">${CV.has(r.id)?`<img src="covers/${r.id}.jpg" alt="" loading="lazy">`:'<div class="noc" style="background:var(--ban)"></div>'}</div><div><h3>${esc(g.n||r.n||'')}</h3><span class="meta">${esc(r.who||'伍輪')}鑑定${r.d?'・'+esc(r.d.replace(/-/g,'/')):''}</span>
+        <div class="kb5">${K5.map(([k,l])=>{const v=val(r,k);return `<div class="${k===km?'on':''}"><span>${l} ${v==null?'—':v}</span><u><i style="width:${v==null?0:v*10}%"></i></u></div>`}).join('')}</div>
+        ${r.s?`<q>${esc(r.s)}</q>`:''}${https(r.v)?`<a href="${esc(r.v)}">看這段 VOD →</a>`:''}</div></article>`}).join(''):'<p class="lvo">還沒有鑑定紀錄。成員在後台寫評論時給五項分數，就會出現在這裡。</p>'};
+  document.getElementById('kt').addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(b){km=b.dataset.km;drawK()}});ky.addEventListener('change',()=>{kyr=ky.value;drawK()});drawK();
+  // 粉絲專區
+  const F=FAN&&typeof FAN==='object'?FAN:{};const out=[];
+  const rules=(F.rules&&F.rules.length?F.rules:[{t:'好玩最重要',d:''},{t:'拒絕任何情緒勒索',d:''}]);
+  out.push(`<div class="fbox"><h3>聊天室公約</h3><ol class="rl">${rules.map(x=>`<li><div><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</div></li>`).join('')}</ol></div>`);
+  const memes=F.memes&&F.memes.length?F.memes:[{w:'猩猩',d:'珞珞本人，糞作模擬器開箱擔當'},{w:'大狼',d:'諾琳本人，歌唱擔當，脾氣很差請小心'}];
+  out.push(`<div class="fbox"><h3>台內梗詞典</h3><div class="mg">${memes.map(x=>`<div><b>${esc(x.w)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</div>`).join('')}</div></div>`);
+  if(F.support&&F.support.length)out.push(`<div class="fbox"><h3>想支持我們</h3><div class="spg">${F.support.map(x=>https(x.u)?`<a href="${esc(x.u)}"><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</a>`:`<div><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</div>`).join('')}</div></div>`);
+  const u=F.ugc||{};if((u.rules||[]).length||(u.tags||[]).length)out.push(`<div class="fbox"><h3>二創與剪輯規範</h3>${(u.rules||[]).length?`<ul style="margin:0;padding-left:1.2em;line-height:1.9">${u.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(u.tags||[]).length?`<div class="tagl">${u.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div>`);
+  out.push(`<div class="fbox"><h3>想推坑或點歌？</h3><p style="margin:0 0 12px">想看猩猩受苦的遊戲、想聽大狼唱的歌，到 Discord 告訴我們；唱過的歌都收在歌回圖鑑。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn p" href="https://discord.gg/fifthwheel">到 Discord</a><a class="btn" href="#songs">歌回圖鑑</a><a class="btn" href="#kuso">糞作鑑定所</a></div></div>`);
+  document.getElementById('fg').innerHTML=out.join('')}
+
 {const b=document.getElementById('icscp');if(b)b.addEventListener('click',async()=>{const u=document.getElementById('icsu').textContent;try{await navigator.clipboard.writeText(u);b.textContent='✅ 已複製'}catch(e){b.textContent='請手動複製下面的網址'}setTimeout(()=>b.textContent='複製訂閱網址',3000)})}
-if(/claude/i.test(location.hostname)){const o=document.getElementById('offi');o.hidden=false;o.querySelector('a').href='https://luoluo1030.github.io/fifth_wheel/'+location.hash}
+if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEach(x=>{x.removeAttribute('download');x.href='https://luoluo1030.github.io/fifth_wheel/'+x.getAttribute('href')});const o=document.getElementById('offi');o.hidden=false;o.querySelector('a').href='https://luoluo1030.github.io/fifth_wheel/'+location.hash}
 {/* 歌回圖鑑 */
   const L=Array.isArray(SG)?SG.filter(x=>x&&x.t):[];const LC={'中文':'#ffd23f','日文':'#ffb0b0','英文':'#b7b8ff','韓文':'#9fe0c9','台語':'#ffcf99','粵語':'#e6b3ff','其他':'#dddddd'};
   const last=r=>(r.p||[]).map(x=>x.d||'').sort().pop()||'';const cnt=r=>(r.p||[]).length;
