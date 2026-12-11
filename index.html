@@ -123,6 +123,7 @@ main{min-height:calc(100svh - 140px)}
 .clc button.th0:focus-visible{outline:3px solid var(--pur);outline-offset:-3px}
 .clc .th0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .clc .pl{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#fffaf0;border:2px solid #1b1410;display:grid;place-items:center}
+.clc .clp{display:block;margin-top:4px;font-size:12.5px;color:var(--soft)}
 .clc .wtag{position:absolute;left:10px;top:10px;border:2px solid #1b1410;border-radius:99px;padding:1px 10px;font:700 13px "Noto Sans TC",sans-serif;color:#1b1410}
 .clc .src{position:absolute;right:10px;bottom:10px;background:#1b1410;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px}
 .clc .cb{padding:14px 16px 16px;display:grid;gap:4px}
@@ -1077,12 +1078,13 @@ window.addEventListener('hashchange',go);go();
   const emb=u=>yt(u)?`https://www.youtube-nocookie.com/embed/${yt(u)}?autoplay=1`:tc(u)?`https://clips.twitch.tv/embed?clip=${tc(u)}&parent=${H}&autoplay=true`:tv(u)?`https://player.twitch.tv/?video=${tv(u)}&parent=${H}&autoplay=true`:'';
   const WC={'珞珞':'#b7b8ff','諾琳':'#ffb0b0'};
   const L=(Array.isArray(HL)?HL:[]).filter(c=>c&&c.title&&https(c.url)&&emb(c.url));
-  const card=(c,i)=>{const id=yt(c.url);return `<article class="clc"><button class="th0" type="button" data-cl="${i}" aria-label="播放：${esc(c.title)}">${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="#1b1410"/></svg></span>${c.who?`<span class="wtag" style="background:${WC[c.who]||'#ffd23f'}">${esc(c.who)}</span>`:''}<span class="src">${id?'YouTube':'Twitch'}</span></button><div class="cb"><b>${esc(c.title)}</b>${c.quip?`<span>「${esc(c.quip)}」</span>`:''}</div></article>`};
+  const chn=c=>String(c.ch||c.who||'');const pps=c=>Array.isArray(c.p)?c.p.filter(x=>typeof x==='string'&&x):[];
+  const card=(c,i)=>{const id=yt(c.url);return `<article class="clc"><button class="th0" type="button" data-cl="${i}" aria-label="播放：${esc(c.title)}">${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}<span class="pl" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="#1b1410"/></svg></span>${chn(c)?`<span class="wtag" style="background:${WC[chn(c)]||'#ffd23f'}" title="頻道">${esc(chn(c))} 台</span>`:''}<span class="src">${id?'YouTube':'Twitch'}</span></button><div class="cb"><b>${esc(c.title)}</b>${c.quip?`<span>「${esc(c.quip)}」</span>`:''}${pps(c).length?`<small class="clp">參與：${pps(c).map(esc).join('、')}</small>`:''}</div></article>`};
   const home=L.filter(c=>c.home).slice(0,6);
   if(home.length){document.getElementById('introg').innerHTML=home.map(c=>card(c,L.indexOf(c))).join('');document.getElementById('intro').hidden=false}
-  let cw='';const clf=document.getElementById('clf');const whos=[...new Set(L.map(c=>c.who).filter(Boolean))];
+  let cw='';const clf=document.getElementById('clf');const whos=[...new Set(L.flatMap(c=>[chn(c),...pps(c)]).filter(w=>w&&w!=='伍輪全員'))];
   const drawC=()=>{clf.innerHTML=['全部',...whos].map((w,i)=>`<button class="chip" type="button" data-cw="${i?esc(w):''}" aria-pressed="${(i?w:'')===cw}">${esc(w)}</button>`).join('');
-    const l=L.filter(c=>!cw||c.who===cw);document.getElementById('clg').innerHTML=l.length?l.map(c=>card(c,L.indexOf(c))).join(''):'<p class="lvo">精華整理中，敬請期待 🎬</p>'};
+    const l=L.filter(c=>!cw||chn(c)===cw||pps(c).includes(cw));document.getElementById('clg').innerHTML=l.length?l.map(c=>card(c,L.indexOf(c))).join(''):'<p class="lvo">精華整理中，敬請期待 🎬</p>'};
   clf.addEventListener('click',e=>{const b=e.target.closest('[data-cw]');if(b){cw=b.dataset.cw;drawC()}});drawC();
   const d=document.getElementById('cld'),fr=document.getElementById('cldf');const close=()=>{fr.innerHTML='';d.close()};
   document.getElementById('cldx').addEventListener('click',close);d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('close',()=>{fr.innerHTML=''});
