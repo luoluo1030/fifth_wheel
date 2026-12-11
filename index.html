@@ -1044,6 +1044,7 @@ const CS=[];
 const AU={};
 const FAN={};
 const WL=[];
+const RQ=[];
 const WC={};
 const FORMS={"wish":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSfIQRW7N15DR9feF2yYvRF_KjAXLJMHnPuU08tb1877pwlgNg/formResponse","f":{"n":"entry.37841017","to":"entry.396864526","u":"entry.884677392","why":"entry.733117326","nick":"entry.1358191768"}},"song":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSesvfJm7nAGITA9P9nb7tYiS-gS4V_grXixQEUHvDm9aEtybQ/formResponse","f":{"t":"entry.52225399","a":"entry.369955110","why":"entry.881849212","nick":"entry.2074841981"}}};
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
@@ -1195,12 +1196,18 @@ window.addEventListener('hashchange',go);go();
   out.push(`<div class="fbox"><h3>台內梗詞典</h3><div class="mg">${memes.map(x=>`<div><b>${esc(x.w)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</div>`).join('')}</div></div>`);
   if(F.support&&F.support.length)out.push(`<div class="fbox"><h3>想支持我們</h3><div class="spg">${F.support.map(x=>https(x.u)?`<a href="${esc(x.u)}"><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</a>`:`<div><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}</div>`).join('')}</div></div>`);
   const DC='https://discord.gg/fifthwheel';const wc=WC&&typeof WC==='object'?WC:{};
-  const WSC={'排進週表':'#b7f0c8','考慮中':'#fff3c4','已受苦':'#d9d4ff'};
-  const wl=(Array.isArray(WL)?WL:[]).filter(w=>w&&w.n&&w.st!=='不考慮').sort((a,b)=>((b.st==='排進週表')-(a.st==='排進週表'))||((a.st==='已受苦')-(b.st==='已受苦'))||(b.v||0)-(a.v||0)).slice(0,12);
-  out.push(`<div class="fbox"><h3>遊戲許願池</h3><p style="margin:0 0 12px;color:var(--soft)">想看我們玩什麼遊戲？丟過來！票數越高越快排進週表，玩完的會收進糞作鑑定所。</p>${wl.length?`<div class="wl">${wl.map(w=>`<div class="wi"><span class="wv"><b>${+w.v||0}</b>票</span><div><b>${esc(w.n)}</b><span>${esc([w.src,w.tag,w.note].filter(Boolean).join('・'))}</span></div>${w.st==='已受苦'?`<a class="wst" style="background:${WSC['已受苦']}" href="#kuso">已受苦 →</a>`:`<span class="wst" style="background:${WSC[w.st]||'#fff3c4'}">${esc(w.st||'考慮中')}</span>`}</div>`).join('')}</div>`:'<p class="lvo">許願池還是空的，來當第一個推坑的人吧！</p>'}<div style="margin-top:12px"><a class="btn p" href="#wishform">推薦一款糞作</a></div></div>`);
-  const KSC={'下次歌回':'#b7f0c8','練習中':'#fff3c4','收到了':'#fff'};
-  const kn=(Array.isArray(SG)?SG:[]).filter(x=>x&&x.t&&((+x.k||0)>0||x.ks)).sort((a,b)=>(+b.k||0)-(+a.k||0)).slice(0,10);
-  out.push(`<div class="fbox"><h3>大狼點歌敲碗</h3><p style="margin:0 0 12px;color:var(--soft)">想聽大狼唱什麼？敲碗越多越有機會。唱過的歌都在<a href="#songs">歌回圖鑑</a>。</p>${kn.length?`<div class="wl">${kn.map(x=>`<div class="wi"><span class="wv"><b>${+x.k||0}</b>敲碗</span><div><b>${esc(x.t)}</b><span>${esc(x.a||'')}</span></div>${x.ks?`<span class="wst" style="background:${KSC[x.ks]||'#fff'}">${esc(x.ks)}</span>`:''}</div>`).join('')}</div>`:''}${(wc.songRules||[]).length?`<ul class="small" style="margin:12px 0 0;padding-left:1.2em">${wc.songRules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div style="margin-top:12px"><a class="btn p" href="#songform" style="background:#ffb0b0;color:#1b1410">我想聽這首</a></div></div>`);
+  const pool=(o)=>{const L=(Array.isArray(o.data)?o.data:[]).filter(x=>x&&o.title(x)&&x.st!=='不考慮').sort((a,b)=>(o.rank(b.st)-o.rank(a.st))||(+b.v||0)-(+a.v||0)).slice(0,12);
+    return `<div class="fbox"><h3>${o.h}</h3><p style="margin:0 0 12px;color:var(--soft)">${o.p}</p>${L.length?`<div class="wl">${L.map(x=>{const st=x.st||o.st0;const ln=o.link(x);return `<div class="wi"><span class="wv"><b>${+x.v||0}</b>票</span><div><b>${esc(o.title(x))}</b><span>${esc(o.sub(x).filter(Boolean).join('・'))}</span></div>${ln?`<a class="wst" style="background:${o.col[st]||'#fff'}" href="${ln}">${esc(st)} →</a>`:`<span class="wst" style="background:${o.col[st]||'#fff'}">${esc(st)}</span>`}</div>`}).join('')}</div>`:`<p class="lvo">${o.empty}</p>`}${o.extra||''}<div style="margin-top:12px"><a class="btn p" href="${o.href}"${o.btnStyle?` style="${o.btnStyle}"`:''}>${o.btn}</a></div></div>`};
+  const sgSet=new Set((Array.isArray(SG)?SG:[]).map(x=>String(x&&x.t||'').trim().toLowerCase()));
+  out.push(pool({data:WL,h:'遊戲許願池',p:'想看我們玩什麼遊戲？丟過來！票數越高越快排進週表，玩完的會收進糞作鑑定所。',st0:'考慮中',
+    rank:s=>({'排進週表':2,'考慮中':1,'已受苦':0})[s]??1,col:{'排進週表':'#b7f0c8','考慮中':'#fff3c4','已受苦':'#d9d4ff'},
+    title:x=>x.n,sub:x=>[x.to&&x.to!=='伍輪全員'?'給'+x.to:'',x.src,x.tag,x.note],link:x=>x.st==='已受苦'?'#kuso':'',
+    empty:'許願池還是空的，來當第一個推坑的人吧！',href:'#wishform',btn:'推薦一款糞作'}));
+  out.push(pool({data:RQ,h:'大狼點歌敲碗',p:'想聽大狼唱什麼？票數越高越有機會在歌回出現，唱過的歌都在<a href="#songs">歌回圖鑑</a>。',st0:'收到了',
+    rank:s=>({'下次歌回':3,'練習中':2,'收到了':1,'已唱':0})[s]??1,col:{'下次歌回':'#b7f0c8','練習中':'#fff3c4','收到了':'#fff','已唱':'#d9d4ff'},
+    title:x=>x.t,sub:x=>[x.a,x.note],link:x=>x.st==='已唱'&&sgSet.has(String(x.t||'').trim().toLowerCase())?'#songs':'',
+    empty:'還沒有人點歌，來當第一個敲碗的人吧！',extra:(wc.songRules||[]).length?`<ul class="small" style="margin:12px 0 0;padding-left:1.2em">${wc.songRules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'',
+    href:'#songform',btn:'我想聽這首',btnStyle:'background:#ffb0b0;color:#1b1410'}));
   const u=F.ugc||{};if((u.rules||[]).length||(u.tags||[]).length)out.push(`<div class="fbox"><h3>二創與剪輯規範</h3>${(u.rules||[]).length?`<ul style="margin:0;padding-left:1.2em;line-height:1.9">${u.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(u.tags||[]).length?`<div class="tagl">${u.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div>`);
   document.getElementById('fg').innerHTML=out.join('')}
 
@@ -1223,7 +1230,7 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
     box.innerHTML=list.length?list.map(r=>{const u=lastU(r),i=L.indexOf(r);return `<article class="sc" style="--dc:${LC[r.l]||LC['其他']}"><div class="disc" aria-hidden="true"></div>
       <h4><button type="button" data-sg="${i}">${esc(r.t)}</button></h4><span class="ar">${r.a?esc(r.a):'原唱未填'}${r.who&&r.who!=='諾琳'?'・'+esc(r.who)+'唱':''}</span>
       <div class="tg">${[r.l||'其他',...(r.g||[])].slice(0,4).map(x=>`<button type="button" data-t="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-      <div class="scm"><span class="n">🎤 唱過 ${cnt(r)} 次</span>${+r.k?`<small>🙏 敲碗 ${+r.k}${r.ks?'・'+esc(r.ks):''}</small>`:''}${last(r)?`<small>最近 ${fmt(last(r))}</small>`:''}${u?`<a href="${esc(u)}">▶ 回去聽</a>`:''}</div></article>`}).join(''):'<p>找不到這首，可能大狼還沒唱過，敲碗看看？</p>'};
+      <div class="scm"><span class="n">🎤 唱過 ${cnt(r)} 次</span>${last(r)?`<small>最近 ${fmt(last(r))}</small>`:''}${u?`<a href="${esc(u)}">▶ 回去聽</a>`:''}</div></article>`}).join(''):'<p>找不到這首，可能大狼還沒唱過，敲碗看看？</p>'};
   q.addEventListener('input',draw);so.addEventListener('change',draw);
   ch.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lf=b.dataset.l;ch.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
   const d=document.getElementById('sgd');document.getElementById('sgdx').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});
