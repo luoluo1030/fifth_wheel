@@ -252,7 +252,7 @@ main{min-height:calc(100svh - 140px)}
   <div class="clg" id="introg" style="margin-top:16px"></div>
 </div></section>
 
-<section class="band page-home" aria-labelledby="mwt"><div class="wrap">
+<section class="band page-home" id="wkblk" aria-labelledby="mwt"><div class="wrap">
   <div class="mwh"><h2 id="mwt">這週什麼時候開台</h2><a class="btn" href="#schedule">看完整週表與加到日曆</a></div>
   <div class="mw" id="mw"></div>
   <p class="small">週表由伍輪成員在後台維護，每天自動同步。</p>
@@ -1107,6 +1107,31 @@ const PETS=[{"id":"petmxjsm0fljzk4","name":"小野獸","title":"三貓之老大"
 const PPH=[{"pet":"petmxj7a0abm4x0","src":"pets/05aef24c81f28e5a2317b0217031982d.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/e71cbd19dc1c053fa736a1990d8c5590.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/cac525f9a0d3e33b2b267e56f2a27ba5.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/edf4d21a3a6071d8072d99b2fe7ec3d3.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/dbffbbb0af8ed65b4d5ac641180064c3.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/5746a3f541f611b106fbec49493080ae.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/29a1f0984b1bbb828c87c1467d23fc7e.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/29eede15eb146251066fea1853f773e5.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/7d7908384cf138277510fbb5d876897c.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/6db3b3ef9ce876c85f02d495064ea4ca.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/172e732a7f4f2babfaee93269bc20a3f.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/9b4fed029608959fd374e3a19da18c49.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/8823d9639a2868bf24c2fabd47f5a550.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/b9953158634d49b713ddf5062bbba213.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/a357ced300b5445f44138a508a5e2f05.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/cd8934f7c6d463ee012b1fa77ecaab62.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/09ab5d054949f4192a546721ea78f090.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/294e03021642650ad23027ac7d9eb63c.jpg","d":"2026-12-12"}];
 const PDI=[{"pet":"petmxj7a0abm4x0","d":"2026-12-12","t":"我難過...","x":"以前的小橘好可愛，他現在都不給我摸","who":"珞珞"}];
 const WC={"songRules":["同一首一個月內只算一票"]};
+const THEME={};
+(()=>{let T=THEME,pv=false;
+  try{const q=new URLSearchParams(location.search).get('tp');if(q){const b=atob(q.replace(/-/g,'+').replace(/_/g,'/'));T=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));pv=true}}catch(e){console.warn('排版預覽參數無法讀取',e)}
+  if(!T||typeof T!=='object')return;
+  const hex=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v),num=(v,a,b)=>typeof v==='number'&&isFinite(v)&&v>=a&&v<=b;
+  const DK={bg:'#15110c',ink:'#f6eedd',soft:'#bfb29d',ban:'#3b2f0c',card:'#211a12',bark:'#c98d5a'};
+  const c=T.c||{},f=T.f||{},sp=T.sp||{},vs=[];let css='';
+  for(const k in DK)if(hex(c[k]))vs.push(`--${k}:light-dark(${c[k]},${DK[k]})`);
+  if(hex(c.pur))vs.push(`--pur:${c.pur}`);
+  if(vs.length)css+=`:root{${vs.join(';')}}`;
+  const FN={serif:['"Noto Serif TC"','Noto+Serif+TC:wght@400;700;900'],kai:['"LXGW WenKai TC"','LXGW+WenKai+TC:wght@400;700'],round:['"Huninn"','Huninn']};
+  if(FN[f.body]){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FN[f.body][1]+'&display=swap';document.head.appendChild(l);
+    css+=`body,h1,h2,h3,h4,button,input,select,textarea{font-family:${FN[f.body][0]},"Noto Sans TC",system-ui,sans-serif}`}
+  if(num(f.s,85,125)&&f.s!==100)css+=`body{font-size:${(16*f.s/100).toFixed(2)}px}`;
+  if(num(f.h,80,135)&&f.h!==100){const k=f.h/100;css+=`h2{font-size:clamp(${(28*k).toFixed(1)}px,${(4*k).toFixed(2)}vw,${(40*k).toFixed(1)}px)}`}
+  if(num(sp.band,50,160)&&sp.band!==100){const k=sp.band/100;css+=`.band{padding-block:clamp(${(36*k).toFixed(1)}px,${(5*k).toFixed(2)}vw,${(72*k).toFixed(1)}px)}`}
+  if([1000,1240,1440].includes(sp.w)&&sp.w!==1240)css+=`.wrap{max-width:${sp.w}px}#multi .wrap{max-width:1800px}`;
+  const B=['annsec','home','intro','wkblk','biz','links'],hide=Array.isArray(T.hide)?T.hide.filter(x=>B.includes(x)):[];
+  if(hide.length)css+=hide.map(id=>'#'+id).join(',')+'{display:none!important}';
+  if(css){const st=document.createElement('style');st.id='themecss';st.textContent=css;document.head.appendChild(st)}
+  if(Array.isArray(T.o)){const ord=[...new Set(T.o.filter(x=>B.includes(x)))];B.forEach(x=>{if(!ord.includes(x))ord.push(x)});
+    const els=ord.map(id=>document.getElementById(id)).filter(Boolean),first=B.map(id=>document.getElementById(id)).find(Boolean);
+    if(first&&els.length){const mk=document.createComment('theme-order');first.parentNode.insertBefore(mk,first);els.forEach(el=>mk.parentNode.insertBefore(el,mk));mk.remove()}}
+  if(pv){const b=document.createElement('div');b.setAttribute('role','status');b.textContent='排版預覽中：這個樣子還沒上線，只有開這個連結的人看得到';b.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;background:#1b1410;color:#ffd23f;font-weight:700;padding:8px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:14px;max-width:92vw;text-align:center';document.body.appendChild(b)}
+})();
 const FORMS={"wish":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSfIQRW7N15DR9feF2yYvRF_KjAXLJMHnPuU08tb1877pwlgNg/formResponse","f":{"n":"entry.37841017","to":"entry.396864526","u":"entry.884677392","why":"entry.733117326","nick":"entry.1358191768"}},"song":{"a":"https://docs.google.com/forms/d/e/1FAIpQLSesvfJm7nAGITA9P9nb7tYiS-gS4V_grXixQEUHvDm9aEtybQ/formResponse","f":{"t":"entry.52225399","a":"entry.369955110","why":"entry.881849212","nick":"entry.2074841981"}}};
 const GPM={};GP.forEach(r=>{if(r&&r.id)(GPM[r.id]=GPM[r.id]||[]).push(r)});
 const gpOf=g=>{const a=GPM[g.id]||[];return a.find(r=>r.who===RVN[WHO])||a.find(r=>/^伍輪/.test(r.who||''))||(WHO===2?a[0]:null)||null};
