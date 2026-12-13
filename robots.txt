@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /fifth_wheel/
+Disallow: /fifth_wheel/admin/
+Sitemap: https://luoluo1030.github.io/fifth_wheel/sitemap.xml
