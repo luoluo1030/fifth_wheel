@@ -56,7 +56,7 @@ a{color:inherit}
 .page,.page-home{display:none}.page.on,.page-home.on{display:block}.page.on{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
 main{min-height:calc(100svh - 140px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+.dayban{position:relative;z-index:4;background:linear-gradient(90deg,#ffb0b0,#ffd23f,#b7b8ff);color:#1b1410;border-bottom:3px solid #1b1410;padding:10px 48px 10px 16px;text-align:center;font-weight:900;font-size:clamp(15px,2.2vw,18px)}.dayban[hidden]{display:none}.dayban .dbx{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-width:32px;min-height:32px;border:2px solid #1b1410;border-radius:50%;background:#fff;color:#1b1410;font-weight:900;cursor:pointer}</style>
 </head>
 <body>
 
@@ -115,6 +115,7 @@ main{min-height:calc(100svh - 140px)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:440px;justify-self:center;order:2}.hero .txt{order:1}.hero .ctas2{order:3}}
 </style>
 <main>
+<div class="dayban" id="dayban" hidden role="status"></div>
 <style>
 .annsec{background:#1b1410;color:#ffd23f;padding:0 max(5vw,16px)}
 .annsec[hidden]{display:none}
@@ -1114,6 +1115,8 @@ const PETS=[{"id":"petmxjsm0fljzk4","name":"小野獸","title":"三貓之老大"
 const PPH=[{"pet":"petmxj7a0abm4x0","src":"pets/05aef24c81f28e5a2317b0217031982d.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/e71cbd19dc1c053fa736a1990d8c5590.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/cac525f9a0d3e33b2b267e56f2a27ba5.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/edf4d21a3a6071d8072d99b2fe7ec3d3.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/dbffbbb0af8ed65b4d5ac641180064c3.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/5746a3f541f611b106fbec49493080ae.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/29a1f0984b1bbb828c87c1467d23fc7e.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/29eede15eb146251066fea1853f773e5.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/7d7908384cf138277510fbb5d876897c.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/6db3b3ef9ce876c85f02d495064ea4ca.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/172e732a7f4f2babfaee93269bc20a3f.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/9b4fed029608959fd374e3a19da18c49.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/8823d9639a2868bf24c2fabd47f5a550.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/b9953158634d49b713ddf5062bbba213.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/a357ced300b5445f44138a508a5e2f05.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/cd8934f7c6d463ee012b1fa77ecaab62.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/09ab5d054949f4192a546721ea78f090.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/294e03021642650ad23027ac7d9eb63c.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/7bd59c3c56d7ae27ff89c01ee77d811e.jpg","d":"2026-12-12"}];
 const PDI=[{"pet":"petmxj7a0abm4x0","d":"2026-12-12","t":"我難過...","x":"以前的小橘好可愛，他現在都不給我摸","who":"珞珞"}];
 const WC={"songRules":["同一首一個月內只算一票"]};
+const DAYS=[];
+const GCODE="";
 const THEME={};
 (()=>{let T=THEME,pv=false;
   try{const q=new URLSearchParams(location.search).get('tp');if(q){const b=atob(q.replace(/-/g,'+').replace(/_/g,'/'));T=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));pv=true}}catch(e){console.warn('排版預覽參數無法讀取',e)}
@@ -1209,6 +1212,15 @@ const MK2={date:'2026-12-10',twitch:507,yt:193,x:423};
 const cpm=document.getElementById('cpm');cpm.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cheryl.hsieh.1030@gmail.com');cpm.textContent='已複製'}catch(e){cpm.textContent='請手動複製'}setTimeout(()=>cpm.textContent='複製信箱',2000)});
 (()=>{const f=document.getElementById('musif');if(!f)return;const load=()=>{if(location.hash==='#museum'&&!f.src){f.src=f.dataset.src}};f.addEventListener('load',()=>{const w=document.getElementById('musw');if(w)w.remove()});addEventListener('hashchange',load);load();
   addEventListener('message',e=>{if(e.source!==f.contentWindow||!e.data)return;const d=e.data;if(d.fw==='museum-h'&&d.h>200)f.style.height=Math.ceil(d.h)+'px';if(d.fw==='museum-go'&&/^#[a-z]+$/.test(d.hash)){location.hash=d.hash;scrollTo({top:0})}})})();
+(()=>{const box=document.getElementById('dayban');if(!box)return;
+  const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const md=String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');const key='fw-dayban-'+t.getFullYear()+md;
+  try{if(localStorage.getItem(key))return}catch(e){}
+  const L=[];(Array.isArray(DAYS)?DAYS:[]).forEach(x=>{if(x&&x.md===md&&x.t){const n=x.y&&x.k==='anniv'?t.getFullYear()-x.y:0;L.push((x.k==='bday'?'🎂 今天是':'🎉 今天是')+x.t+(n>0?`（第 ${n} 週年）`:'')+'！')}});
+  (Array.isArray(PETS)?PETS:[]).forEach(p=>{const m=String(p.bday||'').match(/(?:\d{4}\D+)?(\d{1,2})\D+(\d{1,2})/);if(m&&m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0')===md)L.push('🐾 今天是'+p.name+'的生日！')});
+  if(!L.length)return;box.innerHTML='<span class="dbt"></span><button type="button" class="dbx" aria-label="關閉生日橫幅">✕</button>';box.querySelector('.dbt').textContent=L.join('　')+' 🎈';box.hidden=false;
+  box.querySelector('.dbx').addEventListener('click',()=>{box.hidden=true;try{localStorage.setItem(key,'1')}catch(e){}})})();
+(()=>{if(typeof GCODE!=='string'||!/^[a-z0-9-]{2,40}$/.test(GCODE)||!/github\.io$/.test(location.hostname))return;const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+GCODE+'.goatcounter.com/count';s.dataset.goatcounterSettings='{"allow_local":false}';document.body.appendChild(s);
+  window.addEventListener('hashchange',()=>{try{window.goatcounter&&window.goatcounter.count({path:location.pathname+location.hash.replace(/^#/,'')})}catch(e){}})})();
 window.addEventListener('hashchange',go);go();
 {/* 動物夥伴圖鑑 */
   const IMG=u=>/^pets\/[\w-]+\.(jpg|jpeg|png|webp)$/.test(u||'')?u:'';
