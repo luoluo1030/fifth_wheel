@@ -1,0 +1,13 @@
+{
+  "name": "伍輪後台",
+  "short_name": "伍輪後台",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#1b1410",
+  "theme_color": "#1b1410",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

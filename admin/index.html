@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伍輪後台</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1410">
+<meta name="apple-mobile-web-app-title" content="伍輪後台">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b1410;color:#f6eedd;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;line-height:1.6;padding:24px}
+  main{max-width:440px;width:100%;text-align:center}
+  img{width:112px;height:112px;border-radius:26px;display:block;margin:0 auto 16px}
+  h1{font-size:26px;margin:0 0 4px}
+  p{margin:6px 0;color:#d9ccb4}
+  .go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:18px 0 8px;padding:10px 28px;border-radius:14px;background:#ffd23f;color:#1b1410;font-weight:900;font-size:18px;text-decoration:none;border:3px solid #ffd23f}
+  .go:focus-visible{outline:3px solid #9146ff;outline-offset:3px}
+  .steps{text-align:left;background:#2a211a;border:2px solid #4a3a2c;border-radius:14px;padding:14px 18px;margin-top:18px}
+  .steps h2{font-size:16px;margin:0 0 6px;color:#ffd23f}
+  .steps ol{margin:0;padding-left:22px}
+  .note{font-size:13px;color:#a8998a}
+  a.sm{color:#ffd23f}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="">
+  <h1>伍輪後台</h1>
+  <p id="msg">伍輪成員專用，需要登入 Claude 並經過開通。</p>
+  <a class="go" id="go" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1">🔒 進入後台</a>
+  <section class="steps" id="steps">
+    <h2>📱 加到 iPhone 主畫面</h2>
+    <ol>
+      <li>用 Safari 打開這一頁</li>
+      <li>點下方的「分享」按鈕</li>
+      <li>選「加入主畫面」，名字會是「伍輪後台」</li>
+    </ol>
+    <p class="note">加好之後，從主畫面點開會自動進入後台。這個圖示是深色的，跟前台的黃色「伍輪」圖示分得出來。</p>
+  </section>
+  <p class="note" id="auto" hidden>正在進入後台…　<a class="sm" href="?setup" id="stay">停在這頁</a></p>
+</main>
+<script>
+(()=>{
+  const URL_ADMIN=document.getElementById('go').href;
+  const q=new URLSearchParams(location.search);
+  let seen=false;
+  try{seen=localStorage.getItem('fw-admin-launcher')==='1';localStorage.setItem('fw-admin-launcher','1')}catch(e){}
+  // First visit (or ?setup): stay here so the page can be added to the home screen.
+  // Later visits, e.g. from the home-screen icon: go straight to the admin.
+  if(seen&&!q.has('setup')){
+    document.getElementById('auto').hidden=false;
+    document.getElementById('steps').hidden=true;
+    const t=setTimeout(()=>location.replace(URL_ADMIN),700);
+    document.getElementById('stay').addEventListener('click',e=>{clearTimeout(t)});
+  }
+})();
+</script>
+</body>
+</html>
