@@ -108,10 +108,10 @@ main{min-height:calc(100svh - 140px)}
 .next b{font-size:18px}.next span{font-size:14px;color:var(--soft)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .scene{aspect-ratio:10/9;width:100%}
-.scene svg{width:100%;height:100%;display:block}
+.scene>.hero-art{width:100%;height:100%;display:block;object-fit:contain}
 .clock{font-size:14px;color:var(--banI);margin-top:14px}
 .scene.is-live{aspect-ratio:16/9;position:relative;border:3px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--line);background:#0e0e10}
-.scene.is-live>svg{display:none}
+.scene.is-live>.hero-art{display:none}
 .scene iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lvb{position:absolute;top:10px;left:10px;z-index:2;background:#e5383b;color:#fff;font:700 14px "Noto Sans TC",sans-serif;padding:4px 10px;border-radius:99px;pointer-events:none;animation:pulse 1.6s ease-in-out infinite}
 .hdots button.live::after{content:" 🔴"}
@@ -155,34 +155,8 @@ main{min-height:calc(100svh - 140px)}
     <div class="ctas"><a class="btn p" href="https://www.twitch.tv/luoluo1030">到 Twitch 看直播</a><a class="btn" href="https://www.youtube.com/@luoluo1030">YouTube 精華</a></div>
     <p class="clock">台北時間 <b id="clk" class="lat"></b>　直播時間都以 GMT+8 為準</p>
   </div>
-  <div class="scene" role="img" aria-label="幾何風格的猩猩握著搖桿，坐在播放直播畫面的舊電視前">
-    <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet">
-      <defs><linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b4e"/><stop offset="1" stop-color="#9146ff"/></linearGradient></defs>
-      <ellipse cx="200" cy="338" rx="180" ry="14" fill="#1b1410" opacity=".18"/>
-      <rect x="150" y="18" width="232" height="190" rx="22" fill="#6b4423" stroke="#1b1410" stroke-width="4"/>
-      <rect x="150" y="18" width="232" height="26" rx="13" fill="#8a5a33"/>
-      <rect x="168" y="36" width="168" height="152" rx="16" fill="url(#scr)" stroke="#1b1410" stroke-width="4"/>
-      <g fill="#fff" opacity=".18"><rect x="176" y="60" width="152" height="3"/><rect x="176" y="90" width="152" height="3"/><rect x="176" y="120" width="152" height="3"/><rect x="176" y="150" width="152" height="3"/></g>
-      <rect x="182" y="48" width="58" height="22" rx="6" fill="#e5383b"/><text x="211" y="64" text-anchor="middle" font-family="Bungee" font-size="13" fill="#fff">LIVE</text>
-      <circle cx="356" cy="80" r="9" fill="#ffd23f" stroke="#1b1410" stroke-width="3"/><circle cx="356" cy="112" r="9" fill="#ffd23f" stroke="#1b1410" stroke-width="3"/>
-      <rect x="342" y="140" width="28" height="44" rx="4" fill="#4a2e17"/>
-      <rect x="190" y="208" width="14" height="22" fill="#4a2e17"/><rect x="328" y="208" width="14" height="22" fill="#4a2e17"/>
-      <path d="M40 360 C40 270 80 232 150 228 C220 232 262 270 262 360Z" fill="#2b2420" stroke="#1b1410" stroke-width="4"/>
-      <path d="M150 228 C190 232 230 252 248 300 L240 360 L210 360 C214 300 190 262 150 250Z" fill="#3b322c"/>
-      <circle cx="150" cy="168" r="74" fill="#2b2420" stroke="#1b1410" stroke-width="4"/>
-      <path d="M92 150 Q150 118 208 150 L206 164 Q150 140 94 164Z" fill="#1b1410"/>
-      <path d="M150 158 C118 152 98 176 104 204 C110 232 132 240 150 240 C168 240 190 232 196 204 C202 176 182 152 150 158Z" fill="#9a7a62" stroke="#1b1410" stroke-width="3"/>
-      <circle cx="128" cy="178" r="8" fill="#fff"/><circle cx="172" cy="178" r="8" fill="#fff"/>
-      <circle cx="131" cy="180" r="4" fill="#1b1410"/><circle cx="175" cy="180" r="4" fill="#1b1410"/>
-      <ellipse cx="140" cy="204" rx="5" ry="3.5" fill="#1b1410"/><ellipse cx="160" cy="204" rx="5" ry="3.5" fill="#1b1410"/>
-      <path d="M134 222 Q150 230 166 222" fill="none" stroke="#1b1410" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="80" cy="168" r="16" fill="#2b2420" stroke="#1b1410" stroke-width="3"/><circle cx="220" cy="168" r="16" fill="#2b2420" stroke="#1b1410" stroke-width="3"/>
-      <rect x="96" y="272" width="112" height="46" rx="23" fill="#ffd23f" stroke="#1b1410" stroke-width="4"/>
-      <circle cx="124" cy="295" r="7" fill="#1b1410"/><circle cx="176" cy="289" r="5" fill="#9146ff"/><circle cx="188" cy="300" r="5" fill="#e5383b"/>
-      <ellipse cx="92" cy="298" rx="22" ry="18" fill="#3b322c" stroke="#1b1410" stroke-width="3"/><ellipse cx="212" cy="298" rx="22" ry="18" fill="#3b322c" stroke="#1b1410" stroke-width="3"/>
-      <path d="M300 300 C330 312 366 300 380 270 C384 262 376 258 372 266 C360 290 330 296 306 290Z" fill="#ffd23f" stroke="#1b1410" stroke-width="3"/>
-      <path d="M372 266 l6 -10" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>
-    </svg>
+  <div class="scene" role="img" aria-label="珞珞坐在復古電視旁，握著手把玩遊戲">
+    <img class="hero-art" src="assets/home/luoluo-banner.webp" alt="" width="1322" height="1190" fetchpriority="high">
   </div>
 </div>
 <div class="wrap slide" id="sl1" role="group" aria-roledescription="slide" aria-label="諾琳" aria-hidden="true">
@@ -193,36 +167,8 @@ main{min-height:calc(100svh - 140px)}
     <div class="ctas"><a class="btn p" href="https://www.twitch.tv/noreen_cani">到 Twitch 看直播</a><a class="btn" href="https://www.youtube.com/channel/UCZZYrcQKMyaSRGpHlkSLL8w">YouTube 精華</a></div>
     <p class="clock">台北時間 <b id="clk2" class="lat"></b>　直播時間都以 GMT+8 為準</p>
   </div>
-  <div class="scene" role="img" aria-label="幾何風格的灰狼閉著眼睛握著麥克風唱歌，背後是一輪大月亮和飄著的音符">
-    <svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMid meet">
-      <ellipse cx="200" cy="338" rx="180" ry="14" fill="#1b1410" opacity=".18"/>
-      <circle cx="292" cy="112" r="92" fill="#fff4cc" stroke="#1b1410" stroke-width="4"/>
-      <circle cx="262" cy="86" r="12" fill="#f1e2a8"/><circle cx="318" cy="140" r="17" fill="#f1e2a8"/><circle cx="330" cy="78" r="7" fill="#f1e2a8"/>
-      <g fill="#1b1410"><path d="M352 200 v-46 l26 -8 v40" fill="none" stroke="#1b1410" stroke-width="5" stroke-linejoin="round"/><ellipse cx="345" cy="202" rx="10" ry="8"/><ellipse cx="371" cy="194" rx="10" ry="8"/>
-        <path d="M222 64 v-34" stroke="#1b1410" stroke-width="5"/><ellipse cx="215" cy="66" rx="10" ry="8"/><path d="M222 30 q14 6 16 22" fill="none" stroke="#1b1410" stroke-width="5" stroke-linecap="round"/></g>
-      <path d="M40 360 C40 270 80 232 150 228 C220 232 262 270 262 360Z" fill="#5b6075" stroke="#1b1410" stroke-width="4"/>
-      <path d="M118 236 L150 300 L182 236 C170 230 130 230 118 236Z" fill="#dfe1ea" stroke="#1b1410" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M98 232 Q150 266 202 232" fill="none" stroke="#1b1410" stroke-width="16" stroke-linecap="round"/><path d="M98 232 Q150 266 202 232" fill="none" stroke="#d6343f" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="252" r="7" fill="#ffd23f" stroke="#1b1410" stroke-width="3"/>
-      <path d="M96 132 L92 56 L146 104Z" fill="#6b7088" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M204 132 L208 56 L154 104Z" fill="#6b7088" stroke="#1b1410" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M104 112 L102 76 L130 102Z" fill="#ffb3ab"/><path d="M196 112 L198 76 L170 102Z" fill="#ffb3ab"/>
-      <circle cx="150" cy="168" r="72" fill="#6b7088" stroke="#1b1410" stroke-width="4"/>
-      <path d="M150 150 C120 150 96 176 100 206 C104 232 128 244 150 244 C172 244 196 232 200 206 C204 176 180 150 150 150Z" fill="#dfe1ea"/>
-      <path d="M150 104 L138 150 L162 150Z" fill="#dfe1ea"/>
-      <path d="M116 168 q12 -10 24 0" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
-      <path d="M160 168 q12 -10 24 0" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="114" cy="186" rx="9" ry="5" fill="#ff9fb0" opacity=".8"/><ellipse cx="186" cy="186" rx="9" ry="5" fill="#ff9fb0" opacity=".8"/>
-      <ellipse cx="150" cy="194" rx="11" ry="8" fill="#1b1410"/>
-      <path d="M150 202 v6" stroke="#1b1410" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="150" cy="222" rx="13" ry="12" fill="#5a1f2b" stroke="#1b1410" stroke-width="3"/>
-      <ellipse cx="150" cy="228" rx="7" ry="4" fill="#ff7a8a"/>
-      <path d="M196 236 L236 300" stroke="#1b1410" stroke-width="14" stroke-linecap="round"/>
-      <path d="M196 236 L236 300" stroke="#d6343f" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="190" cy="226" r="17" fill="#3b322c" stroke="#1b1410" stroke-width="4"/>
-      <g stroke="#6b6460" stroke-width="2"><path d="M178 222 h24"/><path d="M180 230 h20"/><path d="M190 212 v28"/></g>
-      <ellipse cx="236" cy="296" rx="22" ry="18" fill="#6b7088" stroke="#1b1410" stroke-width="3"/>
-      <ellipse cx="78" cy="300" rx="22" ry="18" fill="#6b7088" stroke="#1b1410" stroke-width="3"/>
-    </svg>
+  <div class="scene" role="img" aria-label="諾琳站在月亮與音符旁，對著復古麥克風唱歌">
+    <img class="hero-art" src="assets/home/noreen-banner.webp" alt="" width="1199" height="1312">
   </div>
 </div>
 </div>
