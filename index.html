@@ -651,13 +651,17 @@ main{min-height:calc(100svh - 140px)}
 .vstage{position:relative;width:min(100%,560px);aspect-ratio:1.55/1;margin:0 auto 22px}
 .vstage .slv{position:absolute;left:0;top:0;width:64.5%;z-index:2}
 .disc{position:absolute;top:2%;left:1.5%;width:61.5%;height:0;padding-bottom:61.5%;border-radius:50%;z-index:1;
-  background:radial-gradient(circle,transparent 0 31%,rgba(255,255,255,.06) 31.5%,transparent 32%,transparent 45%,rgba(255,255,255,.05) 45.5%,transparent 46%,transparent 60%,rgba(255,255,255,.05) 60.5%,transparent 61%),repeating-radial-gradient(circle,#141414 0 1.2px,#1d1d1d 1.2px 2.4px);
+  background:radial-gradient(circle,transparent 0 31%,rgba(255,255,255,.06) 31.5%,transparent 32%,transparent 45%,rgba(255,255,255,.05) 45.5%,transparent 46%,transparent 60%,rgba(255,255,255,.05) 60.5%,transparent 61%),repeating-radial-gradient(circle,var(--vc,#141414) 0 1.2px,color-mix(in srgb,var(--vc,#141414) 86%,#fff) 1.2px 2.4px);
   box-shadow:0 8px 24px rgba(0,0,0,.4);transform:translateX(0)}
 .disc.out{animation:vout 1.1s cubic-bezier(.25,.8,.25,1) forwards}
 @keyframes vout{to{transform:translateX(52%)}}
-.disc .lbl{position:absolute;inset:33%;border-radius:50%;background:#c33 center/cover no-repeat;display:grid;place-items:center;text-align:center;color:#fff;font-size:clamp(8px,1.3vw,11px);font-weight:800;padding:6%;line-height:1.2;animation:vspin 5s linear infinite;animation-play-state:paused}
-.disc.out .lbl,.disc.out .grv{animation-play-state:running}
-.disc .lbl::after{content:"";position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:var(--bg);left:46.5%;top:46.5%}
+.disc .dsk{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s ease-in-out}.disc .dsk.fl{transform:rotateY(180deg)}
+.disc .lbl{position:absolute;inset:33%;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.disc .lbl.lb{transform:rotateY(180deg)}.disc .lbl.full{inset:0}.disc .lbl.full .lbi{background-size:cover}.disc .lbl.full .lbi::after{width:2.4%;left:48.8%;top:48.8%}
+.disc .lbi{position:absolute;inset:0;border-radius:50%;background:#c33 center/cover no-repeat;display:grid;place-items:center;text-align:center;color:#fff;font-size:clamp(8px,1.3vw,11px);font-weight:800;padding:6%;line-height:1.2;animation:vspin 5s linear infinite;animation-play-state:paused}
+.disc.out .lbi,.disc.out .grv{animation-play-state:running}
+.vdtab{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-8px 0 18px}.vdtab .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lpn{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;vertical-align:2px}
+.disc .lbi::after{content:"";position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:var(--bg);left:46.5%;top:46.5%}
 .disc .grv{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.09) 55deg,transparent 70deg 210deg,rgba(255,255,255,.07) 230deg,transparent 250deg);animation:vspin 5s linear infinite;animation-play-state:paused}
 @keyframes vspin{to{transform:rotate(360deg)}}
 .vinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:start}
@@ -675,7 +679,7 @@ main{min-height:calc(100svh - 140px)}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:6px}.eq i{width:3px;background:#1db954;animation:eq 1s ease-in-out infinite}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 .spr{list-style:none;margin:0;padding:0;display:grid;gap:8px}.spr li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;font-size:14px}.spr small{color:var(--soft)}
-@media (prefers-reduced-motion:reduce){.slv,.vc{transition:none}.disc.out{animation:none;transform:translateX(52%)}.disc .lbl,.disc .grv,.eq i{animation:none}}
+@media (prefers-reduced-motion:reduce){.slv,.vc{transition:none}.disc.out{animation:none;transform:translateX(52%)}.disc .lbi,.disc .grv,.eq i{animation:none}.disc .dsk{transition:none}}
 </style>
 <section class="band page" id="vinyl"><div class="wrap">
   <h2>博物館</h2>
@@ -1400,14 +1404,14 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
   const demo=()=>{const svg=(c1,c2,t)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/><circle cx="210" cy="95" r="52" fill="rgba(255,255,255,.18)"/><text x="24" y="262" font-family="sans-serif" font-size="26" font-weight="900" fill="#fff">${t}</text></svg>`);
     return [{id:'d1',t:'示範專輯 A',a:'伍輪樂團',y:'2026',lb:'猩猩唱片',fmt:'黃色彩膠',who:'l',got:'2026-12-14',f:svg('#ffd23f','#e2572c','DEMO A'),col:'#e2572c',tr:['A1 開場','A2 糞作進行曲','B1 深夜歌回','B2 散場'],story:'這是示範資料，正式上線會換成真的收藏。'},
       {id:'d2',t:'示範專輯 B',a:'大狼與朋友們',y:'2024',lb:'月光',fmt:'透明藍',who:'n',f:svg('#3a2a7a','#1db9a0','DEMO B'),col:'#3a2a7a',tr:['A1 月光','A2 小夜曲','B1 晚安']},
-      {id:'d3',t:'示範專輯 C',a:'伍輪全員',y:'2025',who:'b',f:svg('#1b1410','#7a5b3a','DEMO C'),col:'#7a5b3a',tr:['A1 一','B1 二']}]};
+      {id:'d3',t:'示範專輯 C',a:'伍輪全員',y:'2025',who:'b',f:svg('#1b1410','#7a5b3a','DEMO C'),col:'#7a5b3a',fmt:'3LP 彩膠',d:[{c:'#b3261e',a:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#f4efe6"/><g opacity=".9"><circle cx="90" cy="100" r="55" fill="#e2572c"/><circle cx="210" cy="190" r="70" fill="#3a2a7a"/><circle cx="200" cy="80" r="30" fill="#ffd23f"/><circle cx="80" cy="220" r="40" fill="#1db9a0"/></g><circle cx="150" cy="150" r="50" fill="#1b1410"/><text x="150" y="155" text-anchor="middle" font-size="14" font-family="sans-serif" fill="#ffd23f">SIDE A</text></svg>')},{c:'#1f5fbf'},{c:'#e0b400'}],tr:['A1 一','B1 二','C1 三','D1 四','E1 五','F1 六']}]};
   const L=(/[?&]vdemo=1/.test(location.search)?demo():(Array.isArray(VN)?VN:[])).filter(v=>v&&v.f);
   if(!L.length){box.innerHTML='<p class="small">唱片櫃整理中，第一批收藏很快就會上架！</p>';return}
   const WN={l:'珞珞',n:'諾琳',b:'珞珞＆諾琳'};
   const spId=u=>{const m=/album\/([A-Za-z0-9]{22})/.exec(u||'');return m?m[1]:''};
   const back=v=>v.b?`<div class="fc bk" style="background-image:url('${esc(v.b)}')"></div>`:`<div class="fc bk"><div class="gbk"><b>${esc(v.t)}</b><span>${esc(v.a)}${v.y?'・'+esc(v.y):''}</span>${(v.tr||[]).length?`<ol>${v.tr.slice(0,20).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${v.lb?`<span style="margin-top:auto;opacity:.6">${esc(v.lb)}</span>`:''}</div></div>`;
   const sleeve=v=>`<div class="slv"><div class="fc" style="background-image:url('${esc(v.f)}')" role="img" aria-label="${esc(v.t)} 封面"></div>${back(v)}</div>`;
-  box.innerHTML=`<div class="vshelf" id="vsh">${L.map((v,i)=>`<button class="vc" type="button" data-i="${i}" aria-label="${esc(v.t)}／${esc(v.a)}">${sleeve(v)}<div class="vcap"><b>${esc(v.t)}</b><span>${esc(v.a)}</span></div></button>`).join('')}</div>
+  box.innerHTML=`<div class="vshelf" id="vsh">${L.map((v,i)=>`<button class="vc" type="button" data-i="${i}" aria-label="${esc(v.t)}／${esc(v.a)}">${sleeve(v)}<div class="vcap"><b>${esc(v.t)}${(v.d||[]).length>1?`<span class="lpn">${v.d.length}LP</span>`:''}</b><span>${esc(v.a)}</span></div></button>`).join('')}</div>
     <div class="vctl"><button class="btn" type="button" data-v="prev" aria-label="上一張">‹</button><button class="btn" type="button" data-v="flip">↻ 翻面</button><button class="btn p" type="button" data-v="open">💿 打開</button><button class="btn" type="button" data-v="next" aria-label="下一張">›</button></div><div id="vdet"></div>`;
   const sh=box.querySelector('#vsh'),cards=[...sh.children];let cur=0,raf=0;
   const tilt=()=>{raf=0;const c=sh.scrollLeft+sh.clientWidth/2;let best=0,bd=1e9;cards.forEach((el,i)=>{const m=el.offsetLeft+el.offsetWidth/2,d=(m-c)/el.offsetWidth;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}const k=Math.max(-1.5,Math.min(1.5,d));el.style.transform=`rotateY(${-k*32}deg) scale(${1-Math.min(1,Math.abs(k))*.14})`;el.style.zIndex=10-Math.round(Math.abs(d))});cur=best};
@@ -1418,13 +1422,25 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
   sh.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=sh.scrollLeft;moved=0;sh.classList.add('drag')});
   addEventListener('pointermove',e=>{if(dx===null)return;moved=Math.max(moved,Math.abs(e.clientX-dx));sh.scrollLeft=sl-(e.clientX-dx)});
   addEventListener('pointerup',()=>{if(dx===null)return;dx=null;sh.classList.remove('drag');go(cur)});
-  const open=i=>{const v=L[i],id=spId(v.sp),det=box.querySelector('#vdet');
-    det.innerHTML=`<div class="vdet"><div class="vstage"><div class="disc"><div class="grv"></div><div class="lbl" style="${v.lbl?`background-image:url('${esc(v.lbl)}')`:`background-color:${/^#[0-9a-f]{6}$/i.test(v.col||'')?v.col:'#c33'}`}">${v.lbl?'':esc(v.t)}</div></div>${sleeve(v)}</div>
+  const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'';
+  const face=(v,d,k,n)=>{const im=d[k];return `<div class="lbl l${k}${im?' full':''}"><div class="lbi" style="${im?`background-image:url('${esc(im)}')`:`background-color:${hex(v.col)||'#c33'}`}">${im?'':`${esc(v.t)}<br>${n}`}</div></div>`};
+  const discHtml=(v,n)=>{const D=(v.d&&v.d.length?v.d:[{}]),d=D[n]||{},s1='ACE'[n]||'A',s2='BDF'[n]||'B';
+    return `<div class="disc" style="--vc:${hex(d.c)||'#141414'}"><div class="grv"></div><div class="dsk">${face(v,d,'a',s1+' 面')}${face(v,d,'b',s2+' 面')}</div></div>`};
+  const open=i=>{const v=L[i],id=spId(v.sp),det=box.querySelector('#vdet'),D=(v.d&&v.d.length?v.d:[{}]);let n=0,side=0;
+    det.innerHTML=`<div class="vdet"><div class="vstage">${discHtml(v,0)}${sleeve(v)}</div>
+      <div class="vdtab">${D.length>1?D.map((_,k)=>`<button class="btn" type="button" data-dn="${k}" aria-pressed="${k===0}">第 ${k+1} 張</button>`).join(''):''}<button class="btn" type="button" data-side>↻ 翻到 B 面</button></div>
       <div class="vinfo"><div><h3 style="margin:0 0 4px;font-size:clamp(22px,3vw,30px)">${esc(v.t)}</h3><p style="margin:0 0 14px;color:var(--soft)">${esc(v.a)}</p>
-        <dl>${[['發行',v.y],['唱片公司',v.lb],['版本',v.fmt],['收藏者',WN[v.who]],['入手日',v.got]].filter(x=>x[1]).map(([k,x])=>`<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>${v.story?`<p class="vstory">${esc(v.story)}</p>`:''}</div>
+        <dl>${[['發行',v.y],['唱片公司',v.lb],['版本',v.fmt],['黑膠',D.length>1?D.length+' 張':''],['收藏者',WN[v.who]],['入手日',v.got]].filter(x=>x[1]).map(([k,x])=>`<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>${v.story?`<p class="vstory">${esc(v.story)}</p>`:''}</div>
         ${(v.tr||[]).length?`<div><h4 style="margin:0 0 8px">曲目</h4><ol>${v.tr.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}</div>
       ${id?`<iframe class="vsp" title="Spotify 試聽：${esc(v.t)}" src="https://open.spotify.com/embed/album/${id}?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:''}</div>`;
-    det.scrollIntoView({behavior:'smooth',block:'start'});requestAnimationFrame(()=>requestAnimationFrame(()=>det.querySelector('.disc').classList.add('out')))};
+    const stage=det.querySelector('.vstage'),sb=det.querySelector('[data-side]');
+    const slide=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>stage.querySelector('.disc').classList.add('out')));
+    const sideLbl=()=>{const s1='ACE'[n]||'A',s2='BDF'[n]||'B';sb.textContent='↻ 翻到 '+(side?s1:s2)+' 面'};
+    det.querySelector('.vdtab').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+      if(t.hasAttribute('data-side')){side^=1;stage.querySelector('.dsk').classList.toggle('fl',!!side);sideLbl();return}
+      n=+t.dataset.dn;side=0;det.querySelectorAll('[data-dn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dn===n));
+      stage.querySelector('.disc').outerHTML=discHtml(v,n);sideLbl();slide()});
+    sideLbl();det.scrollIntoView({behavior:'smooth',block:'start'});slide()};
   sh.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c||moved>6){moved=0;return}const i=+c.dataset.i;if(i===cur)open(i);else go(i)});
   box.querySelector('.vctl').addEventListener('click',e=>{const a=e.target.closest('[data-v]');if(!a)return;const v=a.dataset.v;
     if(v==='prev')go(cur-1);else if(v==='next')go(cur+1);else if(v==='flip')cards[cur].querySelector('.slv').classList.toggle('flip');else open(cur)});
