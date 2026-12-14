@@ -655,7 +655,8 @@ main{min-height:calc(100svh - 140px)}
   box-shadow:0 8px 24px rgba(0,0,0,.4);transform:translateX(0)}
 .disc.out{animation:vout 1.1s cubic-bezier(.25,.8,.25,1) forwards}
 @keyframes vout{to{transform:translateX(52%)}}
-.disc .dsk{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s ease-in-out}.disc .dsk.fl{transform:rotateY(180deg)}
+.disc .dsk{position:absolute;inset:0;transform-style:preserve-3d}.disc .dsk.fl{transform:rotateY(180deg)}
+.disc.back{animation:vback .55s ease-in forwards}@keyframes vback{from{transform:translateX(52%)}to{transform:translateX(0)}}
 .disc .lbl{position:absolute;inset:33%;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}.disc .lbl.lb{transform:rotateY(180deg)}.disc .lbl.full{inset:0}.disc .lbl.full .lbi{background-size:cover}.disc .lbl.full .lbi::after{width:2.4%;left:48.8%;top:48.8%}
 .disc .lbi{position:absolute;inset:0;border-radius:50%;background:#c33 center/cover no-repeat;display:grid;place-items:center;text-align:center;color:#fff;font-size:clamp(8px,1.3vw,11px);font-weight:800;padding:6%;line-height:1.2;animation:vspin 5s linear infinite;animation-play-state:paused}
 .disc.out .lbi,.disc.out .grv{animation-play-state:running}
@@ -681,7 +682,7 @@ main{min-height:calc(100svh - 140px)}
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:6px}.eq i{width:3px;background:#1db954;animation:eq 1s ease-in-out infinite}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 .spr{list-style:none;margin:0;padding:0;display:grid;gap:8px}.spr li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;font-size:14px}.spr small{color:var(--soft)}
-@media (prefers-reduced-motion:reduce){.slv,.vc{transition:none}.disc.out{animation:none;transform:translateX(52%)}.disc .lbi,.disc .grv,.eq i{animation:none}.disc .dsk{transition:none}}
+@media (prefers-reduced-motion:reduce){.slv,.vc{transition:none}.disc.out{animation:none;transform:translateX(52%)}.disc .lbi,.disc .grv,.eq i{animation:none}.disc.back{animation:none;transform:none}}
 </style>
 <section class="band page" id="vinyl"><div class="wrap">
   <h2>博物館</h2>
@@ -1440,10 +1441,14 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
     const stage=det.querySelector('.vstage'),sb=det.querySelector('[data-side]');
     const slide=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>stage.querySelector('.disc').classList.add('out')));
     const sideLbl=()=>{const s1='ACE'[n]||'A',s2='BDF'[n]||'B';sb.textContent='↻ 翻到 '+(side?s1:s2)+' 面'};
+    // 換面／換張：先滑回封套，在裡面換好，再抽出來
+    let busy=false;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const swap=fn=>{if(busy)return;busy=true;const d=stage.querySelector('.disc');d.classList.remove('out');d.classList.add('back');
+      setTimeout(()=>{fn();stage.querySelector('.disc').outerHTML=discHtml(v,n);if(side)stage.querySelector('.dsk').classList.add('fl');sideLbl();slide();setTimeout(()=>busy=false,RM?0:1100)},RM?0:560)};
     det.querySelector('.vdtab').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-      if(t.hasAttribute('data-side')){side^=1;stage.querySelector('.dsk').classList.toggle('fl',!!side);sideLbl();return}
-      n=+t.dataset.dn;side=0;det.querySelectorAll('[data-dn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dn===n));
-      stage.querySelector('.disc').outerHTML=discHtml(v,n);sideLbl();slide()});
+      if(t.hasAttribute('data-side')){swap(()=>{side^=1});return}
+      const k=+t.dataset.dn;if(k===n)return;det.querySelectorAll('[data-dn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dn===k));
+      swap(()=>{n=k;side=0})});
     sideLbl();slide()};
   sh.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c||moved>6){moved=0;return}const i=+c.dataset.i;if(i!==cur)go(i)});
   box.querySelector('.vctl').addEventListener('click',e=>{const a=e.target.closest('[data-v]');if(!a)return;const v=a.dataset.v;
