@@ -62,6 +62,7 @@ main{min-height:calc(100svh - 140px)}
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--ban);border-bottom:2px solid var(--line)}
+.navt{display:none}
 .nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{font-size:20px;text-decoration:none;color:var(--banI);white-space:nowrap}
 .nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
@@ -78,12 +79,14 @@ main{min-height:calc(100svh - 140px)}
 .nav nav a:hover{background:color-mix(in srgb,var(--banI) 12%,transparent)}
 .nav nav a.adm{border:2px solid var(--banI);margin-left:6px;font-size:14px}
 @media(max-width:600px){.nav nav{margin-left:0;width:100%}.nav nav a{padding:6px 8px;font-size:14px}}
+@media (max-width:760px){.navt{display:inline-flex;align-items:center;margin-left:auto;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--banI);background:transparent;color:var(--banI);font:inherit;font-weight:800;cursor:pointer}.nav nav{display:none;width:100%;margin-left:0}.nav.open nav{display:flex}.nav .wrap{flex-wrap:wrap}}
 </style>
 <style>.offi{background:#1b1410;color:#ffd23f;text-align:center;padding:8px 16px;font:700 14px "Noto Sans TC",sans-serif}.offi a{color:#fff;text-decoration:underline}</style>
 <div class="offi" id="offi" hidden>你正在看預覽版，直播、多視角和日曆訂閱請到 <a href="https://luoluo1030.github.io/fifth_wheel/">伍輪官網 luoluo1030.github.io/fifth_wheel</a></div>
 <header class="nav"><div class="wrap">
   <a class="logo lat" href="#home">FIFTH WHEEL <span style="font-family:'Noto Sans TC',sans-serif;font-weight:900">伍輪</span></a>
-  <nav aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#schedule" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></div></div><div class="dd"><a href="#museum">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#kuso">🏆 糞作鑑定所</a><a href="#songs">🎤 歌回圖鑑</a><a href="#pets">🐾 動物夥伴圖鑑</a></div></div><a href="#fans">粉絲專區</a><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
+  <button class="navt" type="button" id="navt" aria-expanded="false" aria-controls="mainnav">☰ 選單</button>
+  <nav id="mainnav" aria-label="主選單"><div class="dd"><a href="#home">首頁</a><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm" aria-label="首頁子選單">▾</button><div class="sub" id="ddm"><a href="#biz">合作</a><a href="#links">連結</a></div></div><a href="#crew">關於伍輪</a><div class="dd"><a href="#schedule" id="navlive">直播中心</a><button type="button" aria-expanded="false" aria-controls="ddm2" aria-label="直播中心子選單">▾</button><div class="sub" id="ddm2"><a href="#schedule">📅 週表</a><a href="#live">📺 直播卡片</a><a href="#multi">🖥 多視角</a><a href="#clips">🎬 精華</a></div></div><div class="dd"><a href="#museum">博物館</a><button type="button" aria-expanded="false" aria-controls="ddm3" aria-label="博物館子選單">▾</button><div class="sub" id="ddm3"><a href="#games">🎮 遊戲圖鑑</a><a href="#kuso">🏆 糞作鑑定所</a><a href="#songs">🎤 歌回圖鑑</a><a href="#pets">🐾 動物夥伴圖鑑</a></div></div><a href="#fans">粉絲專區</a><a href="#projects">專案</a><a class="adm" href="https://claude.ai/artifact/U2LDNKbCuNGkammfNkLyM1" target="_blank" rel="noopener" title="伍輪成員專用，需要登入 Claude 並經過開通">🔒 後台</a></nav>
 </div></header>
 
 <style>
@@ -473,7 +476,7 @@ main{min-height:calc(100svh - 140px)}
       <h3 style="font-size:18px;margin:0 0 6px">📅 訂閱週表到你的日曆</h3>
       <p style="color:var(--soft);margin:0 0 10px">訂閱一次就好，之後我們改週表，你的日曆會自己更新（日曆 App 通常幾小時同步一次）。</p>
       <div class="subb"><a class="btn p" href="https://calendar.google.com/calendar/r?cid=webcal://luoluo1030.github.io/fifth_wheel/schedule.ics">Google 日曆訂閱</a><a class="btn" href="webcal://luoluo1030.github.io/fifth_wheel/schedule.ics">iPhone／Mac／Outlook</a><button class="btn" type="button" id="icscp">複製訂閱網址</button></div>
-      <p class="small" style="margin:8px 0 0">訂閱網址：<code id="icsu">https://luoluo1030.github.io/fifth_wheel/schedule.ics</code></p>
+      <p class="small" style="margin:8px 0 0" hidden>訂閱網址：<code id="icsu">https://luoluo1030.github.io/fifth_wheel/schedule.ics</code></p>
     </div>
     <a class="btn" href="https://discord.gg/fifthwheel">加入伍輪 Discord 收開台通知</a>
   </aside>
@@ -1109,8 +1112,8 @@ const AN=[];
 const CS=[];
 const AU={};
 const FAN={"rules":[],"memes":[{"w":"蛋腸","d":"基隆以外的鄉下人吃不到的人間美味"},{"w":"南部","d":"基隆以南都是南部"}],"support":[],"ugc":{"rules":[],"tags":[]}};
-const WL=[{"n":"【範例】Hand Simulator","v":1000,"st":"已受苦","src":"觀眾推薦","to":"伍輪全員","tag":"模擬器、搞笑、多人","note":"珞主播是這個遊戲的PRO","id":657200}];
-const RQ=[{"t":"【範例】路過人間","a":"郁可唯","v":1000,"st":"下次歌回","note":"到底要唱幾次•_ゝ•"}];
+const WL=[];
+const RQ=[];
 const PETS=[{"id":"petmxjsm0fljzk4","name":"小野獸","title":"三貓之老大","sp":"虎斑米克斯","sex":"男生","bday":"2014-07-24","st":"養老中","wt":"5kg","ht":"???","food":"貓草","hobby":"睡覺","hate":"小橘","skill":"摸一摸就咬你","owner":"諾琳","home":"2014-09-25","tags":["黏人","任性","愛生氣"],"color":"#a02222","cover":"pets/7bd59c3c56d7ae27ff89c01ee77d811e.jpg","hover":"pets/8823d9639a2868bf24c2fabd47f5a550.jpg"},{"id":"petmxj7a0abm4x0","name":"小橘","title":"大橘為重","sp":"橘白米克斯","sex":"男生","bday":"2023-02-06","st":"減肥中","wt":"5.5kg","ht":"???","food":"蝦子","hobby":"躺著","hate":"沒禮貌的小孩","skill":"躺著","owner":"珞珞","home":"2024-02-18","intro":"小橘是原本生活在拉波波村的浪貓，\n因為無法融入原本拉波波村的浪貓群，\n常常被排擠和圍毆，餓到肋骨外凸，\n但因為他非常親人，因此被珞撿進室內。\n\n但在2024.12.05走丟，歷經兩個月，\n快放棄希望時，他居然在2025.02.06，\n也就是他生日當天，自己回到了拉波波村！\n（回來整整瘦了1.5公斤，超心疼）","tags":["貪吃","懶散"],"color":"#fbd23c","cover":"pets/edf4d21a3a6071d8072d99b2fe7ec3d3.jpg","hover":"pets/5746a3f541f611b106fbec49493080ae.jpg"}];
 const PPH=[{"pet":"petmxj7a0abm4x0","src":"pets/05aef24c81f28e5a2317b0217031982d.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/e71cbd19dc1c053fa736a1990d8c5590.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/cac525f9a0d3e33b2b267e56f2a27ba5.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/edf4d21a3a6071d8072d99b2fe7ec3d3.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/dbffbbb0af8ed65b4d5ac641180064c3.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/5746a3f541f611b106fbec49493080ae.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/29a1f0984b1bbb828c87c1467d23fc7e.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/29eede15eb146251066fea1853f773e5.jpg","d":"2026-12-12"},{"pet":"petmxj7a0abm4x0","src":"pets/7d7908384cf138277510fbb5d876897c.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/6db3b3ef9ce876c85f02d495064ea4ca.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/172e732a7f4f2babfaee93269bc20a3f.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/9b4fed029608959fd374e3a19da18c49.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/8823d9639a2868bf24c2fabd47f5a550.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/b9953158634d49b713ddf5062bbba213.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/a357ced300b5445f44138a508a5e2f05.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/cd8934f7c6d463ee012b1fa77ecaab62.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/09ab5d054949f4192a546721ea78f090.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/294e03021642650ad23027ac7d9eb63c.jpg","d":"2026-12-12"},{"pet":"petmxjsm0fljzk4","src":"pets/7bd59c3c56d7ae27ff89c01ee77d811e.jpg","d":"2026-12-12"}];
 const PDI=[{"pet":"petmxj7a0abm4x0","d":"2026-12-12","t":"我難過...","x":"以前的小橘好可愛，他現在都不給我摸","who":"珞珞"}];
@@ -1231,7 +1234,7 @@ window.addEventListener('hashchange',go);go();
   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei'}).format(new Date());
   const ageOf=p=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(p.bday||'');if(!m)return p.age||'';const end=(/^\d{4}-\d{2}-\d{2}$/.test(p.rip||'')?p.rip:today).split('-').map(Number);
     let mo=(end[0]-+m[1])*12+(end[1]-+m[2]);if(end[2]<+m[3])mo--;if(mo<0)return '';const y=Math.floor(mo/12),r=mo%12;return y?`${y} 歲${r?` ${r} 個月`:''}`:`${r} 個月`};
-  const bdOf=p=>{const m=/^(?:(\d{4})-)?(\d{2})-(\d{2})$/.exec(p.bday||'');return m?`${m[1]?m[1]+' 年 ':''}${+m[2]} 月 ${+m[3]} 日`:(p.bday||'')};
+  const bdOf=p=>{const m=/^(?:(\d{4})-)?(\d{2})-(\d{2})$/.exec(p.bday||'');return m?`${m[1]?m[1]+'/':''}${m[2]}/${m[3]}`:(p.bday||'')};
   const fld=(l,v,w)=>v?`<div${w?' class="w"':''}><dt>${l}</dt><dd>${esc(v)}</dd></div>`:'';
   const photo=p=>{const a=IMG(p.cover),b=IMG(p.hover);return `<div class="ptph" style="--c:${col(p.color)}">${a?`<img src="${a}" alt="${esc(p.name)}的照片" loading="lazy">`:`<span class="ne" aria-hidden="true">🐾</span>`}${a&&b?`<img class="h2" src="${b}" alt="" loading="lazy">`:''}${p.st?`<span class="ptst">${esc(p.st)}</span>`:''}</div>`};
   const card=p=>`<a class="ptc" href="#pet/${encodeURIComponent(p.id)}" style="--c:${col(p.color)}">${photo(p)}<div class="ptb"><h3>${esc(p.name)}</h3>${p.title?`<span class="ttl">${esc(p.title)}</span>`:''}<dl class="ptf">${fld('生日',bdOf(p))}${fld(p.rip?'享年':'年齡',ageOf(p))}${fld('性別',p.sex)}${fld('體重',p.wt)}${fld('身高／體長',p.ht)}${fld('喜歡的食物',p.food)}${fld('興趣',p.hobby,1)}</dl></div></a>`;
@@ -1325,7 +1328,7 @@ window.addEventListener('hashchange',go);go();
   const yrs=[...new Set(RR.map(r=>String(r.d||'').slice(0,4)).filter(Boolean))].sort().reverse();
   const ky=document.getElementById('ky');ky.innerHTML='<option value="">全部</option>'+yrs.map(y=>`<option>${y}</option>`).join('');
   const drawK=()=>{document.getElementById('kt').innerHTML=K5.map(([k,,t])=>`<button class="chip" type="button" data-km="${k}" aria-pressed="${k===km}">${t}</button>`).join('');
-    const l=RR.filter(r=>!kyr||String(r.d||'').startsWith(kyr)).map(r=>({r,v:val(r,km)})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v||String(b.r.d).localeCompare(a.r.d)).slice(0,20);
+    const l=RR.filter(r=>!kyr||String(r.d||'').startsWith(kyr)).map(r=>({r,v:val(r,km)}))/* 糞作榜只列有分數的 */.filter(x=>x.v!=null&&(km!=='kuso'||x.v>0)).sort((a,b)=>b.v-a.v||String(b.r.d).localeCompare(a.r.d)).slice(0,20);
     document.getElementById('kn').textContent=l.length?`共 ${l.length} 款`:'';
     document.getElementById('kl').innerHTML=l.length?l.map(({r},i)=>{const g=GM.get(r.id)||{id:r.id,n:r.n||('Steam '+r.id)};
       return `<article class="kc"><span class="rk">${i+1}</span><div class="cv">${CV.has(r.id)?`<img src="covers/${r.id}.jpg" alt="" loading="lazy">`:'<div class="noc" style="background:var(--ban)"></div>'}</div><div><h3>${esc(g.n||r.n||'')}</h3><span class="meta">${esc(r.who||'伍輪')}鑑定${r.d?'・'+esc(r.d.replace(/-/g,'/')):''}</span>
@@ -1385,5 +1388,6 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
   draw()}
 }
 </script>
+<script>{const h=document.querySelector('header.nav'),b=document.getElementById('navt');const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕ 收起':'☰ 選單'};b.addEventListener('click',()=>set(!h.classList.contains('open')));addEventListener('hashchange',()=>set(false))}</script>
 </body>
 </html>
