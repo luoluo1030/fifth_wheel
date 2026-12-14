@@ -1429,7 +1429,7 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
   const face=(v,d,k,n)=>{const im=d[k];return `<div class="lbl l${k}${im?' full':''}"><div class="lbi" style="${im?`background-image:url('${esc(im)}')`:`background-color:${hex(v.col)||'#c33'}`}">${im?'':`${esc(v.t)}<br>${n}`}</div></div>`};
   const discHtml=(v,n)=>{const D=(v.d&&v.d.length?v.d:[{}]),d=D[n]||{},s1='ACE'[n]||'A',s2='BDF'[n]||'B';
     return `<div class="disc" style="--vc:${hex(d.c)||'#141414'}"><div class="grv"></div><div class="dsk">${face(v,d,'a',s1+' 面')}${face(v,d,'b',s2+' 面')}</div></div>`};
-  const slvOf=(v,n)=>{const d=(v.d||[])[n]||{};return d.s?{...v,f:d.s,b:''}:v};
+  const slvOf=(v,n)=>{const d=(v.d||[])[n]||{};return d.s?{...v,f:d.s,b:d.sb||''}:v};
   const open=i=>{shown=i;const v=L[i],id=spId(v.sp),det=box.querySelector('#vdet'),D=(v.d&&v.d.length?v.d:[{}]);let n=0,side=0;
     det.innerHTML=`<div class="vdet"><div class="vstage">${discHtml(v,0)}${sleeve(slvOf(v,0))}</div>
       <div class="vdtab">${D.length>1?D.map((_,k)=>`<button class="btn" type="button" data-dn="${k}" aria-pressed="${k===0}">${esc(D[k].n||`第 ${k+1} 張`)}</button>`).join(''):''}<button class="btn" type="button" data-side>↻ 翻到 B 面</button></div>
