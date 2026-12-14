@@ -1435,6 +1435,7 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
         <dl>${[['發行',v.y],['唱片公司',v.lb],['版本',v.fmt],['黑膠',D.length>1?D.length+' 張':''],['收藏者',WN[v.who]],['入手日',v.got],['購入店家',v.shop],['入手價',v.prpub===false?'':v.pr]].filter(x=>x[1]).map(([k,x])=>`<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>${v.story?`<p class="vstory">${esc(v.story)}</p>`:''}</div>
         ${(v.tr||[]).length?`<div><h4 style="margin:0 0 8px">曲目</h4><ol>${v.tr.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}</div>
       ${v.intro||v.abio?`<div class="vinfo" style="margin-top:22px">${v.intro?`<div><h4 style="margin:0 0 8px">專輯介紹</h4><p class="vtx">${esc(v.intro)}</p></div>`:''}${v.abio?`<div><h4 style="margin:0 0 8px">關於 ${esc(v.a)}</h4><p class="vtx">${esc(v.abio)}</p></div>`:''}</div>`:''}
+      ${id.startsWith('playlist/')?`<p class="small" style="margin:18px 0 -8px">※ Spotify 上未上架同名專輯，以播放清單展示</p>`:''}
       ${id?`<iframe class="vsp" title="Spotify 試聽：${esc(v.t)}" src="https://open.spotify.com/embed/${id}?utm_source=generator" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`:''}</div>`;
     const stage=det.querySelector('.vstage'),sb=det.querySelector('[data-side]');
     const slide=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>stage.querySelector('.disc').classList.add('out')));
