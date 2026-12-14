@@ -687,7 +687,7 @@ main{min-height:calc(100svh - 140px)}
   <h2>博物館</h2>
   <hr class="mdiv">
   <h3 style="font-size:clamp(24px,3vw,32px);margin:8px 0 6px">黑膠收藏室</h3>
-  <p class="lede">伍輪家唱片櫃裡的寶貝。左右拖曳挑一張，點「翻面」看背面，點「打開」把黑膠抽出來，還能直接試聽。</p>
+  <p class="lede">伍輪家唱片櫃裡的寶貝。左右拖曳挑一張，轉到哪張，下面就會抽出那張黑膠、還能直接試聽；點「翻面」看封套背面。</p>
   <div id="vroom"></div>
 </div></section>
 
@@ -1414,9 +1414,9 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
   const back=v=>v.b?`<div class="fc bk" style="background-image:url('${esc(v.b)}')"></div>`:`<div class="fc bk"><div class="gbk"><b>${esc(v.t)}</b><span>${esc(v.a)}${v.y?'・'+esc(v.y):''}</span>${(v.tr||[]).length?`<ol>${v.tr.slice(0,20).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${v.lb?`<span style="margin-top:auto;opacity:.6">${esc(v.lb)}</span>`:''}</div></div>`;
   const sleeve=v=>`<div class="slv">${v.f?`<div class="fc" style="background-image:url('${esc(v.f)}')" role="img" aria-label="${esc(v.t)} 封面"></div>`:`<div class="fc"><div class="gbk" style="background:linear-gradient(160deg,${/^#[0-9a-f]{6}$/i.test(v.col||'')?v.col:'#3b2f0c'},#111);justify-content:flex-end"><b style="font-size:1.5em">${esc(v.t)}</b><span>${esc(v.a)}</span><span style="opacity:.6">封面照片準備中</span></div></div>`}${back(v)}</div>`;
   box.innerHTML=`<div class="vshelf" id="vsh">${L.map((v,i)=>`<button class="vc" type="button" data-i="${i}" aria-label="${esc(v.t)}／${esc(v.a)}">${sleeve(v)}<div class="vcap"><b>${esc(v.t)}${(v.d||[]).length>1?`<span class="lpn">${v.d.length}LP</span>`:''}</b>${v.sub?`<span class="vsub">${esc(v.sub)}</span>`:''}<span>${esc(v.a)}</span></div></button>`).join('')}</div>
-    <div class="vctl"><button class="btn" type="button" data-v="prev" aria-label="上一張">‹</button><button class="btn" type="button" data-v="flip">↻ 翻面</button><button class="btn p" type="button" data-v="open">💿 打開</button><button class="btn" type="button" data-v="next" aria-label="下一張">›</button></div><div id="vdet"></div>`;
+    <div class="vctl"><button class="btn" type="button" data-v="prev" aria-label="上一張">‹</button><button class="btn" type="button" data-v="flip">↻ 翻面</button><button class="btn" type="button" data-v="next" aria-label="下一張">›</button></div><div id="vdet"></div>`;
   const sh=box.querySelector('#vsh'),cards=[...sh.children];let cur=0,raf=0;
-  const tilt=()=>{raf=0;const c=sh.scrollLeft+sh.clientWidth/2;let best=0,bd=1e9;cards.forEach((el,i)=>{const m=el.offsetLeft+el.offsetWidth/2,d=(m-c)/el.offsetWidth;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}const k=Math.max(-1.5,Math.min(1.5,d));el.style.transform=`rotateY(${-k*32}deg) scale(${1-Math.min(1,Math.abs(k))*.14})`;el.style.zIndex=10-Math.round(Math.abs(d))});cur=best};
+  const tilt=()=>{raf=0;const c=sh.scrollLeft+sh.clientWidth/2;let best=0,bd=1e9;cards.forEach((el,i)=>{const m=el.offsetLeft+el.offsetWidth/2,d=(m-c)/el.offsetWidth;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}const k=Math.max(-1.5,Math.min(1.5,d));el.style.transform=`rotateY(${-k*32}deg) scale(${1-Math.min(1,Math.abs(k))*.14})`;el.style.zIndex=10-Math.round(Math.abs(d))});cur=best;clearTimeout(tilt.t);tilt.t=setTimeout(()=>{if(cur!==shown&&dx===null)open(cur)},260)};let shown=-1;
   sh.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tilt)},{passive:true});addEventListener('resize',tilt);
   const go=i=>{i=Math.max(0,Math.min(L.length-1,i));const el=cards[i];sh.scrollTo({left:el.offsetLeft+el.offsetWidth/2-sh.clientWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   // 滑鼠拖曳（手機用原生滑動）
@@ -1428,7 +1428,7 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
   const face=(v,d,k,n)=>{const im=d[k];return `<div class="lbl l${k}${im?' full':''}"><div class="lbi" style="${im?`background-image:url('${esc(im)}')`:`background-color:${hex(v.col)||'#c33'}`}">${im?'':`${esc(v.t)}<br>${n}`}</div></div>`};
   const discHtml=(v,n)=>{const D=(v.d&&v.d.length?v.d:[{}]),d=D[n]||{},s1='ACE'[n]||'A',s2='BDF'[n]||'B';
     return `<div class="disc" style="--vc:${hex(d.c)||'#141414'}"><div class="grv"></div><div class="dsk">${face(v,d,'a',s1+' 面')}${face(v,d,'b',s2+' 面')}</div></div>`};
-  const open=i=>{const v=L[i],id=spId(v.sp),det=box.querySelector('#vdet'),D=(v.d&&v.d.length?v.d:[{}]);let n=0,side=0;
+  const open=i=>{shown=i;const v=L[i],id=spId(v.sp),det=box.querySelector('#vdet'),D=(v.d&&v.d.length?v.d:[{}]);let n=0,side=0;
     det.innerHTML=`<div class="vdet"><div class="vstage">${discHtml(v,0)}${sleeve(v)}</div>
       <div class="vdtab">${D.length>1?D.map((_,k)=>`<button class="btn" type="button" data-dn="${k}" aria-pressed="${k===0}">第 ${k+1} 張</button>`).join(''):''}<button class="btn" type="button" data-side>↻ 翻到 B 面</button></div>
       <div class="vinfo"><div><h3 style="margin:0 0 4px;font-size:clamp(22px,3vw,30px)">${esc(v.t)}</h3>${v.sub?`<p style="margin:0 0 4px;font-weight:700">${esc(v.sub)}</p>`:''}<p style="margin:0 0 10px;color:var(--soft)">${esc(v.a)}</p>${v.gn?`<div class="vgn">${String(v.gn).split(/[,，、]/).map(x=>x.trim()).filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
@@ -1444,10 +1444,10 @@ if(/claude/i.test(location.hostname)){document.querySelectorAll('.kit a').forEac
       if(t.hasAttribute('data-side')){side^=1;stage.querySelector('.dsk').classList.toggle('fl',!!side);sideLbl();return}
       n=+t.dataset.dn;side=0;det.querySelectorAll('[data-dn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dn===n));
       stage.querySelector('.disc').outerHTML=discHtml(v,n);sideLbl();slide()});
-    sideLbl();det.scrollIntoView({behavior:'smooth',block:'start'});slide()};
-  sh.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c||moved>6){moved=0;return}const i=+c.dataset.i;if(i===cur)open(i);else go(i)});
+    sideLbl();slide()};
+  sh.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c||moved>6){moved=0;return}const i=+c.dataset.i;if(i!==cur)go(i)});
   box.querySelector('.vctl').addEventListener('click',e=>{const a=e.target.closest('[data-v]');if(!a)return;const v=a.dataset.v;
-    if(v==='prev')go(cur-1);else if(v==='next')go(cur+1);else if(v==='flip')cards[cur].querySelector('.slv').classList.toggle('flip');else open(cur)});
+    if(v==='prev')go(cur-1);else if(v==='next')go(cur+1);else if(v==='flip')cards[cur].querySelector('.slv').classList.toggle('flip')});
   sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
   const once=()=>{if(location.hash==='#vinyl'){setTimeout(()=>{tilt();go(0)},60)}};addEventListener('hashchange',once);once();
 })();
